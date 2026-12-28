@@ -32,14 +32,19 @@ class EdqiConfig(AppConfig):
 
             for model_name, algo, ver, m_path in artifacts:
                 if os.path.exists(m_path):
-                    TrainedModel.objects.update_or_create(
+                    default_pipe = (
+                        str(base_dir / 'pipelines' / 'feature_pipeline.joblib')
+                        if '20261004' in model_name
+                        else pipeline_path
+                    )
+                    TrainedModel.objects.get_or_create(
                         model_name=model_name,
                         defaults={
                             "algorithm": algo,
                             "version": ver,
-                            "dataset_version": "AB_NYC_2019_v2",
+                            "dataset_version": "v3.0.0_ABNYC" if '20261004' in model_name else "AB_NYC_2019_v2",
                             "model_path": m_path,
-                            "pipeline_path": pipeline_path,
+                            "pipeline_path": default_pipe,
                             "feature_count": 10,
                             "status": "ACTIVE",
                             "model_health": "HEALTHY",

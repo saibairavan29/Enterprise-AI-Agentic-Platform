@@ -77,65 +77,91 @@ class ExplanationService:
                 "timeliness_score": 100.0
             }
 
-        # 4. Retrieve active model
-        active_model = self.training_repo.get_active_classifier()
+        # 4. Retrieve active model (match prediction's model_name if available)
+        active_model = None
+        if prediction_record.model_name and prediction_record.model_name != "RULE_FALLBACK":
+            active_model = TrainedModel.objects.filter(model_name=prediction_record.model_name).first()
+        if active_model is None:
+            active_model = self.training_repo.get_active_classifier()
+
         fallback_used = False
-        explainer_name = "Fallback Explainer"
-        explainer_version = "1.0"
-        
+        explainer_name = "SHAP Unavailable"
+        explainer_version = "N/A"
+        shap_status = "UNAVAILABLE"
+        shap_failure_reason = None
+
         raw_attributions = {}
-        base_value = 0.5
+        base_value = 0.0
         predicted_probability = 1.0
 
         explanation_start = time.time()
 
-        if active_model and active_model.model_path and active_model.status == "ACTIVE":
+        if active_model and active_model.model_path and active_model.status == "ACTIVE" and prediction_record.model_name != "RULE_FALLBACK":
             try:
                 from edqi.ml_engine.feature_pipeline import FeaturePipeline
                 from edqi.ml_engine.repositories.model_repository import ModelRepository
-                # Load preprocessing feature pipeline and scale inputs
+
                 pipeline = FeaturePipeline.load_pipeline(active_model.pipeline_path)
+                pipe_features = getattr(getattr(pipeline, "pipeline", None), "feature_names_in_", None)
+                if pipe_features is not None and list(pipe_features) != list(EXPECTED_FEATURES):
+                    raise ValueError(
+                        f"Pipeline feature schema mismatch: expected {list(EXPECTED_FEATURES)}, got {list(pipe_features)}"
+                    )
+
                 input_df = pd.DataFrame([clean_features])[EXPECTED_FEATURES]
                 scaled_inputs = pipeline.transform(input_df)
-
-                # Load trained model estimator
                 classifier = ModelRepository.load_estimator(active_model.model_path)
-                
-                # Determine predicted class index (mapping predicted grade)
-                # Map Excellent -> 0, Good -> 1, Average -> 2, Poor -> 3
-                from edqi.ml_engine.training_engine import CLASS_MAP
-                target_grade = prediction_record.predicted_grade
-                target_idx = CLASS_MAP.get(target_grade, 0)
-                # Check classes mapped inside active model training configuration
-                classes_list = active_model.training_configuration.get("classes", ["Excellent", "Good", "Average", "Poor"])
-                if target_grade in classes_list:
-                    target_idx = classes_list.index(target_grade)
 
-                # 5. Instantiate/reuse Explainer using Strategy Pattern
-                if SHAP_AVAILABLE and active_model.supports_explainability:
+                target_grade = prediction_record.predicted_grade
+                classes_list = (active_model.training_configuration or {}).get("classes")
+                if not classes_list or target_grade not in classes_list:
+                    raise ValueError(
+                        f"Model registry metadata mismatch: grade '{target_grade}' not in training_configuration['classes']={classes_list}"
+                    )
+                target_idx = classes_list.index(target_grade)
+
+                if not active_model.supports_explainability:
+                    fallback_used = True
+                    shap_status = "UNAVAILABLE"
+                    shap_failure_reason = "Active model does not support explainability."
+                elif not SHAP_AVAILABLE:
+                    fallback_used = True
+                    shap_status = "UNAVAILABLE"
+                    shap_failure_reason = "SHAP library is not installed."
+                else:
                     explainer = self._get_shap_explainer(str(active_model.model_path), classifier)
                     res = explainer.explain(classifier, scaled_inputs, EXPECTED_FEATURES, target_idx)
-                else:
-                    fallback_used = True
-                    explainer = FallbackExplainer()
-                    res = explainer.explain(classifier, scaled_inputs, EXPECTED_FEATURES, target_idx)
-                
-                raw_attributions = res["raw_shap_values"]
-                base_value = res["base_value"]
-                predicted_probability = res["predicted_probability"]
-                explainer_name = res["explainer_name"]
-                explainer_version = res["explainer_version"]
+                    raw_attributions = res.get("raw_shap_values") or {}
+                    if raw_attributions:
+                        base_value = res.get("base_value", 0.0)
+                        predicted_probability = res.get("predicted_probability", 1.0)
+                        explainer_name = res.get("explainer_name", "SHAP TreeExplainer")
+                        explainer_version = res.get("explainer_version", "1.0")
+                        shap_status = "AVAILABLE"
+                    else:
+                        fallback_used = True
+                        shap_status = "UNAVAILABLE"
+                        shap_failure_reason = "TreeExplainer returned empty SHAP attributions."
 
             except Exception as e:
-                ExplainabilityLogger.exception("Explainer pipeline crashed, initiating fallback explainer.", e)
+                ExplainabilityLogger.exception("Explainer pipeline failed; SHAP unavailable.", e)
                 fallback_used = True
-                
+                shap_status = "UNAVAILABLE"
+                shap_failure_reason = str(e)
+                raw_attributions = {}
         else:
             fallback_used = True
+            if prediction_record.model_name == "RULE_FALLBACK":
+                shap_status = "UNAVAILABLE"
+                shap_failure_reason = "Deterministic rule fallback used; ML model not applied."
+            else:
+                shap_status = "NOT_APPLICABLE"
+                explainer_name = "Not Applicable (Deterministic EDQI)"
+                shap_failure_reason = "No active ML classifier model applied."
 
-        # If SHAP is unavailable or active model is missing, record explicit status
         if fallback_used or not raw_attributions:
-            explainer_name = "None (SHAP Unavailable)"
+            if shap_status != "NOT_APPLICABLE":
+                explainer_name = "SHAP Unavailable"
             explainer_version = "N/A"
             raw_attributions = {}
             base_value = 0.0
@@ -228,9 +254,11 @@ class ExplanationService:
                 "total_time_ms": round(overall_duration, 2),
                 "model_used": model_name,
                 "explainer_used": explainer_name,
+                "shap_status": shap_status,
+                "shap_failure_reason": shap_failure_reason,
                 "fallback_used": fallback_used,
                 "library_versions": {
-                    "shap": "0.41.0" if SHAP_AVAILABLE else "fallback"
+                    "shap": "0.52.0" if SHAP_AVAILABLE else "unavailable"
                 }
             }
         )
@@ -285,6 +313,8 @@ class ExplanationService:
             "summary": report.summary,
             "explainer_name": report.explainer_name,
             "explainer_version": report.explainer_version,
+            "shap_status": shap_status,
+            "shap_failure_reason": shap_failure_reason,
             "model_version": report.model_version,
             "dataset_version": report.dataset_version,
             "feature_version": report.feature_version,

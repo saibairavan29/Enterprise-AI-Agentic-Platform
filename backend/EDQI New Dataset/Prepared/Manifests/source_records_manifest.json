@@ -1,0 +1,66 @@
+{
+  "clean_baselines": {
+    "trx_extra_10k": 10000,
+    "retail_store_sales_clean": 7579,
+    "dirty_cafe_sales_clean": 3089,
+    "scanned_receipts_text_layer_pdfs": 1213
+  },
+  "unlabeled_raw_sources": [
+    {
+      "dataset_id": "dirty_cafe_sales_raw_dirty_subset",
+      "original_file": "dirty_cafe_sales.csv",
+      "modality": "CSV",
+      "record_or_file_count": 6911,
+      "ground_truth_label": "UNLABELED",
+      "reason": "Contains real/synthetic missing/ERROR/UNKNOWN values without independent severity tier label"
+    },
+    {
+      "dataset_id": "retail_store_sales_raw_dirty_subset",
+      "original_file": "retail_store_sales.csv",
+      "modality": "CSV",
+      "record_or_file_count": 4996,
+      "ground_truth_label": "UNLABELED",
+      "reason": "Contains missing Discount Applied/Item/numeric cells without independent severity tier label"
+    },
+    {
+      "dataset_id": "us_shein_appliances_3987",
+      "original_file": "us-shein-appliances-3987.csv",
+      "modality": "CSV",
+      "record_or_file_count": 3986,
+      "ground_truth_label": "UNLABELED",
+      "reason": "Web-scraped product table with 209 duplicates & 86-99% sparse cols; no clean baseline or label"
+    },
+    {
+      "dataset_id": "trx_10k_dirty",
+      "original_file": "Extracted/Dirty_Iranian_Transactions/trx-10k.csv",
+      "modality": "CSV",
+      "record_or_file_count": 10000,
+      "ground_truth_label": "UNLABELED",
+      "reason": "9,901 duplicate keys, nan sentinels, negative amounts; no independent ground-truth label"
+    },
+    {
+      "dataset_id": "trx_99_dirty",
+      "original_file": "Extracted/Dirty_Iranian_Transactions/trx-99.csv",
+      "modality": "CSV",
+      "record_or_file_count": 99,
+      "ground_truth_label": "UNLABELED",
+      "reason": "Mixed dates, typos, negative amounts; no independent ground-truth label"
+    },
+    {
+      "dataset_id": "trx_4_sample",
+      "original_file": "Extracted/Dirty_Iranian_Transactions/trx.csv",
+      "modality": "CSV",
+      "record_or_file_count": 4,
+      "ground_truth_label": "UNLABELED",
+      "reason": "4-row toy sample; unsuitable for training"
+    },
+    {
+      "dataset_id": "scanned_receipts_image_only",
+      "original_file": "Extracted/Scanned_Receipts/*.pdf (39 image-only)",
+      "modality": "PDF",
+      "record_or_file_count": 39,
+      "ground_truth_label": "UNLABELED",
+      "reason": "Image-only PDFs <=20 extractable chars; require OCR + human annotation before labeling"
+    }
+  ]
+}

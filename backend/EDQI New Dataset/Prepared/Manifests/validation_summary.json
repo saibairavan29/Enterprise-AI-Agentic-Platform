@@ -1,0 +1,50 @@
+{
+  "total_samples": 3513,
+  "clean_baseline_samples": 1153,
+  "corrupted_samples": 2360,
+  "data_quality_label_dist": {
+    "UNLABELED": 3387,
+    "POOR_QUALITY": 60,
+    "MEDIUM_QUALITY": 42,
+    "HIGH_QUALITY": 24
+  },
+  "extraction_quality_label_dist": {
+    "HIGH_QUALITY": 1129,
+    "MEDIUM_QUALITY": 1129,
+    "POOR_QUALITY": 1129,
+    "UNLABELED": 126
+  },
+  "modality_dist": {
+    "PDF": 3369,
+    "CSV": 90,
+    "XLSX": 18,
+    "JSON": 18,
+    "TXT": 18
+  },
+  "domain_dist": {
+    "Receipts / Invoices": 3369,
+    "Banking / Transactions": 18,
+    "Retail Store Sales": 18,
+    "Cafe / POS Sales": 18,
+    "HR": 18,
+    "Healthcare": 18,
+    "Retail / Finance": 18,
+    "IT/System Logs": 18,
+    "Media / Catalog": 9,
+    "Enterprise / Reference Records": 9
+  },
+  "partition_dist": {
+    "train": 2406,
+    "test": 555,
+    "val": 552
+  },
+  "independent_source_datasets_labeled": 11,
+  "unlabeled_sources": 10,
+  "unlabeled_units": 26091,
+  "pdf_text_sha1_overlaps": [
+    0,
+    0,
+    0
+  ],
+  "leakage_status": "PASSED (0 source-group & 0 PDF text_sha1 overlaps)"
+}

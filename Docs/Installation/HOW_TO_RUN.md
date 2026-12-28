@@ -54,7 +54,24 @@ ollama list
 
 ---
 
-## 3. Normal Project Startup (Separate PowerShell Terminals)
+## 3. Recommended Startup: Single-Command Launcher (`run_project.py`)
+
+Activate `.venv` (or invoke `.\.venv\Scripts\python.exe` directly) from the repository root:
+
+```powershell
+python run_project.py              # Default: Django + Vite + Ollama check/start + Celery Worker (if Memurai up)
+python run_project.py --no-celery  # Skip both Celery Worker and Celery Beat
+python run_project.py --with-beat  # Explicitly enable Celery Beat (optional; off by default)
+```
+
+- **Reused services:** Existing `postgresql-x64-17` (`5432`), `Memurai` (`6379`), and already-running `Ollama` (`11434`) are reused without starting duplicates.
+- **Started processes:** Django (`manage.py runserver --noreload`), React/Vite (`npm.cmd run dev`), Celery Worker (`--pool=solo`, skipped if `--no-celery` or Memurai unavailable), `Ollama` (only if not already running), and Celery Beat (only with `--with-beat` when Memurai and `EMAIL_USERNAME`/`EMAIL_APP_PASSWORD` are configured).
+- **URLs:** Frontend `http://localhost:5173`, Backend `http://127.0.0.1:8000`, Health `http://127.0.0.1:8000/api/v1/health/`.
+- **Shutdown:** Press `Ctrl + C` once in the unified terminal to stop all launcher-managed child processes cleanly. Pre-existing Windows services and pre-existing Ollama remain running.
+
+---
+
+## 4. Manual Project Startup (Separate PowerShell Terminals)
 
 ### Terminal 1 — Ollama (Local LLM)
 ```powershell

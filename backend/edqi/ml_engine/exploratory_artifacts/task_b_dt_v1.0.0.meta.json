@@ -1,0 +1,137 @@
+{
+  "model_key": "task_b_dt",
+  "model_version": "task_b_dt_v1.0.0",
+  "task": "Task B: Extraction Quality",
+  "target_column": "extraction_quality_label",
+  "status": [
+    "EXPLORATORY",
+    "NOT_PRODUCTION_APPROVED"
+  ],
+  "schema_version": "1.0.0",
+  "feature_columns": [
+    "is_tabular",
+    "is_semi_structured",
+    "is_unstructured_text",
+    "is_document_pdf",
+    "extraction_failed",
+    "app_missing_ratio",
+    "app_duplicate_ratio",
+    "app_invalid_value_ratio",
+    "app_type_consistency",
+    "app_schema_conformity",
+    "app_outlier_ratio",
+    "app_temporal_validity",
+    "app_text_metrics",
+    "record_or_unit_count",
+    "field_or_column_count",
+    "completeness_ratio",
+    "missing_value_ratio",
+    "duplicate_ratio",
+    "invalid_value_ratio",
+    "type_consistency_ratio",
+    "schema_conformity_ratio",
+    "constant_field_ratio",
+    "unique_key_ratio",
+    "outlier_ratio",
+    "temporal_validity_ratio",
+    "empty_unit_ratio",
+    "encoding_anomaly_ratio",
+    "text_char_count",
+    "text_coverage_per_unit",
+    "truncation_indicator",
+    "structural_consistency_score"
+  ],
+  "imputer_kept_features": [
+    "is_tabular",
+    "is_semi_structured",
+    "is_unstructured_text",
+    "is_document_pdf",
+    "extraction_failed",
+    "app_missing_ratio",
+    "app_duplicate_ratio",
+    "app_invalid_value_ratio",
+    "app_type_consistency",
+    "app_schema_conformity",
+    "app_outlier_ratio",
+    "app_temporal_validity",
+    "app_text_metrics",
+    "record_or_unit_count",
+    "completeness_ratio",
+    "duplicate_ratio",
+    "schema_conformity_ratio",
+    "empty_unit_ratio",
+    "encoding_anomaly_ratio",
+    "text_char_count",
+    "text_coverage_per_unit",
+    "truncation_indicator",
+    "structural_consistency_score"
+  ],
+  "classes": [
+    "HIGH_QUALITY",
+    "MEDIUM_QUALITY",
+    "POOR_QUALITY"
+  ],
+  "training_config": {
+    "algorithm": "DecisionTreeClassifier",
+    "params": {
+      "max_depth": 3,
+      "random_state": 20261228
+    },
+    "seed": 20261228,
+    "train_rows": 2364
+  },
+  "dataset_version": "universal_features_v1.csv",
+  "evaluation_metrics": {
+    "val": {
+      "balanced_accuracy": 0.7275,
+      "macro_f1": 0.6746,
+      "confusion_matrix": [
+        [
+          32,
+          138,
+          0
+        ],
+        [
+          1,
+          169,
+          0
+        ],
+        [
+          0,
+          0,
+          170
+        ]
+      ]
+    },
+    "test": {
+      "balanced_accuracy": 0.7271,
+      "macro_f1": 0.6822,
+      "confusion_matrix": [
+        [
+          37,
+          134,
+          0
+        ],
+        [
+          5,
+          165,
+          1
+        ],
+        [
+          0,
+          0,
+          171
+        ]
+      ]
+    }
+  },
+  "library_versions": {
+    "scikit_learn": "1.8.0",
+    "joblib": "1.6.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.1"
+  },
+  "created_at": "2026-12-28T17:15:48.719300+00:00",
+  "artifact_sha256": "7d6cb93abd24478d2b5bb6287ef607fdca0905e0a88813d13f5bf8acd68f4678",
+  "limitations": "Single-domain receipt PDFs + system log TXTs using synthetic truncation; not real OCR CER."
+}

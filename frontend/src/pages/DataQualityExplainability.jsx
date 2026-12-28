@@ -2,6 +2,197 @@ import React, { useState, useEffect } from 'react';
 import client from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
+const formatCleanModelName = (rawName) => {
+  const s = String(rawName || '').trim();
+  const low = s.toLowerCase();
+  if (low.includes('random forest') || low === 'random_forest' || low.includes('task_a_rf') || low.includes('task_b_rf')) {
+    return 'Random Forest';
+  }
+  if (low.includes('decision tree') || low.includes('task_b_dt')) {
+    return 'Decision Tree';
+  }
+  if (low.includes('xgboost')) return 'XGBoost';
+  if (low.includes('isolation')) return 'Isolation Forest';
+  return s.replace(/task\s*[ab]\s*/gi, '').trim() || 'ML Model';
+};
+
+const getAnalysisSectionTitle = (report, completedShadowExecs) => {
+  const keys = completedShadowExecs.map((m) => String(m.model_key || '').toLowerCase());
+  if (keys.some((k) => k.startsWith('task_b')) || report?.exploratory_shadow?.extraction_quality_prediction?.prediction_status === 'COMPLETED') {
+    return 'Document Extraction Analysis';
+  }
+  if (
+    keys.some((k) => k.startsWith('task_a')) ||
+    report?.exploratory_shadow?.data_quality_prediction?.prediction_status === 'COMPLETED' ||
+    report?.models_applicability?.random_forest?.status === 'APPLIED' ||
+    report?.models_applicability?.xgboost?.status === 'APPLIED'
+  ) {
+    return 'Data Quality Analysis';
+  }
+  if (report?.models_applicability?.isolation_forest?.status === 'APPLIED') {
+    return 'Anomaly Detection';
+  }
+  return null;
+};
+
+const buildShapChartItems = (posList = [], negList = []) => {
+  const byFeature = new Map();
+  const ingest = (list) => {
+    for (const item of list || []) {
+      const feat = item?.feature;
+      if (!feat) continue;
+      const rawVal = item.shap_value !== undefined ? item.shap_value : item.value;
+      const numVal = Number(rawVal);
+      if (Number.isNaN(numVal)) continue;
+      const existing = byFeature.get(feat);
+      if (!existing || Math.abs(numVal) > Math.abs(existing.value)) {
+        byFeature.set(feat, {
+          feature: feat,
+          value: numVal,
+          featureValue: item.feature_value,
+        });
+      }
+    }
+  };
+  ingest(posList);
+  ingest(negList);
+  return Array.from(byFeature.values()).sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
+};
+
+const ShapDivergingChart = ({
+  modelName,
+  predictedClass,
+  baseValue,
+  reconstructionVerified,
+  reconstructionError,
+  items,
+}) => {
+  const [expanded, setExpanded] = useState(false);
+  if (!items || items.length === 0) return null;
+
+  const visibleItems = expanded ? items : items.slice(0, 10);
+  const maxAbs = Math.max(...visibleItems.map((it) => Math.abs(it.value)), 1e-6);
+
+  return (
+    <div className="p-3 bg-white rounded-3 border mb-3">
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <div>
+          <div className="fw-bold text-dark" style={{ fontSize: '17px' }}>
+            {modelName} — Feature Contributions
+          </div>
+          <div className="text-secondary" style={{ fontSize: '14px' }}>
+            Prediction: <span className="fw-semibold text-dark">{predictedClass || 'N/A'}</span>
+            {baseValue !== undefined && baseValue !== null && (
+              <span className="ms-3">Base Value: <span className="font-monospace">{Number(baseValue).toFixed(4)}</span></span>
+            )}
+          </div>
+        </div>
+        {reconstructionVerified !== undefined && (
+          <span
+            className={`badge ${reconstructionVerified ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-warning-subtle text-warning-emphasis border border-warning-subtle'}`}
+            style={{ fontSize: '12px' }}
+          >
+            {reconstructionVerified
+              ? `Verified (err=${reconstructionError ?? 0})`
+              : 'Reconstruction Warning'}
+          </span>
+        )}
+      </div>
+
+      <p className="text-secondary mb-3" style={{ fontSize: '13px' }}>
+        SHAP values show how each feature influenced this model&apos;s prediction. They represent model contributions, not causal proof.
+      </p>
+
+      {/* Chart Column Headers */}
+      <div className="row g-2 align-items-center pb-2 mb-2 border-bottom text-secondary fw-semibold" style={{ fontSize: '13px' }}>
+        <div className="col-12 col-md-4">Feature</div>
+        <div className="col-8 col-md-6">
+          <div className="d-flex justify-content-between align-items-center">
+            <span className="text-danger">Features Opposing Prediction</span>
+            <span className="font-monospace text-dark px-1">0</span>
+            <span className="text-success">Features Supporting Prediction</span>
+          </div>
+        </div>
+        <div className="col-4 col-md-2 text-end">SHAP Value</div>
+      </div>
+
+      {/* Horizontal Diverging Bars */}
+      <div className="d-flex flex-column gap-2">
+        {visibleItems.map((item) => {
+          const isPos = item.value >= 0;
+          const pctWidth = Math.min(100, Math.max(2, (Math.abs(item.value) / maxAbs) * 100));
+          const signedStr = `${isPos ? '+' : ''}${item.value.toFixed(4)}`;
+          return (
+            <div key={item.feature} className="row g-2 align-items-center py-1">
+              <div className="col-12 col-md-4 text-dark" style={{ fontSize: '14px', wordBreak: 'break-word' }}>
+                <span className="fw-medium">{item.feature}</span>
+                {item.featureValue !== undefined && item.featureValue !== null && (
+                  <span className="text-secondary ms-1 font-monospace" style={{ fontSize: '13px' }}>
+                    ({String(item.featureValue)})
+                  </span>
+                )}
+              </div>
+              <div className="col-8 col-md-6">
+                <div className="d-flex align-items-center" style={{ height: '20px', backgroundColor: '#f8f9fa', borderRadius: '4px', overflow: 'hidden' }}>
+                  {/* Left half (Negative / Opposing) */}
+                  <div className="d-flex justify-content-end align-items-center h-100" style={{ width: '50%', paddingRight: '1px' }}>
+                    {!isPos && (
+                      <div
+                        style={{
+                          width: `${pctWidth}%`,
+                          height: '14px',
+                          backgroundColor: '#dc3545',
+                          borderRadius: '3px 0 0 3px',
+                        }}
+                        title={`${item.feature}: ${signedStr}`}
+                      />
+                    )}
+                  </div>
+                  {/* Zero Reference Line */}
+                  <div style={{ width: '2px', height: '100%', backgroundColor: '#6c757d', flexShrink: 0 }} />
+                  {/* Right half (Positive / Supporting) */}
+                  <div className="d-flex justify-content-start align-items-center h-100" style={{ width: '50%', paddingLeft: '1px' }}>
+                    {isPos && (
+                      <div
+                        style={{
+                          width: `${pctWidth}%`,
+                          height: '14px',
+                          backgroundColor: '#198754',
+                          borderRadius: '0 3px 3px 0',
+                        }}
+                        title={`${item.feature}: ${signedStr}`}
+                      />
+                    )}
+                  </div>
+                </div>
+              </div>
+              <div
+                className={`col-4 col-md-2 text-end font-monospace fw-semibold ${isPos ? 'text-success' : 'text-danger'}`}
+                style={{ fontSize: '14px' }}
+              >
+                {signedStr}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {items.length > 10 && (
+        <div className="mt-3 text-center">
+          <button
+            type="button"
+            className="btn btn-sm btn-outline-secondary"
+            style={{ fontSize: '13px' }}
+            onClick={() => setExpanded((prev) => !prev)}
+          >
+            {expanded ? 'Show Less' : `Show More (${items.length - 10} more features)`}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const DataQualityExplainability = () => {
   const { user } = useAuth();
   const [stats, setStats] = useState(null);
@@ -197,6 +388,7 @@ const DataQualityExplainability = () => {
         source_type: sourceType
       });
       setSelectedReport(res.data);
+      fetchHistory(1, false);
     } catch (err) {
       console.error("Auto assessment failed", err);
     } finally {
@@ -242,6 +434,12 @@ const DataQualityExplainability = () => {
     try {
       let res;
       if (assessmentSourceTab === 'local') {
+        const allowedExts = new Set(['csv', 'xlsx', 'xls', 'json', 'pdf', 'docx', 'txt', 'png', 'jpg', 'jpeg', 'tiff', 'bmp']);
+        const ext = (localAssessmentFile.name.split('.').pop() || '').toLowerCase();
+        if (!allowedExts.has(ext)) {
+          setAssessError(`Unsupported file format '.${ext}'. Supported formats: CSV, XLSX, XLS, JSON, PDF, DOCX, TXT, PNG, JPG, JPEG, TIFF, BMP.`);
+          return;
+        }
         const formData = new FormData();
         formData.append('file', localAssessmentFile);
         formData.append('source_type', 'local');
@@ -257,6 +455,7 @@ const DataQualityExplainability = () => {
 
       setSelectedReport(res.data);
       fetchStats();
+      fetchHistory(1, false);
     } catch (err) {
       console.error(err);
       setAssessError(err.response?.data?.error || 'Failed to assess quality for selected dataset.');
@@ -281,11 +480,16 @@ const DataQualityExplainability = () => {
     const dimImp = recItem.dimension_improvement !== undefined ? parseFloat(recItem.dimension_improvement) : 0.0;
     const cat = (recItem.category || recItem.affected_dimension || 'completeness').toLowerCase();
 
+    const currentScore = selectedReport?.overall_score ?? selectedReport?.score_traceability?.final_score;
+    if (currentScore === null || currentScore === undefined || Number.isNaN(Number(currentScore))) {
+      return;
+    }
+
     setSelectedReport(prev => {
       if (!prev) return prev;
-      const currentScore = prev.overall_score || 88.0;
-      const newScore = Math.min(100.0, currentScore + overallDelta);
-      const newGrade = newScore >= 95 ? 'A+' : newScore >= 90 ? 'A' : newScore >= 80 ? 'B' : 'C';
+      const baseScore = prev.overall_score ?? prev.score_traceability?.final_score ?? 0;
+      const newScore = Math.min(100.0, Number(baseScore) + overallDelta);
+      const newGrade = calculateRuleGrade(newScore);
 
       const updatedInputs = { ...(prev.input_features || {}) };
       Object.keys(updatedInputs).forEach(k => {
@@ -302,15 +506,36 @@ const DataQualityExplainability = () => {
       };
     });
 
-    setFixSuccessMsg(`✓ Recommendation resolved! Overall score improved by +${overallDelta.toFixed(2)} pts to ${(Math.min(100.0, (selectedReport.overall_score || 88.0) + overallDelta)).toFixed(1)} / 100.`);
+    setFixSuccessMsg(`✓ Recommendation resolved! Overall score improved by +${overallDelta.toFixed(2)} pts to ${(Math.min(100.0, Number(currentScore) + overallDelta)).toFixed(1)} / 100.`);
   };
 
 
-  // 7. Download files
-  const handleDownload = (format) => {
-    if (!selectedReport) return;
-    const url = `${client.defaults.baseURL}edqi/explanations/${selectedReport.report_id}/?format=${format}`;
-    window.open(url, '_blank');
+  // 7. Download files via authenticated API client (Blob)
+  const handleDownload = async (format) => {
+    if (!selectedReport?.report_id) return;
+    setAssessError('');
+    let objectUrl = null;
+    try {
+      const res = await client.get(
+        `edqi/explanations/${selectedReport.report_id}/export/${format}/`,
+        { responseType: 'blob' }
+      );
+      const blob = new Blob([res.data], { type: res.headers?.['content-type'] || 'application/octet-stream' });
+      objectUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.setAttribute('download', `edqi_report_${selectedReport.report_id}.${format}`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (err) {
+      console.error('Export download failed', err);
+      setAssessError(err.response?.data?.error || `Failed to export ${format.toUpperCase()} report.`);
+    } finally {
+      if (objectUrl) {
+        window.URL.revokeObjectURL(objectUrl);
+      }
+    }
   };
 
   useEffect(() => {
@@ -346,7 +571,7 @@ const DataQualityExplainability = () => {
   };
 
   const calculateRuleGrade = (score) => {
-    if (score === null || score === undefined) return "Not available";
+    if (score === null || score === undefined || Number.isNaN(Number(score))) return "N/A";
     const val = parseFloat(score);
     if (val >= 95.0) return "A+";
     if (val >= 90.0) return "A";
@@ -361,7 +586,11 @@ const DataQualityExplainability = () => {
   const consistency = getDimensionScore('consistency', null);
   const uniqueness = getDimensionScore('uniqueness', null);
   const timeliness = getDimensionScore('timeliness', null);
-  const overallScore = selectedReport?.score_traceability?.final_score ?? selectedReport?.overall_score ?? getDimensionScore('quality', null);
+  const overallScore = selectedReport
+    ? (Object.prototype.hasOwnProperty.call(selectedReport, 'overall_score')
+        ? selectedReport.overall_score
+        : (selectedReport?.score_traceability?.final_score ?? null))
+    : null;
 
   // Active recommendations filtered by resolved keys
   const currentReportKey = selectedReport?.report_id || selectedReport?.prediction_id || 'default';
@@ -369,7 +598,15 @@ const DataQualityExplainability = () => {
     (_, idx) => !resolvedFixKeys.has(`${currentReportKey}-${idx}`)
   );
 
-  // Dynamic KPI Card Values per Selected History Document / Dataset
+  const getHistoryShapLabel = (row) => {
+    const s = String(row?.shap_status || '').toUpperCase();
+    const sh = String(row?.exploratory_shadow?.shap_status || '').toUpperCase();
+    if (s === 'AVAILABLE' || sh === 'AVAILABLE') return 'SHAP Available';
+    if (s === 'UNAVAILABLE' || sh === 'UNAVAILABLE' || sh === 'FAILED') return 'SHAP Unavailable';
+    if (s === 'NOT_APPLICABLE') return 'Not Applicable';
+    if (s === 'UNKNOWN_LEGACY') return 'Status Unknown (Legacy)';
+    return 'Status Unknown (Legacy)';
+  };
   const activeFileName = selectedReport?.source_provenance?.source_file || 'No Dataset Selected';
   
   const recordsScanned = (() => {
@@ -391,10 +628,11 @@ const DataQualityExplainability = () => {
     return '1 Record';
   })();
 
-  const datasetGrade = selectedReport?.quality_grade || (overallScore !== null ? calculateRuleGrade(overallScore) : 'A+');
-  const datasetScoreText = overallScore !== null ? `${overallScore.toFixed(1)} / 100` : '95.0 / 100';
+  const hasValidOverallScore = overallScore !== null && overallScore !== undefined && !Number.isNaN(Number(overallScore));
+  const datasetGrade = selectedReport?.quality_grade || (hasValidOverallScore ? calculateRuleGrade(overallScore) : 'N/A');
+  const datasetScoreText = hasValidOverallScore ? `${Number(overallScore).toFixed(1)} / 100` : 'N/A';
   const actionItemsCount = activeRecommendations.length;
-  const validityHealthRate = validity !== null ? `${validity.toFixed(1)}%` : '100.0%';
+  const validityHealthRate = validity !== null ? `${validity.toFixed(1)}%` : 'N/A';
 
   return (
     <div className="row g-4 text-dark bg-light">
@@ -497,11 +735,11 @@ const DataQualityExplainability = () => {
                 </div>
               ) : (
                 <div>
-                  <label className="form-label small fw-semibold text-secondary">Choose Local CSV / Excel File</label>
+                  <label className="form-label small fw-semibold text-secondary">Choose Local File (CSV, Excel, JSON, PDF, DOCX, TXT, Image)</label>
                   <input
                     type="file"
                     className="form-control"
-                    accept=".csv, .xlsx, .xls"
+                    accept=".csv,.xlsx,.xls,.json,.pdf,.docx,.txt,.png,.jpg,.jpeg,.tiff,.bmp"
                     onChange={(e) => setLocalAssessmentFile(e.target.files[0] || null)}
                   />
                 </div>
@@ -566,15 +804,17 @@ const DataQualityExplainability = () => {
                     <span className="fw-bold text-dark font-monospace small text-truncate me-2" style={{ maxWidth: '160px' }} title={row.source_file || 'Dataset File'}>
                       📄 {row.source_file || 'Dataset File'}
                     </span>
-                    <span className={`badge px-2 py-1 small fw-bold ${getGradeBadge(row.overall_prediction)}`}>
-                      {row.overall_prediction}
+                    <span className={`badge px-2 py-1 small fw-bold ${getGradeBadge(row.quality_grade || row.overall_prediction)}`}>
+                      {row.quality_grade
+                        ? `Grade ${row.quality_grade}${row.overall_score !== null && row.overall_score !== undefined ? ` (${Number(row.overall_score).toFixed(1)})` : ''}`
+                        : (row.overall_prediction || 'N/A')}
                     </span>
                   </div>
                   <div className="d-flex justify-content-between align-items-center small text-secondary">
                     <span className="font-monospace" style={{ fontSize: '0.7rem' }}>
-                      ID: {row.prediction_id.substring(0, 8)}...
+                      ID: {row.prediction_id.substring(0, 8)}...{row.overall_prediction ? ` • ML: ${row.overall_prediction}` : ''}
                     </span>
-                    <span style={{ fontSize: '0.75rem' }}>{row.explainer_name || 'EDQI Engine'} • {new Date(row.created_at).toLocaleTimeString()}</span>
+                    <span style={{ fontSize: '0.75rem' }}>{getHistoryShapLabel(row)} • {new Date(row.created_at).toLocaleTimeString()}</span>
                   </div>
                 </div>
               ))}
@@ -655,35 +895,93 @@ const DataQualityExplainability = () => {
                     <div className="bg-light p-3 rounded-3 border text-center flex-grow-1 d-flex flex-column justify-content-center">
                       <span className="text-secondary small fw-bold d-block mb-1">QUALITY SCORE</span>
                       <h3 className="fw-bold text-success mb-1">
-                        {overallScore !== null && overallScore !== undefined ? `${overallScore.toFixed(1)} / 100` : 'Not available'}
+                        {hasValidOverallScore ? `${Number(overallScore).toFixed(1)} / 100` : 'N/A'}
                       </h3>
                       <span className="badge bg-success bg-opacity-10 text-success fw-bold align-self-center py-1 px-3 mt-1">
-                        Grade {selectedReport.quality_grade || calculateRuleGrade(overallScore)}
+                        {datasetGrade !== 'N/A' ? `Grade ${datasetGrade}` : 'Grade N/A'}
                       </span>
+                      {selectedReport?.score_discrepancy && (
+                        <span className="text-warning small mt-1" style={{ fontSize: '0.7rem' }}>
+                          Note: Persisted score ({selectedReport.score_discrepancy.persisted_score}) differs from traceability ({selectedReport.score_discrepancy.traceability_score})
+                        </span>
+                      )}
                     </div>
                     <div className="bg-light p-3 rounded-3 border text-center flex-grow-1 d-flex flex-column justify-content-center">
-                      <span className="text-secondary small fw-bold d-block mb-1">AI ANALYSIS STATUS</span>
-                      {selectedReport.ml_classification_status === 'AVAILABLE' && selectedReport.confidence_score !== null && selectedReport.confidence_score !== undefined ? (
-                        <>
-                          <h4 className="fw-bold text-info mb-1">{selectedReport.overall_prediction}</h4>
-                          <span className="text-secondary small">Confidence: {(selectedReport.confidence_score * 100).toFixed(1)}%</span>
-                        </>
-                      ) : selectedReport.ml_classification_status === 'NOT APPLICABLE' ? (
-                        <>
-                          <h5 className="fw-bold text-secondary mb-1">Not used for this file type</h5>
-                          <span className="text-secondary small d-block" style={{ fontSize: '0.72rem' }}>Tabular ML model not applicable for {selectedReport.file_category?.toUpperCase() || 'document'} files</span>
-                        </>
-                      ) : selectedReport.ml_classification_status === 'ARTIFACT MISSING' ? (
-                        <>
-                          <h5 className="fw-bold text-danger mb-1">Model file missing</h5>
-                          <span className="text-secondary small d-block" style={{ fontSize: '0.72rem' }}>Model file missing from disk</span>
-                        </>
-                      ) : (
-                        <>
-                          <h5 className="fw-bold text-warning mb-1">Not available for this analysis</h5>
-                          <span className="text-secondary small d-block" style={{ fontSize: '0.72rem' }}>No active classifier model artifact available</span>
-                        </>
-                      )}
+                      <span className="text-secondary fw-bold d-block mb-1" style={{ fontSize: '12px' }}>AI ANALYSIS STATUS</span>
+                      {(() => {
+                        const shadow = selectedReport.exploratory_shadow;
+                        const shadowExecs = Array.isArray(shadow?.model_executions) ? shadow.model_executions : [];
+                        const completedExecs = shadowExecs.filter((m) => m.execution_status === 'COMPLETED');
+                        const failedExecs = shadowExecs.filter((m) => m.execution_status === 'MODEL_EXECUTION_FAILED' || m.execution_status === 'FAILED');
+                        const shadowShaps = Array.isArray(shadow?.shap_explanations) && shadow.shap_explanations.length > 0
+                          ? shadow.shap_explanations
+                          : (shadow?.shap_explanation ? [shadow.shap_explanation] : []);
+                        const shadowShapOk = shadowShaps.some((s) => s?.explanation_status === 'AVAILABLE');
+                        const isoApplied = selectedReport.models_applicability?.isolation_forest?.status === 'APPLIED';
+                        const sectionTitle = getAnalysisSectionTitle(selectedReport, completedExecs);
+
+                        if (selectedReport.ml_classification_status === 'AVAILABLE' && selectedReport.confidence_score !== null && selectedReport.confidence_score !== undefined) {
+                          return (
+                            <>
+                              <h5 className="fw-bold text-success mb-1" style={{ fontSize: '17px' }}>{selectedReport.overall_prediction}</h5>
+                              <span className="text-dark" style={{ fontSize: '14px' }}>
+                                Confidence: {(selectedReport.confidence_score * 100).toFixed(1)}%
+                              </span>
+                              <span className="text-secondary d-block mt-1" style={{ fontSize: '13px' }}>
+                                SHAP: {selectedReport.shap_status === 'AVAILABLE' ? 'Available' : 'Unavailable'}
+                              </span>
+                            </>
+                          );
+                        }
+                        if (completedExecs.length > 0) {
+                          const primary = completedExecs[0];
+                          return (
+                            <>
+                              <h5 className="fw-bold text-success mb-1" style={{ fontSize: '17px' }}>
+                                {sectionTitle || 'AI Analysis Applied'}
+                              </h5>
+                              <span className="text-dark fw-semibold" style={{ fontSize: '15px' }}>
+                                {formatCleanModelName(primary.model_name)}: {primary.predicted_class}
+                                {primary.confidence !== null && primary.confidence !== undefined ? ` (${(primary.confidence * 100).toFixed(1)}%)` : ''}
+                              </span>
+                              <span className="text-secondary d-block mt-1" style={{ fontSize: '13px' }}>
+                                {completedExecs.length > 1 ? `${completedExecs.length} models executed • ` : ''}
+                                SHAP: {shadowShapOk ? 'Available' : 'Unavailable'}
+                                {isoApplied ? ' • Anomaly Detection: Active' : ''}
+                              </span>
+                            </>
+                          );
+                        }
+                        if (isoApplied) {
+                          return (
+                            <>
+                              <h5 className="fw-bold text-info mb-1" style={{ fontSize: '17px' }}>Anomaly Detection</h5>
+                              <span className="text-dark" style={{ fontSize: '14px' }}>
+                                {selectedReport.is_anomaly ? 'Anomaly detected' : 'No anomaly detected'}
+                                {selectedReport.anomaly_score !== null && selectedReport.anomaly_score !== undefined ? ` (Score: ${Number(selectedReport.anomaly_score).toFixed(3)})` : ''}
+                              </span>
+                            </>
+                          );
+                        }
+                        if (failedExecs.length > 0) {
+                          return (
+                            <>
+                              <h5 className="fw-bold text-warning mb-1" style={{ fontSize: '16px' }}>Deterministic EDQI Applied</h5>
+                              <span className="text-secondary d-block" style={{ fontSize: '13px' }}>
+                                Supplementary ML unavailable for this run.
+                              </span>
+                            </>
+                          );
+                        }
+                        return (
+                          <>
+                            <h5 className="fw-bold text-secondary mb-1" style={{ fontSize: '16px' }}>Deterministic EDQI</h5>
+                            <span className="text-secondary d-block" style={{ fontSize: '13px' }}>
+                              Rule-based quality scorecard applied
+                            </span>
+                          </>
+                        );
+                      })()}
                     </div>
                   </div>
                 </div>
@@ -821,50 +1119,172 @@ const DataQualityExplainability = () => {
                 </div>
               </div>
 
-              {/* AI Analysis Status */}
-              {selectedReport?.models_applicability && (
-                <div className="card border-0 bg-light p-3 border rounded-3 mb-4">
-                  <h6 className="fw-bold text-dark mb-3">AI Analysis Status</h6>
-                  <div className="row g-2">
-                    {['random_forest', 'xgboost', 'isolation_forest'].map((mKey) => {
-                      const mObj = selectedReport.models_applicability[mKey] || {};
-                      const label = mKey === 'random_forest' ? 'Random Forest' : mKey === 'xgboost' ? 'XGBoost' : 'Isolation Forest';
-                      const status = mObj.status || 'NOT TRAINED';
+              {/* Unified AI Analysis & SHAP Visualizations (only rendered when at least one ML model executed) */}
+              {(() => {
+                const shadow = selectedReport?.exploratory_shadow;
+                const shadowExecs = Array.isArray(shadow?.model_executions)
+                  ? shadow.model_executions.filter((m) => m.execution_status === 'COMPLETED')
+                  : [];
+                const prodModels = [];
+                if (selectedReport?.models_applicability?.random_forest?.status === 'APPLIED') {
+                  prodModels.push({
+                    key: 'prod_rf',
+                    name: 'Random Forest',
+                    prediction: selectedReport.overall_prediction,
+                    confidence: selectedReport.confidence_score,
+                  });
+                }
+                if (selectedReport?.models_applicability?.xgboost?.status === 'APPLIED') {
+                  prodModels.push({
+                    key: 'prod_xgb',
+                    name: 'XGBoost',
+                    prediction: selectedReport.models_applicability.xgboost.predicted_result || 'Applied',
+                    confidence: null,
+                  });
+                }
+                const isoExecuted = selectedReport?.models_applicability?.isolation_forest?.status === 'APPLIED' && selectedReport?.anomaly_status === 'AVAILABLE';
+                const hasAnyExecuted = prodModels.length > 0 || shadowExecs.length > 0 || isoExecuted;
 
-                      let badgeClass = 'bg-warning text-dark';
-                      let textDisplay = status;
+                if (!hasAnyExecuted) {
+                  return null;
+                }
 
-                      if (status === 'APPLIED') {
-                        badgeClass = 'bg-success';
-                        textDisplay = 'APPLIED';
-                      } else if (status === 'NOT APPLICABLE') {
-                        badgeClass = 'bg-secondary';
-                        textDisplay = 'Not used for this file';
-                      } else if (status.includes('INACTIVE') || status === 'TRAINED') {
-                        badgeClass = 'bg-info text-dark';
-                        textDisplay = 'TRAINED / INACTIVE';
-                      } else if (status === 'NOT TRAINED') {
-                        badgeClass = 'bg-warning text-dark';
-                        textDisplay = 'Not trained yet';
-                      } else if (status === 'ARTIFACT MISSING') {
-                        badgeClass = 'bg-danger';
-                        textDisplay = 'Artifact Missing';
-                      }
+                const sectionTitle = getAnalysisSectionTitle(selectedReport, shadowExecs) || 'AI Analysis';
+                const shadowShaps = Array.isArray(shadow?.shap_explanations) && shadow.shap_explanations.length > 0
+                  ? shadow.shap_explanations.filter((s) => s?.explanation_status === 'AVAILABLE')
+                  : (shadow?.shap_explanation?.explanation_status === 'AVAILABLE' ? [shadow.shap_explanation] : []);
+                const hasProdShap = selectedReport?.shap_status === 'AVAILABLE' &&
+                  ((selectedReport.top_positive_features?.length > 0) || (selectedReport.top_negative_features?.length > 0));
+                const prodShapItems = hasProdShap
+                  ? buildShapChartItems(selectedReport.top_positive_features, selectedReport.top_negative_features)
+                  : [];
 
-                      return (
-                        <div key={mKey} className="col-12 col-md-4">
-                          <div className="p-2.5 bg-white rounded border d-flex justify-content-between align-items-center">
-                            <span className="small fw-bold text-dark">{label}</span>
-                            <span className={`badge ${badgeClass}`} title={mObj.reason || mObj.model_version || ''}>
-                              {textDisplay}
-                            </span>
+                return (
+                  <div className="card border-0 bg-light p-3 p-md-4 border rounded-3 mb-4">
+                    <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                      <h5 className="fw-bold text-dark mb-0" style={{ fontSize: '19px' }}>
+                        {sectionTitle}
+                      </h5>
+                      <span
+                        className={`badge ${
+                          selectedReport?.overall_ml_status === 'APPLIED'
+                            ? 'bg-success'
+                            : selectedReport?.overall_ml_status === 'PARTIALLY_APPLIED'
+                              ? 'bg-primary'
+                              : selectedReport?.overall_ml_status === 'ANOMALY_DETECTION_ONLY'
+                                ? 'bg-info text-dark'
+                                : 'bg-secondary'
+                        }`}
+                        style={{ fontSize: '12px' }}
+                      >
+                        {selectedReport?.overall_ml_status === 'APPLIED'
+                          ? 'Completed'
+                          : selectedReport?.overall_ml_status === 'PARTIALLY_APPLIED'
+                            ? 'Partially Completed'
+                            : selectedReport?.overall_ml_status === 'ANOMALY_DETECTION_ONLY'
+                              ? 'Anomaly Detection'
+                              : (selectedReport?.overall_ml_status || 'Completed')}
+                      </span>
+                    </div>
+
+                    {shadowExecs.length > 0 && (
+                      <div className="text-secondary mb-3" style={{ fontSize: '13px' }}>
+                        Exploratory — Not Production Approved. Supplementary ML predictions accompany the authoritative deterministic EDQI scorecard.
+                      </div>
+                    )}
+
+                    {/* Executed Models Grid */}
+                    <div className="row g-3 mb-3">
+                      {prodModels.map((pm) => (
+                        <div key={pm.key} className="col-12 col-md-6">
+                          <div className="p-3 bg-white rounded-3 border h-100">
+                            <div className="fw-bold text-dark mb-1" style={{ fontSize: '17px' }}>{pm.name}</div>
+                            <div className="text-dark" style={{ fontSize: '15px' }}>
+                              Prediction: <span className="fw-semibold">{pm.prediction || 'N/A'}</span>
+                            </div>
+                            {pm.confidence !== null && pm.confidence !== undefined && (
+                              <div className="text-secondary mt-1" style={{ fontSize: '15px' }}>
+                                Confidence: <span className="fw-semibold text-dark">{(Number(pm.confidence) * 100).toFixed(1)}%</span>
+                              </div>
+                            )}
                           </div>
                         </div>
-                      );
-                    })}
+                      ))}
+
+                      {shadowExecs.map((ex, idx) => (
+                        <div key={ex.model_key || idx} className="col-12 col-md-6">
+                          <div className="p-3 bg-white rounded-3 border h-100">
+                            <div className="fw-bold text-dark mb-1" style={{ fontSize: '17px' }}>
+                              {formatCleanModelName(ex.model_name)}
+                            </div>
+                            <div className="text-dark" style={{ fontSize: '15px' }}>
+                              Prediction: <span className="fw-semibold">{ex.predicted_class || 'N/A'}</span>
+                            </div>
+                            <div className="text-secondary mt-1" style={{ fontSize: '15px' }}>
+                              Confidence:{' '}
+                              <span className="fw-semibold text-dark">
+                                {ex.confidence !== null && ex.confidence !== undefined
+                                  ? `${(Number(ex.confidence) * 100).toFixed(1)}%`
+                                  : 'N/A'}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+
+                      {isoExecuted && (
+                        <div className="col-12 col-md-6">
+                          <div className="p-3 bg-white rounded-3 border h-100">
+                            <div className="fw-bold text-dark mb-1" style={{ fontSize: '17px' }}>Anomaly Detection</div>
+                            <div className="text-dark" style={{ fontSize: '15px' }}>
+                              Result:{' '}
+                              <span className={`fw-semibold ${selectedReport.is_anomaly ? 'text-danger' : 'text-success'}`}>
+                                {selectedReport.is_anomaly ? 'Anomaly detected' : 'No anomaly detected'}
+                              </span>
+                            </div>
+                            <div className="text-secondary mt-1" style={{ fontSize: '15px' }}>
+                              Anomaly score:{' '}
+                              <span className="fw-semibold font-monospace text-dark">
+                                {selectedReport.anomaly_score !== null && selectedReport.anomaly_score !== undefined
+                                  ? Number(selectedReport.anomaly_score).toFixed(4)
+                                  : 'N/A'}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Visual SHAP Charts (one per model) */}
+                    {hasProdShap && (
+                      <ShapDivergingChart
+                        modelName="Random Forest"
+                        predictedClass={selectedReport.overall_prediction}
+                        baseValue={selectedReport.base_value}
+                        items={prodShapItems}
+                      />
+                    )}
+
+                    {shadowShaps.map((sh, idx) => (
+                      <ShapDivergingChart
+                        key={sh.explained_model || sh.model_name || idx}
+                        modelName={formatCleanModelName(sh.model_name || sh.explained_model)}
+                        predictedClass={sh.explained_class}
+                        baseValue={sh.base_value}
+                        reconstructionVerified={sh.reconstruction_verified}
+                        reconstructionError={sh.reconstruction_error}
+                        items={buildShapChartItems(sh.top_positive_features, sh.top_negative_features)}
+                      />
+                    ))}
+
+                    {!hasProdShap && shadowShaps.length === 0 && (prodModels.length > 0 || shadowExecs.length > 0) && (
+                      <div className="p-3 bg-white rounded-3 border text-secondary" style={{ fontSize: '14px' }}>
+                        SHAP feature explanations were not available for this assessment.
+                      </div>
+                    )}
                   </div>
-                </div>
-              )}
+                );
+              })()}
 
               {/* Problems Found & Expected Improvement (Simplified User View) */}
               <div className="card border-0 bg-light p-3 border rounded-3 mb-4">
@@ -993,8 +1413,9 @@ const DataQualityExplainability = () => {
                       const isExpanded = expandedCardKeys.has(cardKey);
 
                       const sheetOrPath = rec.logical_path || selectedReport.source_provenance?.logical_path || selectedReport.source_provenance?.sheet_name || 'Main Sheet';
-                      const physicalRow = rec.physical_row || selectedReport.source_provenance?.physical_row || rec.record_id || '1';
-                      const locationSummary = `${sheetOrPath} → Row ${physicalRow}`;
+                      const physicalRow = rec.physical_row || selectedReport.source_provenance?.physical_row || rec.record_id || '';
+                      const isTabularReport = !selectedReport?.file_category || selectedReport.file_category === 'tabular';
+                      const locationSummary = isTabularReport && physicalRow ? `${sheetOrPath} → Row ${physicalRow}` : sheetOrPath;
 
                       return (
                         <div key={idx} className="p-3 bg-white rounded border border-secondary border-opacity-25 shadow-sm overflow-hidden">
@@ -1005,13 +1426,23 @@ const DataQualityExplainability = () => {
                               {rec.field_name && (
                                 <span className="badge bg-light text-dark border text-wrap text-break">Field: {rec.field_name}</span>
                               )}
+                              {rec.affected_records_count !== undefined && rec.affected_records_count !== null && (
+                                <span className="badge bg-info-subtle text-dark border">{rec.affected_records_count} Affected</span>
+                              )}
                             </div>
                             
                             <div className="d-flex flex-column align-items-end gap-1 ms-auto text-end">
                               {rec.quantifiable !== false && rec.projected_overall_score !== undefined ? (
-                                <span className="small text-success fw-bold">
-                                  Quality Score if this problem is fixed: {rec.projected_overall_score} / 100
-                                </span>
+                                <>
+                                  <span className="small text-success fw-bold">
+                                    Quality Score if this problem is fixed: {rec.projected_overall_score} / 100
+                                  </span>
+                                  {rec.projection_assumptions && (
+                                    <span className="small text-muted" style={{ maxWidth: '280px', fontSize: '0.72rem' }}>
+                                      {rec.projection_status ? `[${rec.projection_status}] ` : ''}{rec.projection_assumptions}
+                                    </span>
+                                  )}
+                                </>
                               ) : (
                                 <span className="small text-muted fw-bold">
                                   Impact: Recalculated after correction
@@ -1035,8 +1466,19 @@ const DataQualityExplainability = () => {
                             </div>
                             <div className="mb-1">
                               <strong className="text-primary small font-monospace">📍 WHERE: </strong>
-                              <span className="font-monospace text-secondary">{rec.problem_where || locationSummary}</span>
+                              <span className="font-monospace text-secondary">
+                                {rec.problem_where || locationSummary}
+                                {(rec.sample_cell_refs?.length > 0 || rec.cell_ref)
+                                  ? ` (Cells: ${rec.sample_cell_refs?.length > 0 ? rec.sample_cell_refs.join(', ') : rec.cell_ref})`
+                                  : ''}
+                              </span>
                             </div>
+                            {rec.current_value && (
+                              <div className="mb-1">
+                                <strong className="text-secondary small font-monospace">🔎 VALUE: </strong>
+                                <span className="font-monospace text-dark">{rec.current_value}</span>
+                              </div>
+                            )}
                             <div className="mb-1">
                               <strong className="text-warning-emphasis small font-monospace">💡 WHY: </strong>
                               <span className="text-dark">{rec.problem_why || rec.recommendation}</span>
@@ -1091,9 +1533,21 @@ const DataQualityExplainability = () => {
                       );
                     })}
                   </div>
+                ) : selectedReport?.diagnostic_status === 'NO_ACTIONABLE_FINDINGS' ? (
+                  <div className="text-center py-4 text-success small fw-bold">
+                    ✓ No actionable findings identified (NO_ACTIONABLE_FINDINGS). {selectedReport?.diagnostic_summary || `Quality score achieved: ${Number(overallScore).toFixed(1)} / 100.`}
+                  </div>
+                ) : hasValidOverallScore && Number(overallScore) < 95 ? (
+                  <div className="text-center py-4 text-warning small fw-bold">
+                    ⚠️ Quality score is {Number(overallScore).toFixed(1)} / 100 (Grade {datasetGrade}), but insufficient diagnostic findings were persisted for this assessment.
+                  </div>
+                ) : !hasValidOverallScore ? (
+                  <div className="text-center py-4 text-secondary small fw-bold">
+                    ℹ️ Insufficient diagnostic evidence available to list actionable corrections for this report.
+                  </div>
                 ) : (
                   <div className="text-center py-4 text-success small fw-bold">
-                    ✓ No actionable corrections identified for this dataset. Quality score achieved: {overallScore?.toFixed(1)} / 100!
+                    ✓ No actionable corrections identified for this dataset. Quality score achieved: {Number(overallScore).toFixed(1)} / 100!
                   </div>
                 )}
               </div>
@@ -1140,10 +1594,16 @@ const DataQualityExplainability = () => {
                     )}
 
                     <div className="row g-2 mb-3 text-secondary">
-                      <div className="col-6"><strong>Classifier Model:</strong> {selectedReport.processing_trace?.model_used || 'Random Forest / Rule Engine'}</div>
-                      <div className="col-6"><strong>Prediction Class:</strong> {selectedReport.overall_prediction}</div>
-                      <div className="col-6"><strong>Confidence Level:</strong> {(selectedReport.confidence_score * 100).toFixed(1)}%</div>
-                      <div className="col-6"><strong>SHAP Status:</strong> {selectedReport.shap_status || 'AVAILABLE'}</div>
+                      <div className="col-6"><strong>Classifier Model:</strong> {selectedReport.processing_trace?.model_used || selectedReport.champion_model || 'Not Applied'}</div>
+                      <div className="col-6"><strong>Prediction Source:</strong> {selectedReport.prediction_source || selectedReport.processing_trace?.prediction_source || (selectedReport.processing_trace?.fallback_used ? 'Rule Engine' : 'N/A')}</div>
+                      <div className="col-6"><strong>Prediction Class:</strong> {selectedReport.overall_prediction || 'N/A'}</div>
+                      <div className="col-6"><strong>Confidence Level:</strong> {selectedReport.confidence_score !== null && selectedReport.confidence_score !== undefined ? `${(selectedReport.confidence_score * 100).toFixed(1)}%` : 'N/A'}</div>
+                      <div className="col-6"><strong>SHAP Status:</strong> {selectedReport.shap_status || 'NOT_AVAILABLE'}</div>
+                      <div className="col-6"><strong>Anomaly Status:</strong> {selectedReport.anomaly_status || 'NOT_AVAILABLE'}</div>
+                      <div className="col-6"><strong>Fallback Used:</strong> {String(Boolean(selectedReport.fallback_used ?? selectedReport.processing_trace?.fallback_used))}</div>
+                      {(selectedReport.fallback_reason || selectedReport.processing_trace?.fallback_reason) && (
+                        <div className="col-12"><strong>Fallback Reason:</strong> {selectedReport.fallback_reason || selectedReport.processing_trace?.fallback_reason}</div>
+                      )}
                       <div className="col-6"><strong>Calculation Time:</strong> {selectedReport.processing_trace?.time_ms ?? 0.0} ms</div>
                     </div>
                     <hr className="my-2 border-secondary" />

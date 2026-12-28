@@ -1,0 +1,2163 @@
+Transaction ID,Item,Quantity,Price Per Unit,Total Spent,Payment Method,Location,Transaction Date
+TXN_4977031,UNKNOWN,ERROR,3.0,12.0,Cash,,
+TXN_2548360,Salad,,,,Cash,,
+TXN_7619095,,,,,Cash,In-store,2023-05-03
+TXN_2847255,UNKNOWN,,ERROR,nan,ERROR,,
+TXN_6769710,Juice,2,,,Cash,In-store,
+TXN_3709394,Juice,,3.0,,,nan,nan
+TXN_3567645,ERROR,4,UNKNOWN,16.0,Credit Card,Takeaway,
+TXN_5132361,Sandwich,UNKNOWN,4.0,12.0,Digital Wallet,,
+TXN_5183041,,5,UNKNOWN,5.0,,,
+TXN_5695074,Juice,,nan,12.0,,Takeaway,2023-04-10
+TXN_8853997,,,ERROR,,Digital Wallet,Takeaway,2023-10-09
+TXN_1080432,,2,5.0,10.0,Credit Card,In-store,ERROR
+TXN_8078640,,nan,,12.0,,,2023-11-03
+TXN_8614868,ERROR,,4.0,,nan,Takeaway,
+TXN_6421134,,,,nan,Cash,Takeaway,2023-11-03
+TXN_3068204,,nan,ERROR,nan,,,2023-10-03
+TXN_4726376,,,3.0,6.0,UNKNOWN,ERROR,
+TXN_6420335,,,2.0,,Cash,nan,2023-07-16
+TXN_3829165,,,3.0,12.0,Cash,,nan
+TXN_3748616,,UNKNOWN,,,Credit Card,,
+TXN_5266394,,,nan,,,,2023-10-28
+TXN_8976658,Tea,,1.5,3.0,Credit Card,In-store,2023-08-16
+TXN_5220895,,,,25.0,,In-store,2023-06-10
+TXN_3085509,Coffee,4,UNKNOWN,ERROR,,,ERROR
+TXN_9999113,Juice,4,nan,12.0,,,UNKNOWN
+TXN_8779771,Coffee,,2.0,8.0,,In-store,2023-07-25
+TXN_3808639,Juice,2,3.0,6.0,Digital Wallet,ERROR,2023-12-15
+TXN_4358673,,5,1.0,,,,2023-12-28
+TXN_4368416,,,,,Credit Card,,
+TXN_9096052,ERROR,4,4.0,16.0,,,ERROR
+TXN_3407169,Sandwich,,4.0,,,In-store,2023-03-11
+TXN_1150033,Juice,,,,,In-store,
+TXN_8700451,,,,nan,Credit Card,Takeaway,
+TXN_6380550,,,,,,,
+TXN_4885518,Salad,3,5.0,,,,
+TXN_5072031,Cake,2,UNKNOWN,,,Takeaway,2023-03-23
+TXN_4062737,,,ERROR,,Cash,In-store,
+TXN_3978874,,5,4.0,20.0,,In-store,2023-03-13
+TXN_8007337,,2,,ERROR,,Takeaway,2023-11-01
+TXN_6000201,Cookie,3,,3.0,,,
+TXN_2950680,Coffee,2,2.0,,,,ERROR
+TXN_4088917,Coffee,3,ERROR,6.0,,,
+TXN_3779366,Cookie,1,1.0,,,,2023-04-15
+TXN_3171373,Smoothie,,UNKNOWN,,,nan,nan
+TXN_3857960,,4,5.0,ERROR,,,2023-04-26
+TXN_9250710,,1,5.0,ERROR,Cash,In-store,2023-05-28
+TXN_4291940,,,nan,9.0,,UNKNOWN,
+TXN_6623508,Cookie,5,ERROR,,Digital Wallet,Takeaway,2023-05-18
+TXN_2230167,,,3.0,,nan,Takeaway,2023-09-22
+TXN_3786188,UNKNOWN,3,1.5,,nan,In-store,ERROR
+TXN_9642066,,3,,nan,Credit Card,,2023-08-31
+TXN_1583597,Salad,,,nan,,In-store,2023-05-10
+TXN_1967565,nan,5,,,Credit Card,Takeaway,
+TXN_2029497,Sandwich,2,4.0,8.0,Cash,Takeaway,
+TXN_7852990,,,,,Digital Wallet,Takeaway,
+TXN_2059647,,1,1.5,UNKNOWN,Digital Wallet,In-store,2023-05-29
+TXN_2485183,,5,,,ERROR,UNKNOWN,2023-07-07
+TXN_9401522,Sandwich,,,16.0,,ERROR,
+TXN_8982764,Cake,5,3.0,15.0,,,2023-11-23
+TXN_1153869,ERROR,5,ERROR,20.0,Credit Card,Takeaway,
+TXN_1157817,Smoothie,1,,4.0,Digital Wallet,,2023-04-25
+TXN_2020318,,,1.5,,Digital Wallet,In-store,
+TXN_4912930,,,4.0,,,,
+TXN_3723007,,3,1.5,,Digital Wallet,In-store,2023-05-18
+TXN_7559388,Salad,4,ERROR,20.0,nan,Takeaway,2023-02-26
+TXN_8540499,Cookie,,,,Cash,UNKNOWN,
+TXN_6795640,Cookie,4,,4.0,,,ERROR
+TXN_6702428,Coffee,5,,,Cash,Takeaway,2023-08-11
+TXN_7838964,Sandwich,,,ERROR,,,2023-06-15
+TXN_7275407,,,nan,,,,
+TXN_9472241,,,5.0,nan,ERROR,,
+TXN_1846004,Juice,UNKNOWN,,9.0,Cash,In-store,2023-05-21
+TXN_7773968,Sandwich,5,4.0,,,,
+TXN_9081088,,,1.5,,,Takeaway,nan
+TXN_1130191,Smoothie,,4.0,8.0,,,2023-04-06
+TXN_1040764,,,2.0,6.0,,Takeaway,nan
+TXN_2100697,Coffee,,nan,,Digital Wallet,,UNKNOWN
+TXN_5079340,Cookie,,,ERROR,Cash,In-store,ERROR
+TXN_1380601,,,ERROR,,Digital Wallet,,
+TXN_2052395,Smoothie,3,,12.0,,nan,2023-07-06
+TXN_8256593,Salad,,5.0,10.0,,,2023-08-09
+TXN_9271457,ERROR,,,,,,nan
+TXN_5392603,,1,,,Cash,,2023-05-14
+TXN_9263299,nan,nan,,nan,,,
+TXN_1436343,,,1.0,1.0,UNKNOWN,In-store,2023-11-26
+TXN_1454467,,3,,,Cash,In-store,2023-03-15
+TXN_1916339,,ERROR,,UNKNOWN,UNKNOWN,UNKNOWN,2023-07-15
+TXN_8611035,,5,,,Digital Wallet,In-store,
+TXN_3595735,Tea,,ERROR,,nan,,2023-03-26
+TXN_6169633,,,5.0,nan,nan,,
+TXN_4518102,Tea,,UNKNOWN,,Credit Card,,2023-02-08
+TXN_3666858,Cake,,3.0,,Credit Card,In-store,2023-12-27
+TXN_1564754,Salad,ERROR,5.0,,,,2023-03-14
+TXN_1824506,Cake,,3.0,,,nan,2023-03-02
+TXN_4732351,,1,,,,nan,
+TXN_4980036,Cake,2,3.0,UNKNOWN,Cash,Takeaway,ERROR
+TXN_3022839,,5,2.0,10.0,Digital Wallet,,nan
+TXN_7701070,Coffee,,,,,nan,
+TXN_8048037,Sandwich,,,,,Takeaway,
+TXN_1887522,Sandwich,,4.0,,,ERROR,
+TXN_6769465,Juice,ERROR,,,Digital Wallet,In-store,2023-06-13
+TXN_8209125,ERROR,3,,3.0,,Takeaway,2023-01-30
+TXN_4134253,ERROR,,1.5,,,,
+TXN_3234877,Coffee,4,,,,,
+TXN_8502094,Juice,,,,Credit Card,nan,2023-03-21
+TXN_7633490,,nan,,,,Takeaway,nan
+TXN_9292230,,4,,6.0,Credit Card,,
+TXN_8006668,,nan,,,,UNKNOWN,2023-12-22
+TXN_3560062,Cookie,1,,nan,,,
+TXN_6360132,,,,ERROR,,,
+TXN_7864939,Sandwich,,nan,12.0,Digital Wallet,In-store,
+TXN_3779640,,,1.5,,nan,In-store,2023-05-16
+TXN_8136881,,,,,Cash,In-store,ERROR
+TXN_3981449,nan,UNKNOWN,nan,,,In-store,ERROR
+TXN_4033802,,3,1.5,4.5,,,
+TXN_4696439,,1,,,,In-store,
+TXN_8826983,,5,4.0,20.0,Cash,,ERROR
+TXN_2947822,,,UNKNOWN,12.0,ERROR,In-store,2023-10-27
+TXN_2493446,,nan,,,Cash,,
+TXN_4538354,nan,ERROR,UNKNOWN,nan,,,
+TXN_2690314,Tea,5,1.5,,,,nan
+TXN_1387401,,4,,,nan,In-store,
+TXN_2062854,,4,4.0,ERROR,Digital Wallet,Takeaway,
+TXN_3381656,,nan,,,,,
+TXN_1183995,UNKNOWN,,,,,,
+TXN_7578769,Sandwich,,ERROR,20.0,nan,,
+TXN_3515664,Coffee,,,4.0,Cash,,2023-09-25
+TXN_4669664,,,1.0,,nan,,2023-12-21
+TXN_3826038,Salad,,,,,,
+TXN_9266394,,,1.0,,,In-store,
+TXN_6152588,Coffee,3,,nan,,Takeaway,2023-11-21
+TXN_5739806,ERROR,nan,4.0,12.0,Credit Card,In-store,
+TXN_1124753,,nan,5.0,20.0,Digital Wallet,,
+TXN_7611120,,,3.0,6.0,UNKNOWN,,
+TXN_6316959,Tea,,nan,,nan,In-store,
+TXN_1123138,,,,,Cash,,2023-02-10
+TXN_9212503,,2,,,Digital Wallet,UNKNOWN,2023-10-08
+TXN_2806243,,,,20.0,,Takeaway,ERROR
+TXN_3286932,Cookie,1,,1.0,,,
+TXN_3481470,Salad,4,5.0,20.0,,nan,
+TXN_3469469,,1,nan,nan,Digital Wallet,In-store,2023-10-25
+TXN_8958593,Juice,,,15.0,Digital Wallet,nan,2023-07-08
+TXN_2383598,Sandwich,,,,ERROR,,
+TXN_2211685,,,,,Credit Card,,
+TXN_5933480,nan,,UNKNOWN,UNKNOWN,,,2023-09-04
+TXN_5447508,,3,,12.0,,,
+TXN_5686113,,5,,,,,ERROR
+TXN_9347203,Sandwich,,UNKNOWN,20.0,Cash,,2023-04-15
+TXN_3383926,ERROR,3,3.0,9.0,,,2023-07-08
+TXN_6905718,,,ERROR,25.0,Credit Card,,2023-02-20
+TXN_9097641,,4,,nan,,nan,2023-12-16
+TXN_8536115,,1,3.0,nan,UNKNOWN,,2023-07-11
+TXN_3468006,Smoothie,,,,Credit Card,,2023-07-28
+TXN_7604541,,,,12.0,Credit Card,In-store,
+TXN_9238689,ERROR,,3.0,3.0,Digital Wallet,,nan
+TXN_2601689,,4,5.0,,Digital Wallet,Takeaway,
+TXN_6428182,,5,,,,In-store,2023-11-10
+TXN_6830557,,3,,6.0,nan,Takeaway,
+TXN_6371264,,,4.0,20.0,,ERROR,2023-02-27
+TXN_4690833,Cake,,,,UNKNOWN,UNKNOWN,
+TXN_7946489,ERROR,1,,3.0,,Takeaway,
+TXN_8661288,Salad,2,5.0,,,,
+TXN_1773873,ERROR,5,5.0,,ERROR,UNKNOWN,2023-06-10
+TXN_4570711,Sandwich,ERROR,,ERROR,UNKNOWN,,2023-12-11
+TXN_1526864,Smoothie,3,4.0,,,In-store,UNKNOWN
+TXN_9866728,Juice,1,3.0,3.0,Cash,nan,
+TXN_1706201,Coffee,3,,,Credit Card,,
+TXN_2498488,,2,4.0,8.0,Digital Wallet,Takeaway,
+TXN_4431179,,,,,,,ERROR
+TXN_6347472,Tea,,,1.5,ERROR,,2023-03-22
+TXN_6581437,Coffee,,2.0,10.0,,Takeaway,
+TXN_6128621,,3,nan,,UNKNOWN,UNKNOWN,
+TXN_1869814,,,,,,nan,2023-05-24
+TXN_6910915,nan,4,,6.0,,Takeaway,
+TXN_5576265,,UNKNOWN,,,UNKNOWN,,
+TXN_1046394,ERROR,,4.0,,Cash,ERROR,ERROR
+TXN_2914088,nan,5,5.0,25.0,,,
+TXN_6571898,,ERROR,3.0,9.0,Digital Wallet,Takeaway,
+TXN_2108486,Juice,4,,,Digital Wallet,Takeaway,2023-12-28
+TXN_5315441,Smoothie,,nan,ERROR,Digital Wallet,,2023-10-31
+TXN_2447261,,3,1.0,3.0,Credit Card,,2023-10-15
+TXN_1460963,Coffee,3,,UNKNOWN,nan,,
+TXN_6691767,,2,5.0,,,,2023-02-05
+TXN_6932070,,,1.5,,nan,,2023-06-10
+TXN_4640977,,3,,,Credit Card,ERROR,2023-02-11
+TXN_7896721,Cake,3,,,UNKNOWN,,2023-04-22
+TXN_7906197,,5,4.0,,,UNKNOWN,2023-01-02
+TXN_8066743,,,ERROR,,,,
+TXN_4005014,UNKNOWN,,,4.0,,Takeaway,2023-07-10
+TXN_4478185,,,UNKNOWN,nan,ERROR,ERROR,
+TXN_1026827,nan,4,1.0,4.0,UNKNOWN,,ERROR
+TXN_5369555,Juice,,ERROR,12.0,Cash,,
+TXN_8187656,Tea,,nan,,Credit Card,Takeaway,2023-05-01
+TXN_6463415,Coffee,,,,Digital Wallet,,nan
+TXN_4634772,,3,UNKNOWN,9.0,,In-store,
+TXN_8034156,,ERROR,,,,In-store,
+TXN_2163229,Cookie,4,,,Cash,Takeaway,
+TXN_1343750,,,1.0,,Digital Wallet,Takeaway,
+TXN_8022689,ERROR,,,1.5,UNKNOWN,Takeaway,
+TXN_2416816,Smoothie,,nan,20.0,,In-store,2023-10-19
+TXN_1778707,UNKNOWN,,,,Credit Card,,UNKNOWN
+TXN_3746260,Smoothie,nan,4.0,,Digital Wallet,Takeaway,2023-08-26
+TXN_4594922,,2,UNKNOWN,10.0,,,
+TXN_3760598,UNKNOWN,,3.0,,,In-store,2023-10-24
+TXN_7679707,Tea,1,UNKNOWN,,,In-store,2023-07-22
+TXN_5007619,Cake,UNKNOWN,3.0,ERROR,Credit Card,,2023-07-05
+TXN_9625287,,2,3.0,,,,2023-07-08
+TXN_5630457,,,4.0,4.0,ERROR,,UNKNOWN
+TXN_4487966,,,3.0,9.0,Cash,In-store,
+TXN_3663712,Tea,4,1.5,,,Takeaway,
+TXN_9140598,Juice,1,nan,UNKNOWN,,Takeaway,
+TXN_6287890,Tea,,1.5,7.5,,Takeaway,
+TXN_1866028,Tea,,,,Credit Card,,nan
+TXN_6024625,Coffee,,,,,,
+TXN_7470910,,,,,,In-store,2023-11-22
+TXN_1116119,,4,,16.0,Digital Wallet,In-store,
+TXN_3471223,Coffee,,,,,,
+TXN_5021925,Tea,nan,,6.0,Cash,UNKNOWN,UNKNOWN
+TXN_2178735,,,,ERROR,,,2023-07-24
+TXN_5014959,Cookie,2,ERROR,2.0,Credit Card,In-store,2023-11-28
+TXN_5348445,Salad,ERROR,5.0,25.0,Digital Wallet,,2023-11-15
+TXN_7215985,,nan,,6.0,,ERROR,UNKNOWN
+TXN_7448296,,,1.0,,,ERROR,
+TXN_1494608,,nan,ERROR,,Credit Card,,
+TXN_5892508,Smoothie,,,4.0,Credit Card,,2023-03-21
+TXN_5546684,,,,,Credit Card,,
+TXN_5009706,nan,2,,,,ERROR,2023-09-20
+TXN_3380698,Coffee,3,2.0,,UNKNOWN,Takeaway,2023-12-15
+TXN_1512118,Salad,4,ERROR,20.0,Cash,,2023-03-01
+TXN_4033888,,,,8.0,Cash,UNKNOWN,
+TXN_7880148,,,3.0,,,Takeaway,2023-12-12
+TXN_4187420,Cake,,,9.0,Digital Wallet,In-store,2023-01-31
+TXN_9553579,,,,,,,2023-10-03
+TXN_3854285,UNKNOWN,,5.0,,,Takeaway,
+TXN_5614488,ERROR,1,4.0,,Credit Card,,2023-07-22
+TXN_6035534,Salad,,,UNKNOWN,Credit Card,ERROR,
+TXN_7201724,,,nan,5.0,,,
+TXN_6113876,Cake,3,nan,,UNKNOWN,nan,
+TXN_6450138,Cake,1,3.0,3.0,,UNKNOWN,
+TXN_7085875,,3,nan,9.0,,,
+TXN_9313535,UNKNOWN,1,nan,,Digital Wallet,,2023-06-04
+TXN_5583534,Cookie,,,2.0,Cash,,
+TXN_1438257,,,ERROR,UNKNOWN,,Takeaway,2023-06-13
+TXN_3963927,,,4.0,,Credit Card,,2023-01-03
+TXN_7023528,UNKNOWN,5,UNKNOWN,,Cash,In-store,2023-10-28
+TXN_9124680,,2,,,Cash,Takeaway,
+TXN_1591640,ERROR,,,6.0,,In-store,2023-05-26
+TXN_1697018,Juice,nan,UNKNOWN,12.0,Digital Wallet,,nan
+TXN_2667225,ERROR,,5.0,,,In-store,2023-11-21
+TXN_9159212,,ERROR,,ERROR,,,
+TXN_3282436,,ERROR,,UNKNOWN,Credit Card,In-store,2023-12-14
+TXN_8465274,,3,3.0,,,Takeaway,
+TXN_8330446,,3,nan,,,,
+TXN_9769410,,1,,,,,
+TXN_8808034,,,,,Cash,In-store,2023-08-09
+TXN_6189334,Sandwich,1,,,Cash,,nan
+TXN_6908287,Cookie,,,ERROR,Cash,,2023-08-04
+TXN_6829707,ERROR,1,4.0,nan,Cash,Takeaway,
+TXN_7303706,Coffee,,UNKNOWN,4.0,,In-store,
+TXN_1730647,,,,15.0,Digital Wallet,In-store,nan
+TXN_4936135,Coffee,4,,8.0,Cash,In-store,ERROR
+TXN_4496665,Sandwich,,ERROR,8.0,Digital Wallet,nan,2023-12-10
+TXN_8209794,,5,,10.0,,,
+TXN_3330687,,,3.0,ERROR,,UNKNOWN,
+TXN_5354746,,,2.0,8.0,Digital Wallet,Takeaway,ERROR
+TXN_3736798,,,UNKNOWN,,Digital Wallet,,
+TXN_6719521,,nan,ERROR,,,,
+TXN_1022523,Salad,ERROR,nan,,Cash,In-store,ERROR
+TXN_6202015,Cookie,2,,,,,nan
+TXN_5913013,,,,UNKNOWN,Credit Card,Takeaway,nan
+TXN_7433269,,1,1.5,,,ERROR,2023-05-18
+TXN_9983356,,,nan,8.0,,,
+TXN_9408993,Sandwich,1,nan,UNKNOWN,,,2023-08-19
+TXN_7810285,Cake,,,ERROR,Cash,,UNKNOWN
+TXN_1961595,,ERROR,,,Digital Wallet,In-store,
+TXN_9056301,,2,nan,,,Takeaway,nan
+TXN_7609781,Smoothie,3,4.0,12.0,,UNKNOWN,2023-03-13
+TXN_8398059,,1,ERROR,nan,,Takeaway,2023-10-15
+TXN_9991225,Cake,,ERROR,UNKNOWN,Credit Card,Takeaway,
+TXN_8734476,Tea,1,UNKNOWN,1.5,ERROR,,2023-09-12
+TXN_6471962,Sandwich,,4.0,16.0,,,2023-09-21
+TXN_8361255,,3,3.0,ERROR,,Takeaway,
+TXN_8186625,UNKNOWN,1,,,,,UNKNOWN
+TXN_2946829,Cookie,UNKNOWN,,2.0,Digital Wallet,,
+TXN_8750849,Cake,2,,,Credit Card,Takeaway,2023-03-03
+TXN_1973716,,4,,20.0,UNKNOWN,In-store,2023-01-21
+TXN_1105589,nan,nan,ERROR,10.0,,nan,2023-07-04
+TXN_5412834,,,ERROR,ERROR,,,ERROR
+TXN_1389258,Salad,UNKNOWN,,,Cash,nan,2023-12-31
+TXN_4310310,Cake,,,ERROR,,,
+TXN_6411716,,ERROR,,12.0,Credit Card,In-store,
+TXN_6129205,Sandwich,,,,,In-store,2023-07-20
+TXN_4832513,,,1.0,5.0,Credit Card,,
+TXN_2471972,,,,1.0,,Takeaway,
+TXN_6555617,,,,,ERROR,Takeaway,
+TXN_7538570,Smoothie,nan,4.0,16.0,nan,,
+TXN_8789116,Salad,,,25.0,Digital Wallet,Takeaway,2023-01-13
+TXN_8930109,,nan,1.0,,Digital Wallet,Takeaway,2023-05-17
+TXN_9799798,Coffee,,2.0,,,,
+TXN_1681153,Juice,,ERROR,,nan,nan,2023-02-09
+TXN_4255503,,UNKNOWN,2.0,,Digital Wallet,Takeaway,
+TXN_2385697,Coffee,nan,,ERROR,Cash,,nan
+TXN_9151321,,4,,,Cash,In-store,2023-01-05
+TXN_1602799,Cake,nan,3.0,12.0,,,2023-03-23
+TXN_9579181,Sandwich,1,UNKNOWN,,Digital Wallet,In-store,2023-05-24
+TXN_1388606,Cake,3,3.0,9.0,Digital Wallet,ERROR,2023-08-31
+TXN_2336857,,3,,,,In-store,2023-08-02
+TXN_5792655,ERROR,1,3.0,3.0,,,2023-12-21
+TXN_7782538,,,UNKNOWN,,ERROR,Takeaway,2023-08-15
+TXN_6404763,,UNKNOWN,4.0,,,Takeaway,ERROR
+TXN_5788769,,1,,,Cash,In-store,
+TXN_9354616,,,1.5,6.0,,,2023-01-27
+TXN_5268203,Cake,nan,UNKNOWN,3.0,,Takeaway,
+TXN_5226635,UNKNOWN,4,nan,ERROR,,Takeaway,
+TXN_3912727,,5,,,,Takeaway,2023-04-13
+TXN_6983139,,,5.0,,,Takeaway,2023-12-18
+TXN_5977414,,,,,UNKNOWN,,2023-08-06
+TXN_8550184,Juice,,3.0,,,,UNKNOWN
+TXN_6962242,Juice,1,UNKNOWN,3.0,Digital Wallet,UNKNOWN,ERROR
+TXN_4548466,,4,1.5,,,,
+TXN_9212178,Juice,nan,nan,3.0,,UNKNOWN,2023-11-18
+TXN_9201212,Smoothie,,4.0,,,Takeaway,2023-06-08
+TXN_7055260,,,,,,In-store,
+TXN_1757340,,ERROR,3.0,,Credit Card,,2023-12-29
+TXN_9390740,,2,,,,,ERROR
+TXN_1082421,Salad,nan,,,,,2023-12-19
+TXN_2142961,Coffee,UNKNOWN,2.0,,Credit Card,,2023-09-21
+TXN_1007347,Salad,4,UNKNOWN,,,,2023-08-28
+TXN_3455702,UNKNOWN,ERROR,5.0,5.0,,ERROR,UNKNOWN
+TXN_7794561,Juice,ERROR,3.0,UNKNOWN,,,2023-05-18
+TXN_7688625,,,,,,In-store,
+TXN_8831924,Coffee,3,2.0,,,,2023-07-12
+TXN_1360998,Cookie,,1.0,nan,,,
+TXN_4516901,Tea,,,,Credit Card,,2023-09-05
+TXN_6809170,Smoothie,4,,,,nan,2023-08-10
+TXN_8356338,UNKNOWN,5,5.0,25.0,UNKNOWN,,2023-08-06
+TXN_4737392,,,4.0,8.0,,,
+TXN_9538738,,4,2.0,ERROR,,nan,ERROR
+TXN_8837375,Sandwich,,nan,8.0,,Takeaway,2023-11-21
+TXN_9086541,,,,,UNKNOWN,In-store,2023-02-15
+TXN_8017969,Juice,nan,,3.0,,Takeaway,
+TXN_6667388,,3,nan,9.0,,,nan
+TXN_9425645,Cake,3,3.0,,,Takeaway,2023-03-19
+TXN_6747376,,,UNKNOWN,12.0,,In-store,
+TXN_2062269,,4,,,,,
+TXN_6712994,ERROR,3,2.0,UNKNOWN,Cash,Takeaway,nan
+TXN_6257776,Juice,ERROR,,,,In-store,2023-10-28
+TXN_6073195,,,4.0,12.0,,,2023-09-13
+TXN_4291132,,2,3.0,6.0,Credit Card,,2023-08-07
+TXN_2878078,,2,ERROR,,,Takeaway,2023-12-15
+TXN_7134579,,5,,5.0,,,2023-06-06
+TXN_6921057,Sandwich,,4.0,UNKNOWN,Digital Wallet,Takeaway,
+TXN_2335088,,4,,UNKNOWN,Cash,In-store,2023-10-27
+TXN_9778859,nan,,,,,Takeaway,
+TXN_5455079,UNKNOWN,2,5.0,,Cash,In-store,
+TXN_4134478,Juice,,3.0,6.0,ERROR,Takeaway,
+TXN_7296498,,,,UNKNOWN,Credit Card,,
+TXN_1865735,Smoothie,,,,,,
+TXN_5303275,Cookie,,,,,,
+TXN_9316158,Sandwich,,,,Cash,ERROR,
+TXN_2814866,nan,1,4.0,ERROR,Digital Wallet,,2023-07-29
+TXN_3915802,,,,6.0,Cash,Takeaway,
+TXN_2493262,,ERROR,nan,,Credit Card,Takeaway,2023-01-03
+TXN_6038791,,2,,6.0,,In-store,
+TXN_7730388,,5,1.0,,,ERROR,
+TXN_6363897,Salad,,nan,UNKNOWN,Credit Card,Takeaway,
+TXN_5624179,UNKNOWN,,1.0,1.0,Cash,UNKNOWN,
+TXN_3450160,,,,,nan,In-store,
+TXN_2023802,,2,,,Cash,In-store,2023-02-28
+TXN_3970335,,5,3.0,15.0,,,
+TXN_3648327,,,3.0,,,,UNKNOWN
+TXN_6188394,,,3.0,,,,ERROR
+TXN_2553803,Juice,,,,Cash,In-store,2023-12-29
+TXN_8018479,ERROR,nan,1.5,,,,2023-09-15
+TXN_3046108,Tea,,,,Digital Wallet,Takeaway,2023-01-15
+TXN_5855756,Sandwich,nan,nan,,,,2023-08-29
+TXN_6758675,nan,1,UNKNOWN,3.0,,,
+TXN_7681072,,1,,,Credit Card,,
+TXN_8789986,,2,,UNKNOWN,,nan,nan
+TXN_8382825,Coffee,5,,,,In-store,
+TXN_4486700,Cake,,ERROR,,UNKNOWN,,2023-02-08
+TXN_5085328,ERROR,4,2.0,UNKNOWN,Digital Wallet,Takeaway,2023-02-03
+TXN_6110386,,1,4.0,4.0,Cash,nan,ERROR
+TXN_8257774,,,UNKNOWN,UNKNOWN,Cash,Takeaway,2023-03-04
+TXN_1225638,,4,3.0,UNKNOWN,ERROR,Takeaway,2023-05-28
+TXN_5508620,Sandwich,,,nan,,ERROR,2023-08-26
+TXN_6762172,,5,2.0,10.0,,Takeaway,
+TXN_5861158,Sandwich,3,4.0,,,,UNKNOWN
+TXN_2848654,,5,,,,,
+TXN_3034652,Juice,,,,UNKNOWN,In-store,2023-11-04
+TXN_6607568,Coffee,nan,,,Cash,,ERROR
+TXN_9837568,Salad,,5.0,25.0,Cash,In-store,2023-04-17
+TXN_9425610,Sandwich,3,4.0,,UNKNOWN,,
+TXN_9749333,Cookie,5,nan,ERROR,,In-store,UNKNOWN
+TXN_7686476,Coffee,,,6.0,Digital Wallet,,
+TXN_7367474,nan,,3.0,15.0,,ERROR,ERROR
+TXN_3107619,Cookie,,1.0,2.0,nan,Takeaway,2023-05-31
+TXN_4679593,Juice,1,,,,In-store,2023-01-10
+TXN_1630051,,,nan,,Digital Wallet,,
+TXN_2566258,Cookie,ERROR,1.0,,Cash,Takeaway,
+TXN_5113993,Coffee,,,2.0,UNKNOWN,,2023-02-10
+TXN_2127588,UNKNOWN,,,12.0,Cash,In-store,2023-07-17
+TXN_5538713,,2,,,,nan,2023-09-20
+TXN_2565449,,3,,12.0,Credit Card,In-store,2023-10-04
+TXN_5767393,,3,4.0,UNKNOWN,,In-store,2023-09-11
+TXN_7134064,Smoothie,,UNKNOWN,20.0,ERROR,UNKNOWN,
+TXN_5486063,,UNKNOWN,4.0,12.0,nan,,
+TXN_2285849,Tea,,,,Credit Card,,2023-09-10
+TXN_9577271,Sandwich,,ERROR,UNKNOWN,UNKNOWN,In-store,2023-09-30
+TXN_7868879,UNKNOWN,,4.0,,ERROR,,2023-05-02
+TXN_6243519,Coffee,3,,,UNKNOWN,Takeaway,
+TXN_8668901,Juice,2,,6.0,Credit Card,,2023-06-30
+TXN_2195218,,,,12.0,ERROR,In-store,
+TXN_8753888,Cookie,4,1.0,,Credit Card,,
+TXN_8956534,,5,,10.0,nan,Takeaway,2023-06-05
+TXN_7957208,Tea,,,1.5,Digital Wallet,Takeaway,2023-04-14
+TXN_1749105,,,4.0,20.0,,In-store,
+TXN_1227800,,,3.0,,,,
+TXN_2699583,,5,,,Digital Wallet,In-store,2023-07-26
+TXN_2156218,,,4.0,,Digital Wallet,In-store,UNKNOWN
+TXN_8631468,Cake,,,3.0,Credit Card,,
+TXN_3620110,Coffee,,,,,,nan
+TXN_1005331,Coffee,UNKNOWN,,,,,
+TXN_1579182,,5,,15.0,,In-store,
+TXN_6236864,Tea,2,1.5,,Digital Wallet,,2023-08-17
+TXN_7201361,Smoothie,3,,,,ERROR,
+TXN_2229365,Sandwich,2,4.0,UNKNOWN,,In-store,
+TXN_7907499,,3,ERROR,,,,2023-04-18
+TXN_8360073,ERROR,4,,,,,2023-06-15
+TXN_5661891,Salad,1,,5.0,Digital Wallet,,
+TXN_9834415,UNKNOWN,2,nan,,Credit Card,,2023-12-28
+TXN_4002629,Cake,,3.0,,,In-store,ERROR
+TXN_6009395,,,,,,,UNKNOWN
+TXN_7125945,Cake,3,,,UNKNOWN,,
+TXN_5435751,Sandwich,,4.0,,Credit Card,Takeaway,2023-05-24
+TXN_6885561,,,4.0,12.0,UNKNOWN,,2023-06-24
+TXN_6304285,Cake,5,3.0,,,,2023-11-16
+TXN_3653328,,,,,,,UNKNOWN
+TXN_7770253,,5,,,,Takeaway,
+TXN_4371760,Smoothie,,4.0,8.0,Cash,In-store,
+TXN_3023841,,3,,,Digital Wallet,,UNKNOWN
+TXN_5448602,,,,,Credit Card,,
+TXN_1346517,Coffee,UNKNOWN,2.0,2.0,nan,Takeaway,UNKNOWN
+TXN_9277534,Smoothie,,,,Credit Card,,
+TXN_6145837,,,3.0,,,,2023-08-27
+TXN_5067056,,1,,4.0,Cash,In-store,
+TXN_8626161,Smoothie,,4.0,12.0,,,
+TXN_7099050,Salad,3,5.0,15.0,Credit Card,Takeaway,
+TXN_4784128,Sandwich,3,,12.0,,,
+TXN_5560205,,3,,,,UNKNOWN,
+TXN_6119798,Salad,1,5.0,,Credit Card,In-store,2023-09-19
+TXN_9793353,,nan,,,,,
+TXN_2064360,Coffee,,,8.0,,,
+TXN_4488222,Tea,,,4.5,ERROR,,
+TXN_1672443,Coffee,,,ERROR,,ERROR,2023-10-03
+TXN_6277500,,nan,,,Credit Card,,
+TXN_6671827,nan,ERROR,5.0,5.0,,,2023-08-09
+TXN_5894676,,5,,,nan,ERROR,2023-06-17
+TXN_4030197,,3,5.0,ERROR,Credit Card,,2023-03-05
+TXN_3912836,Salad,1,,5.0,nan,In-store,
+TXN_7054393,nan,2,,4.0,,,ERROR
+TXN_1395083,,1,,3.0,,In-store,
+TXN_8308672,UNKNOWN,ERROR,5.0,,Digital Wallet,Takeaway,ERROR
+TXN_3190959,,nan,1.5,,,Takeaway,
+TXN_3818464,Cake,2,,6.0,,,nan
+TXN_7415686,,,4.0,,,In-store,ERROR
+TXN_7231548,Smoothie,3,,12.0,,,2023-11-06
+TXN_5956755,,,4.0,20.0,Digital Wallet,Takeaway,ERROR
+TXN_8002886,,5,2.0,10.0,,,2023-05-28
+TXN_7694491,ERROR,nan,nan,nan,Cash,In-store,
+TXN_2568101,,,UNKNOWN,ERROR,,Takeaway,
+TXN_3247340,ERROR,,,,,,UNKNOWN
+TXN_4064245,nan,ERROR,3.0,ERROR,Credit Card,,
+TXN_8777692,Coffee,nan,2.0,nan,,nan,
+TXN_6626427,Cookie,,ERROR,,Digital Wallet,,2023-02-13
+TXN_4824773,Salad,,,,,Takeaway,
+TXN_4563646,Juice,5,nan,,,Takeaway,
+TXN_1738607,,2,3.0,,,In-store,
+TXN_3927733,nan,,,,Credit Card,Takeaway,UNKNOWN
+TXN_9489176,Juice,UNKNOWN,,15.0,Digital Wallet,nan,nan
+TXN_4301188,,,,16.0,Credit Card,In-store,
+TXN_7865220,,,4.0,ERROR,,Takeaway,
+TXN_9270865,nan,2,4.0,8.0,Credit Card,,
+TXN_1248436,Cake,nan,3.0,12.0,,,2023-08-14
+TXN_5413274,Smoothie,,4.0,,,In-store,
+TXN_2345373,,3,,,UNKNOWN,Takeaway,2023-02-20
+TXN_9587015,Salad,,,15.0,,,
+TXN_6915899,,3,,15.0,Credit Card,In-store,2023-05-29
+TXN_5198524,Cake,1,,3.0,Credit Card,In-store,2023-06-14
+TXN_6786340,Coffee,nan,,,,Takeaway,UNKNOWN
+TXN_1730850,,UNKNOWN,3.0,,nan,Takeaway,UNKNOWN
+TXN_9833245,,,,,Digital Wallet,,2023-04-30
+TXN_8792638,nan,3,1.5,4.5,,,2023-07-02
+TXN_3493951,Smoothie,,4.0,,nan,,2023-08-20
+TXN_3303114,,4,ERROR,20.0,,UNKNOWN,2023-06-18
+TXN_2291713,,4,5.0,20.0,,In-store,
+TXN_6725579,,,,,,,2023-02-21
+TXN_6845225,,4,UNKNOWN,,Credit Card,ERROR,2023-02-21
+TXN_9798525,Coffee,ERROR,2.0,4.0,Digital Wallet,,2023-11-05
+TXN_1482123,Coffee,,,,Cash,,2023-06-17
+TXN_6249754,,,,,Credit Card,,
+TXN_1045022,Sandwich,,4.0,,,,
+TXN_4598397,,4,,8.0,,,
+TXN_4423218,ERROR,,,nan,Cash,In-store,
+TXN_4851339,Sandwich,ERROR,,,Digital Wallet,,ERROR
+TXN_8611913,,,,,Digital Wallet,In-store,
+TXN_9947479,,,4.0,20.0,Cash,Takeaway,2023-09-27
+TXN_9703722,ERROR,5,,,,Takeaway,2023-01-11
+TXN_6119081,Coffee,2,,4.0,UNKNOWN,,2023-09-27
+TXN_4811887,,,3.0,6.0,,,
+TXN_9587814,UNKNOWN,,,nan,,ERROR,2023-01-25
+TXN_7852397,Tea,3,,4.5,ERROR,,
+TXN_2982995,Salad,,,5.0,,Takeaway,2023-04-06
+TXN_6491662,Coffee,,2.0,nan,ERROR,,
+TXN_2047672,,ERROR,4.0,4.0,Credit Card,nan,2023-01-25
+TXN_6893490,,,2.0,ERROR,Credit Card,,
+TXN_2726676,Coffee,3,2.0,6.0,,In-store,
+TXN_3558795,,1,4.0,,Cash,In-store,2023-05-30
+TXN_4139983,nan,,,UNKNOWN,,ERROR,nan
+TXN_2935871,,4,,,Cash,Takeaway,
+TXN_8284910,UNKNOWN,1,ERROR,ERROR,,In-store,2023-07-19
+TXN_2123573,Coffee,,2.0,,Digital Wallet,nan,
+TXN_8036176,,4,1.0,4.0,Credit Card,Takeaway,2023-06-20
+TXN_2490185,,,nan,,,,2023-12-18
+TXN_6295420,,1,ERROR,,,,
+TXN_6579109,nan,1,3.0,3.0,,,nan
+TXN_5577030,Cookie,,UNKNOWN,,UNKNOWN,Takeaway,
+TXN_3910230,ERROR,5,4.0,20.0,Cash,,
+TXN_9861782,Sandwich,,,,,In-store,2023-07-15
+TXN_6112765,Coffee,nan,2.0,4.0,Credit Card,,
+TXN_2847831,nan,ERROR,nan,,,,
+TXN_3385167,UNKNOWN,3,,,Cash,nan,2023-04-26
+TXN_1938071,Sandwich,,,,,,2023-12-25
+TXN_4887268,,,nan,,Credit Card,nan,
+TXN_6651961,Salad,,5.0,20.0,,nan,
+TXN_6303383,Cake,4,,,,,
+TXN_5403707,Smoothie,,,,UNKNOWN,nan,2023-03-20
+TXN_4084052,,2,,6.0,,In-store,2023-06-30
+TXN_7113656,Juice,,,6.0,Credit Card,ERROR,2023-01-22
+TXN_3226989,,1,,5.0,,Takeaway,2023-04-17
+TXN_9996195,,5,3.0,,,ERROR,
+TXN_4243591,Cake,4,,,,nan,
+TXN_4138399,,5,1.0,UNKNOWN,,,
+TXN_1724233,Cookie,5,,,Digital Wallet,Takeaway,2023-02-01
+TXN_1564506,Smoothie,5,4.0,20.0,nan,In-store,2023-02-01
+TXN_2204457,Coffee,4,,,,Takeaway,2023-01-06
+TXN_7503593,Cookie,,,ERROR,,Takeaway,2023-04-19
+TXN_5589433,nan,2,,,nan,UNKNOWN,
+TXN_8043642,Salad,,,20.0,,,2023-06-12
+TXN_3365018,Juice,5,3.0,15.0,Cash,,nan
+TXN_6660755,,2,1.0,ERROR,,UNKNOWN,nan
+TXN_9667219,,,,12.0,ERROR,In-store,UNKNOWN
+TXN_7014091,,5,2.0,10.0,Cash,In-store,
+TXN_5625086,Sandwich,1,,4.0,,,nan
+TXN_5369243,nan,4,4.0,16.0,Cash,Takeaway,
+TXN_5475746,Cake,UNKNOWN,,9.0,Credit Card,In-store,2023-08-20
+TXN_6071339,,5,UNKNOWN,,,,
+TXN_9540864,nan,,nan,2.0,ERROR,UNKNOWN,2023-08-07
+TXN_6389404,ERROR,5,3.0,,Digital Wallet,In-store,
+TXN_3792125,,5,ERROR,25.0,Credit Card,,2023-08-25
+TXN_5072156,UNKNOWN,3,,4.5,Digital Wallet,Takeaway,UNKNOWN
+TXN_8854384,,5,,15.0,Cash,,
+TXN_5117595,Smoothie,4,4.0,,,,nan
+TXN_6762250,,2,,2.0,Digital Wallet,Takeaway,2023-06-17
+TXN_2432379,UNKNOWN,1,UNKNOWN,,Credit Card,,
+TXN_2155393,,,,UNKNOWN,,,2023-07-12
+TXN_2544724,,5,,nan,,Takeaway,nan
+TXN_1035504,,,,8.0,Digital Wallet,Takeaway,2023-03-30
+TXN_9781961,,1,nan,2.0,,In-store,
+TXN_5313347,,ERROR,1.0,,Digital Wallet,ERROR,2023-12-10
+TXN_6323914,,ERROR,UNKNOWN,3.0,Credit Card,,UNKNOWN
+TXN_7804128,Sandwich,5,4.0,,Digital Wallet,,
+TXN_9561380,Sandwich,nan,4.0,4.0,Digital Wallet,,
+TXN_3038078,ERROR,,,1.0,,Takeaway,
+TXN_9749175,ERROR,,,3.0,ERROR,UNKNOWN,
+TXN_3703964,,,4.0,,Credit Card,,2023-09-23
+TXN_9202496,Cake,,,ERROR,UNKNOWN,In-store,
+TXN_1216051,Cake,4,UNKNOWN,,,Takeaway,2023-10-28
+TXN_3985920,,,5.0,ERROR,Digital Wallet,UNKNOWN,2023-03-29
+TXN_7335526,Sandwich,,,16.0,Cash,In-store,
+TXN_2408294,Sandwich,nan,4.0,UNKNOWN,,,2023-12-26
+TXN_7380756,nan,,UNKNOWN,5.0,Digital Wallet,Takeaway,2023-10-16
+TXN_2809397,,,,10.0,,,2023-09-13
+TXN_8752130,Juice,,3.0,6.0,UNKNOWN,,2023-10-23
+TXN_3106811,,,,9.0,ERROR,,
+TXN_6309965,,5,ERROR,,ERROR,Takeaway,
+TXN_1938148,Cake,,3.0,,,,2023-06-07
+TXN_2024598,Sandwich,,,4.0,Digital Wallet,In-store,ERROR
+TXN_9004306,ERROR,ERROR,,8.0,,,ERROR
+TXN_6360436,Cake,,,,,Takeaway,
+TXN_5822344,,5,,,UNKNOWN,,nan
+TXN_9773606,Tea,nan,,ERROR,,nan,
+TXN_9657636,Cake,UNKNOWN,3.0,,,UNKNOWN,
+TXN_2077318,Juice,2,,6.0,Digital Wallet,ERROR,2023-08-24
+TXN_9096951,Smoothie,3,4.0,12.0,Cash,Takeaway,2023-06-28
+TXN_9533792,Cookie,3,,3.0,Digital Wallet,In-store,2023-09-01
+TXN_2849719,,5,,10.0,Digital Wallet,Takeaway,
+TXN_9623460,,3,,12.0,Digital Wallet,In-store,
+TXN_3359704,Salad,,,UNKNOWN,Digital Wallet,,2023-07-23
+TXN_2444408,Sandwich,2,,8.0,,In-store,
+TXN_7543369,UNKNOWN,5,1.5,,Digital Wallet,,nan
+TXN_3633955,nan,,,16.0,nan,nan,
+TXN_2761949,ERROR,ERROR,,,,In-store,2023-10-01
+TXN_6866209,,,ERROR,20.0,Digital Wallet,In-store,2023-05-20
+TXN_5027125,Salad,,5.0,15.0,,,
+TXN_5701303,ERROR,1,,2.0,Digital Wallet,UNKNOWN,2023-09-08
+TXN_5161371,Cake,,,,Credit Card,In-store,
+TXN_7217537,Salad,,5.0,,,In-store,
+TXN_8845592,Sandwich,,,UNKNOWN,,,
+TXN_2680626,Cake,,3.0,,Cash,,
+TXN_5009367,,3,,9.0,Credit Card,In-store,nan
+TXN_6401072,,,ERROR,16.0,,,nan
+TXN_8684125,,2,5.0,10.0,,In-store,
+TXN_8167808,,,nan,9.0,,,
+TXN_7753587,Cake,ERROR,3.0,,Credit Card,,2023-03-28
+TXN_8619762,Smoothie,,nan,16.0,Cash,,
+TXN_5983031,,ERROR,,,Digital Wallet,UNKNOWN,2023-03-09
+TXN_7368648,,,,,Digital Wallet,,2023-03-09
+TXN_9069297,Cookie,,,,,,UNKNOWN
+TXN_1678985,,,,,,In-store,
+TXN_3313000,,,,10.0,Credit Card,In-store,2023-01-08
+TXN_3120023,Cookie,3,1.0,nan,Cash,In-store,2023-09-30
+TXN_7483257,,,4.0,nan,,,
+TXN_3430842,,2,ERROR,2.0,,,UNKNOWN
+TXN_5118667,,,,,Cash,,
+TXN_6989438,,,4.0,UNKNOWN,,,
+TXN_6608817,Sandwich,5,,,Credit Card,ERROR,
+TXN_9774691,,,3.0,ERROR,Credit Card,,
+TXN_7666909,nan,4,3.0,UNKNOWN,,Takeaway,
+TXN_9365558,,4,5.0,,,,
+TXN_6837601,ERROR,1,,,Digital Wallet,Takeaway,nan
+TXN_7343905,Cake,1,,,Digital Wallet,In-store,2023-01-17
+TXN_9470590,UNKNOWN,,,5.0,,Takeaway,2023-04-11
+TXN_7212607,,,,6.0,,,2023-08-06
+TXN_4278785,Salad,,nan,,Cash,UNKNOWN,2023-04-29
+TXN_4462052,Cookie,,,1.0,,ERROR,
+TXN_5708913,Cake,,3.0,6.0,ERROR,,
+TXN_2152670,,,1.5,UNKNOWN,,,
+TXN_8696065,Smoothie,3,4.0,,,,nan
+TXN_1617476,,,UNKNOWN,ERROR,,,nan
+TXN_1000555,,1,1.5,1.5,nan,,
+TXN_1410102,Salad,,,,,,2023-06-23
+TXN_6977098,UNKNOWN,,ERROR,15.0,ERROR,nan,
+TXN_7735237,nan,nan,UNKNOWN,6.0,Digital Wallet,,
+TXN_3514492,,,,9.0,nan,In-store,2023-02-23
+TXN_4227337,ERROR,,1.5,6.0,Digital Wallet,,
+TXN_1011236,Cake,,ERROR,nan,,In-store,
+TXN_6872268,Juice,2,,6.0,,In-store,
+TXN_6113452,,2,,,,Takeaway,
+TXN_3026930,UNKNOWN,UNKNOWN,3.0,6.0,,,nan
+TXN_2801651,,ERROR,,,,,
+TXN_5005592,UNKNOWN,UNKNOWN,2.0,,Credit Card,,
+TXN_2182790,Tea,5,UNKNOWN,,Credit Card,UNKNOWN,
+TXN_4628310,,,ERROR,nan,Credit Card,,UNKNOWN
+TXN_4860027,Cookie,nan,,,Digital Wallet,,ERROR
+TXN_4708410,Cake,4,3.0,ERROR,Digital Wallet,,2023-10-08
+TXN_1898329,Cake,nan,ERROR,15.0,,In-store,2023-04-12
+TXN_8147057,Juice,,,3.0,,In-store,2023-08-21
+TXN_5588239,,1,,,Digital Wallet,Takeaway,
+TXN_6575599,,,,,,Takeaway,2023-10-09
+TXN_1229376,,3,ERROR,,nan,,
+TXN_1732216,,3,,,nan,Takeaway,2023-08-30
+TXN_9783697,,,,4.0,Digital Wallet,,2023-07-14
+TXN_9054741,UNKNOWN,1,nan,,,,2023-06-24
+TXN_9063299,ERROR,,,,Digital Wallet,,
+TXN_4343391,Cookie,,UNKNOWN,5.0,ERROR,UNKNOWN,UNKNOWN
+TXN_6877186,,,,2.0,,In-store,2023-12-05
+TXN_9818498,,3,4.0,,Credit Card,,2023-09-01
+TXN_9155044,ERROR,,,,,In-store,
+TXN_8085790,Cookie,4,1.0,4.0,,,
+TXN_6047742,,,4.0,,Digital Wallet,UNKNOWN,
+TXN_5086795,,,nan,5.0,,,
+TXN_1943186,Salad,2,5.0,,Cash,In-store,
+TXN_3851247,Cake,1,,3.0,,,
+TXN_5683213,,UNKNOWN,4.0,8.0,Credit Card,In-store,
+TXN_9203396,Coffee,,2.0,,,,2023-01-08
+TXN_6391414,Smoothie,4,,nan,,nan,2023-05-08
+TXN_2613440,,,,,Credit Card,UNKNOWN,
+TXN_2666340,ERROR,2,3.0,,Cash,Takeaway,nan
+TXN_8157817,Tea,ERROR,1.5,,,UNKNOWN,2023-08-30
+TXN_7620529,,2,,8.0,nan,,
+TXN_2366464,Juice,UNKNOWN,3.0,,,,
+TXN_7994275,Smoothie,,,,,In-store,2023-09-18
+TXN_6034920,,,nan,1.0,Credit Card,ERROR,
+TXN_4673812,,2,ERROR,UNKNOWN,nan,,2023-05-01
+TXN_6543620,,,,2.0,UNKNOWN,,
+TXN_1605048,,,,,Cash,,nan
+TXN_2401829,,,,,nan,,
+TXN_5438111,,,,,,In-store,2023-01-06
+TXN_5793057,Sandwich,3,,12.0,,In-store,
+TXN_1469462,nan,nan,,UNKNOWN,nan,,
+TXN_4869107,,,UNKNOWN,,UNKNOWN,In-store,2023-01-30
+TXN_3088330,,5,1.5,7.5,,In-store,
+TXN_7650834,Salad,,,,UNKNOWN,,ERROR
+TXN_4107857,Tea,,1.5,1.5,UNKNOWN,UNKNOWN,nan
+TXN_4635037,Juice,,3.0,3.0,Digital Wallet,,
+TXN_9103776,Tea,4,1.5,,Credit Card,,UNKNOWN
+TXN_7538221,Cake,,,15.0,Credit Card,Takeaway,
+TXN_8807333,,5,4.0,20.0,UNKNOWN,,
+TXN_8006056,nan,,,12.0,Credit Card,Takeaway,
+TXN_6022618,,ERROR,4.0,4.0,Digital Wallet,,2023-12-18
+TXN_9154381,,2,,,,,2023-04-21
+TXN_8361813,Cookie,,1.0,3.0,,,2023-08-01
+TXN_4754346,Juice,,ERROR,,Credit Card,,2023-08-31
+TXN_4939667,ERROR,1,,,,Takeaway,
+TXN_5086063,nan,,3.0,9.0,,Takeaway,nan
+TXN_6854151,nan,UNKNOWN,4.0,12.0,,In-store,
+TXN_5117140,Cookie,5,,,Digital Wallet,Takeaway,
+TXN_4036747,,,,4.0,UNKNOWN,,ERROR
+TXN_9720549,,,,,UNKNOWN,In-store,ERROR
+TXN_5901182,,UNKNOWN,ERROR,,Digital Wallet,,2023-07-15
+TXN_1923984,,2,3.0,6.0,nan,,2023-08-31
+TXN_1315847,Cake,1,3.0,,,nan,
+TXN_1464150,Coffee,,ERROR,10.0,,,nan
+TXN_1411473,Coffee,,2.0,6.0,Credit Card,,2023-01-04
+TXN_3397978,,nan,4.0,,Digital Wallet,,
+TXN_8568597,,1,nan,,,,2023-04-03
+TXN_3643348,,4,UNKNOWN,,,,
+TXN_1244509,,3,,12.0,nan,In-store,2023-02-21
+TXN_9917989,,4,,16.0,,Takeaway,
+TXN_4168628,Tea,,1.5,,ERROR,,
+TXN_1765281,,ERROR,ERROR,nan,Credit Card,,2023-01-28
+TXN_2611683,,3,,9.0,,In-store,
+TXN_4271744,ERROR,,,9.0,,ERROR,2023-06-19
+TXN_5153086,Tea,3,1.5,,,,2023-06-27
+TXN_3435509,Sandwich,1,UNKNOWN,,Cash,,2023-08-19
+TXN_8771574,,3,UNKNOWN,UNKNOWN,,,
+TXN_6177161,Tea,,,,Credit Card,,
+TXN_4476151,,4,,UNKNOWN,Credit Card,In-store,2023-02-15
+TXN_6557174,nan,4,5.0,20.0,Credit Card,,
+TXN_5915706,,,,1.5,Cash,In-store,nan
+TXN_1870303,,4,2.0,nan,,,
+TXN_7766134,UNKNOWN,,1.5,nan,,,2023-01-05
+TXN_3364751,,,2.0,ERROR,,Takeaway,
+TXN_1097334,,,,,,,2023-03-21
+TXN_7921799,Cookie,1,,,,Takeaway,2023-09-14
+TXN_7272630,Tea,4,,,Cash,,
+TXN_1244299,,,,,ERROR,,
+TXN_5965095,Salad,,5.0,ERROR,,,2023-06-16
+TXN_7911650,,,3.0,ERROR,Cash,,2023-03-13
+TXN_9031518,Sandwich,5,,UNKNOWN,,In-store,
+TXN_5380220,Coffee,4,,,,,ERROR
+TXN_7208533,,1,,1.5,Cash,In-store,ERROR
+TXN_3651337,,,,16.0,nan,In-store,
+TXN_1050083,Cake,5,3.0,,,Takeaway,2023-06-28
+TXN_1425215,,1,,,,Takeaway,
+TXN_2363378,,5,,10.0,Cash,,
+TXN_8999576,,,3.0,15.0,Digital Wallet,Takeaway,
+TXN_5346493,,nan,,5.0,UNKNOWN,,2023-04-08
+TXN_6219634,Salad,1,5.0,5.0,Cash,,2023-09-11
+TXN_3539062,Salad,2,,,Digital Wallet,In-store,ERROR
+TXN_2134911,ERROR,,1.5,7.5,,In-store,
+TXN_6991430,,5,,ERROR,,In-store,2023-05-31
+TXN_5470598,,,,9.0,Digital Wallet,,UNKNOWN
+TXN_3186333,,5,,,Cash,In-store,2023-08-19
+TXN_6506895,,,nan,15.0,Credit Card,,2023-08-10
+TXN_2917211,,nan,nan,nan,Digital Wallet,,
+TXN_7116936,,,,,Credit Card,Takeaway,
+TXN_4209748,Cookie,2,,UNKNOWN,Digital Wallet,,2023-10-24
+TXN_7054849,ERROR,,ERROR,,,,2023-06-16
+TXN_2892693,,4,1.0,,,In-store,2023-03-02
+TXN_3494014,Cake,1,3.0,,Credit Card,ERROR,
+TXN_1260517,Smoothie,,,,,Takeaway,UNKNOWN
+TXN_8490157,,,,10.0,,In-store,
+TXN_7878395,,nan,5.0,15.0,,In-store,
+TXN_4090464,Sandwich,,nan,,,Takeaway,
+TXN_2172301,ERROR,4,,,UNKNOWN,Takeaway,nan
+TXN_3680192,Salad,4,5.0,,Digital Wallet,,2023-05-20
+TXN_9268974,,2,,ERROR,,Takeaway,2023-10-29
+TXN_7435796,,2,2.0,ERROR,Cash,In-store,2023-11-03
+TXN_7294526,Smoothie,5,4.0,ERROR,,,2023-12-02
+TXN_5618976,,2,,ERROR,,Takeaway,
+TXN_3964398,Cake,4,,,Credit Card,,2023-10-20
+TXN_3419352,,3,5.0,,,,2023-10-22
+TXN_6202631,nan,2,1.5,,Digital Wallet,,2023-07-29
+TXN_8377812,Tea,2,nan,UNKNOWN,,In-store,
+TXN_2163150,UNKNOWN,1,5.0,5.0,nan,In-store,
+TXN_5276842,,,,4.0,nan,,2023-06-26
+TXN_1367003,,,5.0,25.0,Cash,,2023-11-10
+TXN_3466686,Smoothie,UNKNOWN,4.0,12.0,,,2023-09-03
+TXN_5005674,Salad,nan,5.0,,,,nan
+TXN_1064565,Juice,4,,,Digital Wallet,,2023-03-14
+TXN_9104545,Juice,,3.0,6.0,Digital Wallet,,ERROR
+TXN_2108125,Coffee,1,,,,,UNKNOWN
+TXN_8743849,Juice,,3.0,6.0,Digital Wallet,nan,2023-05-04
+TXN_6234070,Smoothie,,4.0,,Credit Card,Takeaway,2023-01-31
+TXN_1281536,,5,,,Digital Wallet,,nan
+TXN_8736069,,5,1.5,7.5,Cash,,2023-07-06
+TXN_9131337,nan,,,ERROR,,Takeaway,ERROR
+TXN_2278015,,nan,1.5,3.0,,In-store,
+TXN_7860054,Tea,,,,Credit Card,,
+TXN_8304399,,,,3.0,,,2023-06-08
+TXN_6898341,,ERROR,1.5,,UNKNOWN,In-store,nan
+TXN_7322436,Sandwich,3,nan,12.0,Digital Wallet,In-store,
+TXN_1733916,Sandwich,,,16.0,nan,,
+TXN_6309570,UNKNOWN,,,,UNKNOWN,UNKNOWN,
+TXN_3499910,,,,,,ERROR,2023-09-29
+TXN_8620426,Cookie,ERROR,1.0,,,,
+TXN_2037742,,,,,,In-store,
+TXN_7013527,Salad,ERROR,5.0,UNKNOWN,,In-store,ERROR
+TXN_5506907,Cookie,,1.0,,,,
+TXN_7485712,,,4.0,nan,nan,,
+TXN_9810868,Cookie,,1.0,nan,,Takeaway,
+TXN_4722816,,4,,,Cash,,
+TXN_7814690,nan,UNKNOWN,,4.0,Credit Card,nan,nan
+TXN_8342990,,1,nan,,,,
+TXN_4407959,,,,1.5,,Takeaway,
+TXN_3422759,,,,25.0,,,2023-02-19
+TXN_8164332,,,1.5,6.0,Cash,,
+TXN_3166181,ERROR,3,1.0,3.0,Credit Card,,nan
+TXN_5173881,,3,,UNKNOWN,,Takeaway,2023-01-29
+TXN_9612877,Smoothie,1,4.0,,Cash,,2023-03-07
+TXN_4296204,nan,5,,,,,UNKNOWN
+TXN_7630750,UNKNOWN,2,3.0,,Digital Wallet,,
+TXN_3193212,nan,1,,3.0,,ERROR,
+TXN_2370338,Cake,4,UNKNOWN,12.0,Credit Card,Takeaway,UNKNOWN
+TXN_8628848,,,,nan,Credit Card,In-store,
+TXN_8124663,Sandwich,2,4.0,,Credit Card,,2023-10-15
+TXN_6717074,Tea,,1.5,,Digital Wallet,,
+TXN_2902289,nan,5,1.5,7.5,,In-store,UNKNOWN
+TXN_9231214,,4,,6.0,Digital Wallet,,2023-05-24
+TXN_9134335,,3,,ERROR,,nan,2023-01-30
+TXN_6652858,Salad,5,5.0,25.0,,In-store,
+TXN_5932892,UNKNOWN,,3.0,12.0,,nan,nan
+TXN_7466586,,UNKNOWN,5.0,,,nan,
+TXN_4207981,,,4.0,4.0,Digital Wallet,UNKNOWN,2023-03-17
+TXN_1165779,Cookie,4,1.0,4.0,Digital Wallet,Takeaway,
+TXN_6732494,Coffee,,,4.0,,,
+TXN_5458161,Sandwich,1,ERROR,4.0,,Takeaway,2023-07-19
+TXN_9782087,Sandwich,4,,,,In-store,2023-07-27
+TXN_5824950,,1,2.0,2.0,,In-store,
+TXN_6682782,ERROR,,1.0,5.0,,,2023-12-15
+TXN_2859077,,nan,4.0,ERROR,Digital Wallet,Takeaway,2023-01-31
+TXN_8066306,,5,3.0,,nan,,nan
+TXN_3842567,Salad,,,,,In-store,2023-03-13
+TXN_6602557,Cake,4,3.0,,,,
+TXN_8065180,ERROR,5,,,Digital Wallet,Takeaway,
+TXN_3396099,Coffee,1,ERROR,UNKNOWN,Digital Wallet,In-store,
+TXN_7767493,,5,4.0,20.0,,,
+TXN_2134650,Juice,,3.0,12.0,,Takeaway,
+TXN_8294790,Cookie,1,,UNKNOWN,Digital Wallet,Takeaway,2023-09-01
+TXN_4207219,,1,3.0,,,In-store,
+TXN_3709876,Coffee,,,UNKNOWN,Credit Card,Takeaway,2023-11-04
+TXN_1235828,Tea,4,1.5,6.0,,Takeaway,
+TXN_4992510,Cookie,UNKNOWN,,4.0,Cash,In-store,nan
+TXN_6472826,,4,,12.0,,UNKNOWN,
+TXN_8131052,Cookie,1,,,,Takeaway,2023-09-16
+TXN_6636395,,4,,12.0,Cash,,2023-01-30
+TXN_6705109,Cake,,3.0,9.0,,nan,
+TXN_8421481,Coffee,,2.0,,,,nan
+TXN_6201227,,2,,,Cash,Takeaway,
+TXN_9052231,,1,,4.0,UNKNOWN,,
+TXN_5875188,nan,,5.0,,,In-store,
+TXN_5138519,Cake,5,3.0,,Cash,In-store,
+TXN_9523369,,3,,6.0,ERROR,ERROR,
+TXN_6188931,Cake,5,UNKNOWN,,Digital Wallet,In-store,
+TXN_2898188,Salad,,,,Digital Wallet,,
+TXN_5300938,nan,5,1.5,,Cash,,
+TXN_1489746,nan,3,1.0,,,In-store,ERROR
+TXN_3054405,,3,,9.0,,,
+TXN_2299364,Salad,UNKNOWN,UNKNOWN,,Cash,In-store,
+TXN_9300970,,,3.0,,,,
+TXN_5747642,Salad,ERROR,5.0,,,Takeaway,
+TXN_5417192,,UNKNOWN,1.0,4.0,,,
+TXN_5357157,Juice,4,3.0,12.0,,In-store,2023-05-21
+TXN_2000400,Tea,,1.5,7.5,Digital Wallet,,
+TXN_3105489,,3,UNKNOWN,nan,ERROR,,UNKNOWN
+TXN_2096922,,nan,,6.0,,,2023-12-11
+TXN_9265178,Sandwich,4,4.0,16.0,ERROR,nan,
+TXN_7126770,Cake,,nan,12.0,Credit Card,,2023-11-09
+TXN_6348409,,,5.0,15.0,,ERROR,2023-07-26
+TXN_8160791,,,ERROR,15.0,Digital Wallet,In-store,
+TXN_1647069,Sandwich,,4.0,4.0,,Takeaway,2023-04-06
+TXN_1512185,,nan,,,Cash,Takeaway,nan
+TXN_1004563,,5,UNKNOWN,,,ERROR,nan
+TXN_3432433,,5,1.0,,Cash,In-store,2023-02-19
+TXN_1130142,,1,,,,In-store,
+TXN_8305936,,,3.0,9.0,,,
+TXN_6405258,ERROR,,1.5,,,ERROR,
+TXN_7727118,Smoothie,5,,20.0,Digital Wallet,Takeaway,UNKNOWN
+TXN_6541110,Cookie,UNKNOWN,1.0,,UNKNOWN,In-store,
+TXN_6814891,Coffee,1,,2.0,,ERROR,2023-06-26
+TXN_9884180,nan,1,,5.0,Cash,Takeaway,
+TXN_6775024,Coffee,,2.0,,,,2023-01-30
+TXN_6501361,Salad,,,25.0,Cash,ERROR,
+TXN_4283360,Coffee,2,,4.0,,In-store,2023-12-19
+TXN_9576057,,,1.5,,ERROR,ERROR,
+TXN_3779292,Salad,UNKNOWN,nan,10.0,Credit Card,nan,
+TXN_5848025,Tea,5,nan,7.5,Credit Card,ERROR,
+TXN_4818703,Cookie,,UNKNOWN,2.0,Digital Wallet,,
+TXN_6431384,ERROR,,3.0,12.0,Digital Wallet,,
+TXN_3100053,Cake,3,,9.0,,In-store,nan
+TXN_6504180,,1,,,Digital Wallet,In-store,
+TXN_6378045,,5,,nan,Digital Wallet,,2023-05-07
+TXN_6266147,,,UNKNOWN,nan,,,
+TXN_8815623,ERROR,,,ERROR,,ERROR,
+TXN_4767006,nan,,,,Cash,ERROR,2023-08-23
+TXN_7524971,,,1.5,6.0,UNKNOWN,,2023-09-05
+TXN_1700027,,4,4.0,16.0,,In-store,
+TXN_2409052,Sandwich,1,,4.0,Credit Card,,2023-07-08
+TXN_4849860,Tea,4,ERROR,nan,,UNKNOWN,2023-12-01
+TXN_9511794,,1,,,,,2023-06-10
+TXN_7771526,,,,UNKNOWN,ERROR,In-store,UNKNOWN
+TXN_4135134,Cookie,,,,ERROR,,UNKNOWN
+TXN_9549381,Juice,1,,3.0,,,
+TXN_7812084,Sandwich,4,4.0,,,,UNKNOWN
+TXN_4552615,Cake,2,,6.0,,,
+TXN_6745856,,,,,,,2023-06-16
+TXN_3369191,Cookie,,1.0,,,,
+TXN_4398750,,2,4.0,,,In-store,
+TXN_4262142,,,ERROR,,,,nan
+TXN_7303515,,4,5.0,20.0,nan,,
+TXN_2436779,Cake,1,nan,,Credit Card,Takeaway,
+TXN_2719734,Cake,,3.0,15.0,Digital Wallet,,nan
+TXN_4571510,Smoothie,,,,ERROR,Takeaway,
+TXN_4742476,nan,2,,,Cash,,2023-10-27
+TXN_8510436,,,3.0,3.0,Digital Wallet,,
+TXN_7509630,,3,1.0,nan,,In-store,nan
+TXN_4977130,Sandwich,,4.0,4.0,ERROR,In-store,
+TXN_5668193,,,nan,10.0,Cash,UNKNOWN,
+TXN_1448501,nan,4,3.0,,Credit Card,Takeaway,ERROR
+TXN_7139869,Tea,1,nan,1.5,,In-store,
+TXN_6419668,,,,,Credit Card,,2023-04-29
+TXN_8810001,Smoothie,,4.0,nan,,nan,2023-12-23
+TXN_4439120,Cookie,,1.0,,,,
+TXN_4613510,Cake,,3.0,15.0,,ERROR,2023-02-16
+TXN_2044375,,1,,5.0,UNKNOWN,Takeaway,UNKNOWN
+TXN_6399545,Sandwich,,nan,,,,nan
+TXN_7416880,Cake,1,,3.0,,,2023-07-20
+TXN_6805882,Cookie,4,1.0,4.0,Cash,,nan
+TXN_5398922,nan,,5.0,5.0,,nan,
+TXN_1368769,Cookie,,,,Credit Card,,
+TXN_4434005,Cookie,,1.0,ERROR,,,ERROR
+TXN_9882625,,1,4.0,UNKNOWN,,UNKNOWN,
+TXN_2485272,Tea,,UNKNOWN,,Digital Wallet,Takeaway,UNKNOWN
+TXN_3986639,,,,UNKNOWN,,In-store,
+TXN_2915287,ERROR,,UNKNOWN,,,nan,2023-01-16
+TXN_6807913,,,3.0,9.0,Credit Card,Takeaway,2023-01-22
+TXN_6438869,Juice,5,,,UNKNOWN,Takeaway,2023-10-30
+TXN_2337113,,1,,2.0,,,UNKNOWN
+TXN_2417721,nan,,2.0,8.0,,Takeaway,
+TXN_8233101,,nan,,,,In-store,
+TXN_4292280,,nan,3.0,12.0,,Takeaway,2023-01-01
+TXN_3670476,,UNKNOWN,1.5,,,Takeaway,
+TXN_7924635,Smoothie,nan,,,Digital Wallet,Takeaway,2023-02-21
+TXN_9723314,Coffee,4,2.0,,,In-store,2023-10-10
+TXN_3920436,Juice,,nan,6.0,,In-store,2023-11-19
+TXN_8710758,,3,,12.0,ERROR,,
+TXN_4873180,UNKNOWN,,1.5,7.5,Digital Wallet,,2023-01-17
+TXN_2830671,ERROR,1,4.0,UNKNOWN,,Takeaway,
+TXN_5337074,Cookie,3,,3.0,,In-store,
+TXN_5793417,,2,,8.0,Digital Wallet,In-store,2023-12-29
+TXN_6585794,nan,5,,,Credit Card,,2023-02-15
+TXN_5721846,Cookie,,,3.0,Cash,,2023-04-14
+TXN_6487493,Salad,,nan,,,,2023-03-13
+TXN_9395087,UNKNOWN,1,,ERROR,Cash,In-store,
+TXN_1461221,Salad,,,,,,2023-04-30
+TXN_2056358,,,,6.0,,,
+TXN_5722123,,4,3.0,12.0,ERROR,Takeaway,
+TXN_5927925,,4,,12.0,,,2023-11-02
+TXN_5101593,,UNKNOWN,,15.0,ERROR,UNKNOWN,2023-01-25
+TXN_1578981,,,,,Cash,In-store,
+TXN_7811387,Cookie,5,1.0,,Credit Card,,
+TXN_9690711,,ERROR,,,nan,In-store,UNKNOWN
+TXN_7595206,Sandwich,,4.0,nan,Credit Card,,2023-12-02
+TXN_8424592,ERROR,4,4.0,ERROR,Credit Card,Takeaway,2023-11-09
+TXN_4447856,nan,2,,ERROR,,,2023-09-11
+TXN_6613909,ERROR,4,3.0,nan,,,2023-06-30
+TXN_5331924,ERROR,,,8.0,ERROR,,ERROR
+TXN_6580743,Coffee,nan,,UNKNOWN,ERROR,,ERROR
+TXN_8361821,,5,ERROR,,,In-store,2023-06-30
+TXN_2103626,,ERROR,,,Cash,,UNKNOWN
+TXN_1252575,Tea,,nan,,,,2023-10-16
+TXN_5247378,,,,,,Takeaway,
+TXN_7433308,,,,20.0,UNKNOWN,Takeaway,2023-02-14
+TXN_6991736,Juice,2,,,Digital Wallet,,
+TXN_7334272,UNKNOWN,2,,,UNKNOWN,,
+TXN_4705417,Salad,5,5.0,25.0,nan,Takeaway,2023-12-14
+TXN_8145970,,,3.0,UNKNOWN,UNKNOWN,,2023-10-26
+TXN_6020552,,,,8.0,nan,,ERROR
+TXN_6913384,,3,1.5,4.5,ERROR,Takeaway,
+TXN_5795475,,,,,ERROR,,
+TXN_9094261,Juice,,,,Digital Wallet,Takeaway,
+TXN_5661323,,ERROR,,,Credit Card,ERROR,2023-05-06
+TXN_3620122,Sandwich,,4.0,4.0,,,2023-05-06
+TXN_8367716,Tea,nan,1.5,,,,UNKNOWN
+TXN_8385321,,2,4.0,nan,Credit Card,,2023-02-08
+TXN_5345258,,,,,,UNKNOWN,2023-03-13
+TXN_8932759,,,4.0,12.0,,Takeaway,2023-09-01
+TXN_3898665,Sandwich,,4.0,,ERROR,nan,
+TXN_5776252,,4,,,UNKNOWN,UNKNOWN,2023-08-11
+TXN_5673476,Smoothie,,4.0,,,Takeaway,2023-02-09
+TXN_2031545,Juice,2,3.0,6.0,,nan,
+TXN_1990029,Tea,,,6.0,,In-store,
+TXN_5796131,UNKNOWN,3,4.0,ERROR,,,2023-09-30
+TXN_3042768,Cookie,,1.0,3.0,Digital Wallet,Takeaway,ERROR
+TXN_4664329,Tea,ERROR,1.5,,Credit Card,,ERROR
+TXN_7442492,Salad,,,25.0,,,
+TXN_8664335,,,4.0,20.0,Digital Wallet,,
+TXN_9073440,Sandwich,,nan,8.0,Credit Card,Takeaway,
+TXN_4089355,nan,,,ERROR,,Takeaway,
+TXN_1882700,UNKNOWN,3,1.5,,Digital Wallet,In-store,nan
+TXN_2112911,,3,5.0,15.0,Digital Wallet,Takeaway,UNKNOWN
+TXN_1419669,,,,15.0,,Takeaway,2023-03-07
+TXN_5453836,Smoothie,2,4.0,,,,2023-05-29
+TXN_2274702,,,1.0,5.0,nan,In-store,2023-12-11
+TXN_9685326,Smoothie,,,12.0,,Takeaway,
+TXN_7241288,,5,,20.0,,Takeaway,
+TXN_1436851,,,,ERROR,Cash,,2023-07-28
+TXN_1417871,Salad,,5.0,,,,
+TXN_6674257,ERROR,3,4.0,12.0,Cash,ERROR,
+TXN_4554168,,,1.5,6.0,Digital Wallet,,2023-04-08
+TXN_5439860,Tea,,1.5,,Digital Wallet,ERROR,2023-04-18
+TXN_6369590,,,,25.0,,ERROR,
+TXN_4827637,,ERROR,,16.0,,,UNKNOWN
+TXN_8166527,Salad,,5.0,nan,Cash,In-store,
+TXN_3097593,,2,,UNKNOWN,Credit Card,In-store,
+TXN_3431526,nan,,1.0,,,Takeaway,
+TXN_9799633,,,nan,ERROR,,In-store,2023-11-07
+TXN_9992148,,3,,4.5,Cash,UNKNOWN,2023-01-14
+TXN_9982090,Tea,UNKNOWN,ERROR,7.5,,,UNKNOWN
+TXN_7976001,Juice,4,,12.0,,ERROR,
+TXN_2273573,,5,1.0,,,,2023-11-12
+TXN_5049646,,,nan,6.0,nan,,
+TXN_4031726,UNKNOWN,,,,Credit Card,Takeaway,UNKNOWN
+TXN_5483635,Juice,3,,,Credit Card,In-store,2023-03-23
+TXN_3842766,Tea,3,1.5,,,,
+TXN_3822036,Smoothie,3,,,Credit Card,,2023-05-07
+TXN_2916992,,ERROR,,10.0,Cash,,2023-08-20
+TXN_5347338,nan,,,12.0,,,
+TXN_3654670,,1,nan,3.0,Credit Card,,
+TXN_1006942,Salad,,UNKNOWN,,,,
+TXN_7124156,Salad,ERROR,,nan,Credit Card,Takeaway,2023-07-28
+TXN_3150614,Sandwich,1,ERROR,,Cash,,
+TXN_1702437,,4,UNKNOWN,,Credit Card,,
+TXN_8965025,nan,,,5.0,Cash,,
+TXN_1334406,,1,,3.0,Digital Wallet,UNKNOWN,
+TXN_8422494,,ERROR,,,,,2023-06-08
+TXN_9814929,Cake,3,,9.0,,In-store,
+TXN_9120328,,,nan,7.5,ERROR,,
+TXN_5556328,,,nan,,Digital Wallet,UNKNOWN,2023-12-10
+TXN_8786159,,,,,Cash,,
+TXN_4439321,Coffee,3,2.0,,Cash,In-store,
+TXN_4019040,ERROR,,,1.5,,In-store,UNKNOWN
+TXN_1570573,Sandwich,3,4.0,12.0,nan,,
+TXN_5991995,Cake,,3.0,3.0,Digital Wallet,In-store,
+TXN_8122317,,,2.0,,nan,,2023-10-16
+TXN_1285279,Coffee,ERROR,ERROR,,,ERROR,ERROR
+TXN_7151817,,1,,nan,,In-store,UNKNOWN
+TXN_7514589,Juice,,,,,ERROR,
+TXN_8019335,Smoothie,,4.0,12.0,,ERROR,UNKNOWN
+TXN_1278539,,1,1.5,1.5,Credit Card,Takeaway,
+TXN_5249091,,,4.0,,nan,In-store,
+TXN_9507397,Cookie,UNKNOWN,1.0,3.0,Credit Card,,
+TXN_6373380,Coffee,nan,,,,,
+TXN_5234152,,5,,,Digital Wallet,nan,
+TXN_6262910,Cake,,nan,,,nan,2023-07-02
+TXN_7543841,Cookie,3,,ERROR,,In-store,
+TXN_1058957,,ERROR,nan,,Cash,,UNKNOWN
+TXN_2728444,Salad,1,5.0,5.0,ERROR,UNKNOWN,
+TXN_7939659,UNKNOWN,3,3.0,,Digital Wallet,Takeaway,2023-07-26
+TXN_7531403,Smoothie,2,4.0,,,In-store,
+TXN_4028494,,,3.0,,Digital Wallet,,2023-10-22
+TXN_6546131,,,,,,,
+TXN_9030656,ERROR,,3.0,ERROR,Digital Wallet,,2023-12-12
+TXN_7874772,,1,nan,,Credit Card,,
+TXN_2625464,ERROR,,,12.0,,,
+TXN_3106348,,,,20.0,UNKNOWN,,2023-01-10
+TXN_6216278,Coffee,4,2.0,,,,
+TXN_9947324,,2,,8.0,,,2023-08-22
+TXN_5789560,,,,6.0,Cash,,2023-02-13
+TXN_7733300,Smoothie,,4.0,8.0,Cash,,2023-12-10
+TXN_3551665,Juice,4,3.0,12.0,Credit Card,,
+TXN_9951411,Coffee,nan,,ERROR,,In-store,
+TXN_3520910,Salad,1,5.0,5.0,Credit Card,Takeaway,2023-05-06
+TXN_6746916,,,,2.0,,Takeaway,2023-11-15
+TXN_8407982,,,5.0,10.0,,,2023-09-17
+TXN_3484276,Cookie,nan,1.0,5.0,,Takeaway,2023-06-14
+TXN_4105487,Sandwich,4,,,UNKNOWN,In-store,
+TXN_3669990,,2,nan,,nan,,2023-01-27
+TXN_9555958,,ERROR,,UNKNOWN,,,2023-09-30
+TXN_1477525,Salad,,5.0,15.0,Cash,,2023-11-06
+TXN_8548232,,,nan,16.0,,In-store,2023-06-21
+TXN_3241422,Salad,nan,,UNKNOWN,,,
+TXN_8838566,,,3.0,ERROR,nan,,2023-07-25
+TXN_7670699,Juice,,,nan,Cash,In-store,
+TXN_7423885,Juice,4,3.0,,Digital Wallet,Takeaway,
+TXN_7786787,,,ERROR,,Credit Card,UNKNOWN,
+TXN_8566683,Smoothie,4,4.0,16.0,Cash,Takeaway,UNKNOWN
+TXN_9841397,,,2.0,,Cash,In-store,2023-12-28
+TXN_8933679,,3,5.0,,Digital Wallet,In-store,2023-09-24
+TXN_8578861,Salad,ERROR,5.0,,nan,ERROR,2023-05-16
+TXN_4807037,Salad,,5.0,,Cash,In-store,
+TXN_3312653,,5,,,UNKNOWN,,2023-12-09
+TXN_8724711,Salad,3,,,Cash,,nan
+TXN_8261380,,ERROR,,,,,ERROR
+TXN_4799873,,,1.0,,Digital Wallet,In-store,2023-03-04
+TXN_3014261,,4,5.0,,Cash,In-store,
+TXN_6632882,,1,4.0,4.0,UNKNOWN,,2023-04-30
+TXN_7775016,,,UNKNOWN,20.0,UNKNOWN,,
+TXN_6850528,Cookie,3,ERROR,,,,2023-10-13
+TXN_4858908,,2,,,ERROR,In-store,
+TXN_5172164,Tea,3,,,nan,,2023-09-13
+TXN_3373078,ERROR,4,4.0,16.0,,In-store,
+TXN_7701878,Smoothie,nan,nan,16.0,Credit Card,UNKNOWN,2023-08-11
+TXN_2931198,,2,3.0,6.0,Credit Card,In-store,
+TXN_6980463,Salad,1,,5.0,Digital Wallet,,UNKNOWN
+TXN_3781198,,3,,9.0,,nan,
+TXN_4297979,,,UNKNOWN,,nan,,
+TXN_1686323,ERROR,,,16.0,UNKNOWN,,2023-11-30
+TXN_6225571,,,4.0,,,Takeaway,2023-09-13
+TXN_8117583,Salad,,,nan,Cash,In-store,ERROR
+TXN_3483911,,,,5.0,,Takeaway,
+TXN_8283199,,3,3.0,9.0,,Takeaway,2023-01-23
+TXN_7029944,Cookie,2,1.0,,Cash,ERROR,2023-04-17
+TXN_9791421,,nan,,4.0,Cash,Takeaway,2023-07-15
+TXN_7359566,UNKNOWN,,,,nan,nan,2023-04-06
+TXN_4583957,,,,,Credit Card,Takeaway,nan
+TXN_8847610,,,,9.0,,,2023-12-06
+TXN_9817102,,,2.0,,,In-store,
+TXN_5811955,Salad,,5.0,10.0,,,2023-06-29
+TXN_1193221,,3,,4.5,ERROR,nan,2023-10-21
+TXN_6699408,,,1.0,,UNKNOWN,Takeaway,
+TXN_7343062,,,4.0,,Digital Wallet,nan,
+TXN_2535099,nan,UNKNOWN,4.0,UNKNOWN,Credit Card,,
+TXN_2951148,Sandwich,4,4.0,nan,Cash,,2023-02-21
+TXN_1294101,,,,,,Takeaway,2023-03-31
+TXN_1356599,Cookie,,1.0,2.0,ERROR,,nan
+TXN_5036856,,5,,10.0,Cash,,2023-03-27
+TXN_8043218,,,,,Cash,ERROR,
+TXN_4026277,Tea,,,UNKNOWN,Digital Wallet,,2023-08-27
+TXN_9918597,ERROR,ERROR,,,,In-store,2023-10-17
+TXN_8978004,Coffee,2,ERROR,UNKNOWN,Digital Wallet,In-store,
+TXN_9679889,Sandwich,,UNKNOWN,12.0,ERROR,In-store,2023-06-18
+TXN_4077799,ERROR,,,12.0,,UNKNOWN,2023-08-12
+TXN_2084080,,,1.0,,Digital Wallet,ERROR,
+TXN_8046057,,1,,ERROR,Credit Card,,2023-11-24
+TXN_3752448,Cake,,3.0,,Digital Wallet,,
+TXN_3847405,,1,ERROR,,nan,,2023-06-15
+TXN_5103644,,ERROR,3.0,12.0,ERROR,,2023-04-17
+TXN_2289122,,4,4.0,,,ERROR,
+TXN_2988434,Juice,,nan,,,,2023-12-09
+TXN_6000890,Coffee,,,nan,,In-store,2023-01-06
+TXN_7420434,,4,,8.0,,,2023-07-16
+TXN_7129511,Coffee,,2.0,10.0,Cash,UNKNOWN,
+TXN_6324434,,4,,,ERROR,,
+TXN_6455325,nan,,3.0,12.0,,UNKNOWN,
+TXN_6682253,,5,1.5,7.5,Cash,ERROR,
+TXN_7819240,UNKNOWN,5,,,,nan,
+TXN_4451380,Cookie,,1.0,3.0,,nan,nan
+TXN_7414587,,ERROR,1.5,,Cash,,UNKNOWN
+TXN_4315166,,2,4.0,8.0,,,
+TXN_2503128,Cake,ERROR,,,Cash,In-store,2023-01-12
+TXN_5726114,Smoothie,3,ERROR,,Digital Wallet,,ERROR
+TXN_7480940,Coffee,ERROR,nan,,Cash,In-store,2023-01-25
+TXN_1231531,,ERROR,2.0,,UNKNOWN,In-store,UNKNOWN
+TXN_8754977,Sandwich,3,4.0,12.0,UNKNOWN,UNKNOWN,2023-10-24
+TXN_9576454,Juice,1,3.0,3.0,Credit Card,UNKNOWN,
+TXN_7907259,Cake,,,3.0,UNKNOWN,,2023-10-19
+TXN_6021173,,5,,15.0,,,ERROR
+TXN_6272473,,,UNKNOWN,,Cash,ERROR,2023-03-06
+TXN_7680197,,,1.0,,Cash,Takeaway,
+TXN_8773639,,3,,6.0,UNKNOWN,,ERROR
+TXN_7894534,,,,4.5,Credit Card,,
+TXN_6382322,Tea,,1.5,,nan,ERROR,UNKNOWN
+TXN_7728415,Tea,,,7.5,Credit Card,nan,nan
+TXN_2999220,Smoothie,,4.0,ERROR,,UNKNOWN,2023-02-23
+TXN_6680963,ERROR,2,,,Credit Card,Takeaway,nan
+TXN_2276722,UNKNOWN,2,,10.0,Cash,Takeaway,
+TXN_5220523,Juice,,,9.0,nan,Takeaway,2023-01-30
+TXN_8935939,Tea,,nan,,Digital Wallet,,2023-03-27
+TXN_1781777,,ERROR,5.0,ERROR,Credit Card,Takeaway,2023-10-26
+TXN_5747859,Cake,,,,Credit Card,,2023-03-13
+TXN_3884527,Sandwich,1,,,,,2023-06-06
+TXN_9072517,,,4.0,,Credit Card,Takeaway,ERROR
+TXN_4378200,Tea,nan,1.5,,Credit Card,,
+TXN_3918998,,5,2.0,10.0,,Takeaway,
+TXN_3875049,UNKNOWN,2,,nan,Digital Wallet,Takeaway,2023-09-15
+TXN_2402978,Cookie,3,,,,,2023-01-21
+TXN_1148874,nan,UNKNOWN,,1.0,ERROR,In-store,
+TXN_6718205,Smoothie,2,,,,,
+TXN_6899576,ERROR,2,,,Digital Wallet,Takeaway,nan
+TXN_1072232,,,4.0,4.0,Digital Wallet,,2023-01-07
+TXN_7139053,,,,nan,Digital Wallet,,nan
+TXN_4385240,Cookie,4,UNKNOWN,4.0,Cash,,2023-02-10
+TXN_5743619,,,,25.0,,Takeaway,2023-11-07
+TXN_9943917,Sandwich,nan,ERROR,,Credit Card,In-store,2023-01-16
+TXN_3263746,Coffee,1,2.0,,ERROR,Takeaway,
+TXN_7430227,Cake,3,3.0,9.0,Cash,In-store,
+TXN_8700466,,4,,,,,
+TXN_2190325,Sandwich,UNKNOWN,ERROR,,UNKNOWN,In-store,ERROR
+TXN_5677869,Juice,,,,,In-store,
+TXN_7388752,,,5.0,,UNKNOWN,,
+TXN_7605154,,5,3.0,,UNKNOWN,In-store,ERROR
+TXN_4325648,Juice,,,,,,2023-05-04
+TXN_7151374,Tea,4,,ERROR,UNKNOWN,,2023-07-30
+TXN_6496506,UNKNOWN,1,3.0,,Digital Wallet,In-store,
+TXN_3222677,,,nan,UNKNOWN,,Takeaway,2023-12-16
+TXN_8735418,Coffee,ERROR,UNKNOWN,10.0,Digital Wallet,,
+TXN_6347670,,nan,ERROR,,,,2023-06-24
+TXN_9382596,,5,UNKNOWN,,,Takeaway,
+TXN_9480564,Cookie,4,1.0,,nan,In-store,2023-06-12
+TXN_8301190,Coffee,1,,2.0,UNKNOWN,Takeaway,
+TXN_3644269,,5,UNKNOWN,5.0,Credit Card,Takeaway,2023-09-26
+TXN_4734216,ERROR,,,,Digital Wallet,In-store,
+TXN_4060538,Cake,2,,,Digital Wallet,,
+TXN_1853983,,1,1.5,,Cash,In-store,2023-12-04
+TXN_1936915,,3,ERROR,15.0,Digital Wallet,In-store,
+TXN_2336921,Juice,UNKNOWN,3.0,,,Takeaway,2023-05-01
+TXN_6472656,Tea,3,nan,4.5,,Takeaway,2023-11-25
+TXN_3494191,,,4.0,8.0,Credit Card,,ERROR
+TXN_2919225,,ERROR,,,nan,Takeaway,2023-02-14
+TXN_2941227,nan,UNKNOWN,,nan,,UNKNOWN,2023-08-29
+TXN_4475487,,,4.0,12.0,,,
+TXN_2352246,Smoothie,,4.0,,Credit Card,Takeaway,
+TXN_9022617,,,ERROR,2.0,nan,,2023-01-23
+TXN_1894142,,,,,,UNKNOWN,2023-09-13
+TXN_8885727,,,,3.0,,,2023-10-05
+TXN_8223689,,5,UNKNOWN,25.0,Digital Wallet,In-store,2023-09-08
+TXN_2221447,nan,,,nan,,,2023-12-06
+TXN_6815753,Cookie,4,1.0,,,Takeaway,2023-10-27
+TXN_5269634,,5,3.0,,,,2023-04-07
+TXN_3043982,,,,20.0,UNKNOWN,UNKNOWN,2023-01-10
+TXN_4856575,,,,,,,2023-09-10
+TXN_8512136,,,ERROR,,,,nan
+TXN_3129441,,3,,9.0,Credit Card,,
+TXN_3472707,Sandwich,,,8.0,Cash,,
+TXN_1173155,Coffee,,2.0,ERROR,,,2023-03-14
+TXN_5061028,,UNKNOWN,1.0,1.0,,Takeaway,2023-05-17
+TXN_6897608,Coffee,,2.0,,Credit Card,ERROR,
+TXN_3434549,,5,,,UNKNOWN,,
+TXN_3467985,Sandwich,,,,Cash,,
+TXN_3526095,Sandwich,UNKNOWN,UNKNOWN,12.0,Cash,,
+TXN_8316915,nan,,,,,In-store,2023-05-30
+TXN_7505290,,UNKNOWN,,,Digital Wallet,,2023-10-21
+TXN_1934166,,5,4.0,nan,Cash,,nan
+TXN_5594695,Cake,ERROR,nan,,,In-store,nan
+TXN_8379868,nan,,,,,In-store,
+TXN_4624591,,2,UNKNOWN,,,In-store,ERROR
+TXN_6456008,,5,5.0,25.0,,,2023-03-26
+TXN_8536578,Cake,5,3.0,15.0,Digital Wallet,In-store,ERROR
+TXN_9188172,,3,3.0,9.0,,In-store,
+TXN_2534831,Tea,5,1.5,7.5,Cash,,ERROR
+TXN_4342098,,,,16.0,,,
+TXN_4411007,,5,nan,5.0,,,UNKNOWN
+TXN_5093312,,,1.0,4.0,ERROR,,nan
+TXN_7332192,Coffee,1,,,,Takeaway,2023-11-17
+TXN_6225305,,1,,3.0,,Takeaway,ERROR
+TXN_9667721,,,1.5,,,Takeaway,
+TXN_6317991,Cookie,UNKNOWN,,UNKNOWN,,,
+TXN_7866723,,2,4.0,,Credit Card,,ERROR
+TXN_2638434,,,3.0,,,,2023-09-18
+TXN_5452210,,ERROR,,,,In-store,UNKNOWN
+TXN_5337566,,5,1.0,5.0,,Takeaway,2023-03-08
+TXN_9987017,,nan,1.0,UNKNOWN,nan,,2023-03-14
+TXN_6533576,,5,5.0,,Cash,In-store,2023-08-14
+TXN_5318263,,ERROR,ERROR,,,Takeaway,nan
+TXN_8866088,Tea,,,,Digital Wallet,ERROR,nan
+TXN_7434172,,2,,,Digital Wallet,,
+TXN_6289180,,,nan,,,ERROR,2023-03-14
+TXN_9522690,,,ERROR,nan,,UNKNOWN,nan
+TXN_7136372,Juice,3,3.0,,Credit Card,Takeaway,ERROR
+TXN_5790695,Tea,,1.5,UNKNOWN,Credit Card,,
+TXN_7749759,Tea,,1.5,1.5,,nan,
+TXN_5862289,,,,,,Takeaway,2023-01-05
+TXN_8187087,,UNKNOWN,,6.0,,Takeaway,
+TXN_9952479,Sandwich,1,4.0,,,,nan
+TXN_7207901,,,,8.0,Digital Wallet,In-store,
+TXN_4321091,,2,4.0,,Cash,,
+TXN_2790608,Juice,,,,,In-store,ERROR
+TXN_6231475,,2,,10.0,Credit Card,In-store,2023-03-18
+TXN_2631423,,3,,,,ERROR,2023-01-07
+TXN_5649204,,,,UNKNOWN,Cash,,
+TXN_2066115,Salad,4,5.0,,,UNKNOWN,
+TXN_7986904,Cookie,,1.0,3.0,Credit Card,,2023-08-11
+TXN_9368550,,,,9.0,,Takeaway,2023-09-26
+TXN_5131404,nan,4,UNKNOWN,16.0,Credit Card,Takeaway,2023-06-18
+TXN_6219454,,,1.5,1.5,,,2023-11-14
+TXN_3478329,,3,1.5,,Digital Wallet,In-store,2023-10-29
+TXN_5571904,Salad,5,,25.0,Digital Wallet,Takeaway,ERROR
+TXN_8626720,Juice,ERROR,,12.0,,Takeaway,2023-06-02
+TXN_2438638,,,3.0,6.0,,ERROR,
+TXN_7864482,,1,,,Credit Card,,
+TXN_5125759,Coffee,3,2.0,6.0,Digital Wallet,Takeaway,2023-06-15
+TXN_7321946,,,ERROR,,nan,Takeaway,
+TXN_4336291,Salad,,,UNKNOWN,,In-store,2023-03-25
+TXN_2682803,Cake,,3.0,,Credit Card,Takeaway,
+TXN_9868114,UNKNOWN,2,4.0,,Credit Card,,
+TXN_5549557,,UNKNOWN,,ERROR,,,
+TXN_1058466,,nan,,,,Takeaway,2023-12-07
+TXN_9596023,Coffee,,2.0,10.0,,,2023-11-30
+TXN_4846406,,,,UNKNOWN,,,2023-05-22
+TXN_8917300,,1,,,,,
+TXN_8131533,Cake,1,3.0,,Cash,In-store,
+TXN_1836754,Tea,,1.5,1.5,,In-store,
+TXN_4522292,,1,1.0,,Digital Wallet,,ERROR
+TXN_2704452,Salad,2,5.0,10.0,,ERROR,
+TXN_4892165,Juice,,3.0,,,,2023-07-27
+TXN_4246000,Cookie,2,1.0,2.0,,Takeaway,2023-07-09
+TXN_7171590,Coffee,3,,,Credit Card,In-store,
+TXN_1696300,,1,ERROR,1.0,Digital Wallet,UNKNOWN,
+TXN_9362993,Coffee,UNKNOWN,UNKNOWN,6.0,,,
+TXN_4561296,,,,ERROR,,,
+TXN_6422545,Juice,nan,,6.0,,ERROR,
+TXN_6012728,Cake,,3.0,,Credit Card,In-store,
+TXN_3046567,,,5.0,10.0,,In-store,2023-01-07
+TXN_2883054,,4,,,ERROR,,
+TXN_6182856,Cake,ERROR,nan,,Credit Card,,2023-04-02
+TXN_2030078,ERROR,,,,Digital Wallet,,2023-04-10
+TXN_7896831,UNKNOWN,,,,Cash,Takeaway,ERROR
+TXN_2140056,,,,nan,,Takeaway,
+TXN_9629256,,4,,ERROR,ERROR,,2023-11-07
+TXN_6568254,Salad,2,5.0,10.0,,In-store,2023-02-09
+TXN_1851725,Cake,,,,Cash,,2023-02-19
+TXN_9921708,,ERROR,UNKNOWN,,Cash,,2023-07-20
+TXN_4359885,,,1.0,,Credit Card,,
+TXN_1514364,Coffee,5,,,Digital Wallet,In-store,2023-01-21
+TXN_2252586,,3,1.5,4.5,Cash,Takeaway,
+TXN_8853027,Smoothie,,4.0,20.0,,In-store,2023-06-21
+TXN_6879752,,1,,1.5,Digital Wallet,,
+TXN_9514996,Sandwich,,,,,Takeaway,
+TXN_5022805,,,,,,nan,
+TXN_2541441,,UNKNOWN,,,UNKNOWN,Takeaway,nan
+TXN_9931637,ERROR,2,ERROR,,Cash,ERROR,2023-09-17
+TXN_1208926,,4,1.0,,Credit Card,,
+TXN_7963189,Cookie,,1.0,4.0,Digital Wallet,,
+TXN_3852141,Cake,5,,,Credit Card,,
+TXN_2132434,nan,ERROR,5.0,,Digital Wallet,,
+TXN_1172121,nan,,2.0,10.0,,Takeaway,
+TXN_2521185,Smoothie,2,4.0,8.0,,,
+TXN_1599516,,ERROR,3.0,9.0,ERROR,,2023-05-11
+TXN_4559065,Juice,1,,,nan,nan,2023-05-03
+TXN_2696377,UNKNOWN,nan,,12.0,,ERROR,nan
+TXN_5966765,Cake,,,,,,
+TXN_3283631,Sandwich,2,,,,nan,ERROR
+TXN_7551280,Cookie,,1.0,,,,2023-04-14
+TXN_3653560,,,,8.0,Digital Wallet,,
+TXN_9549208,,1,,2.0,,,nan
+TXN_2670824,Juice,,3.0,,Digital Wallet,,
+TXN_5926432,Smoothie,,,,Cash,,2023-06-29
+TXN_6405489,Sandwich,,,,Credit Card,UNKNOWN,
+TXN_9436342,,,,,,,2023-11-26
+TXN_1354464,,5,,,Digital Wallet,In-store,2023-03-18
+TXN_5582443,Salad,,5.0,nan,Credit Card,,
+TXN_6204081,nan,,3.0,ERROR,Digital Wallet,Takeaway,2023-07-12
+TXN_8647048,,2,4.0,8.0,Credit Card,,ERROR
+TXN_5422928,ERROR,ERROR,1.5,,Digital Wallet,,2023-09-20
+TXN_3311860,,,3.0,UNKNOWN,Digital Wallet,In-store,
+TXN_4147675,Tea,2,UNKNOWN,3.0,,In-store,
+TXN_7560178,Cookie,5,,,Digital Wallet,ERROR,
+TXN_3930990,Tea,4,,UNKNOWN,,Takeaway,nan
+TXN_8076942,,,,,Cash,,ERROR
+TXN_6864420,Cookie,2,1.0,nan,,,
+TXN_6503884,,1,,,,In-store,2023-05-28
+TXN_2206639,ERROR,4,nan,8.0,,Takeaway,UNKNOWN
+TXN_5423024,,,4.0,,,,
+TXN_2251128,,3,UNKNOWN,12.0,,In-store,
+TXN_4832163,Cake,,UNKNOWN,,Cash,,2023-11-17
+TXN_2165745,,4,2.0,8.0,,,ERROR
+TXN_3082888,,,,,,UNKNOWN,
+TXN_7248594,nan,,2.0,,Credit Card,,
+TXN_3059966,,,,4.0,Digital Wallet,,
+TXN_7880000,Salad,,5.0,UNKNOWN,,ERROR,2023-01-28
+TXN_9496791,,,5.0,,,,
+TXN_5714767,Salad,4,,20.0,Digital Wallet,,2023-03-02
+TXN_7981162,UNKNOWN,,,,,Takeaway,2023-05-30
+TXN_7343342,,,UNKNOWN,2.0,,,ERROR
+TXN_6370625,Sandwich,ERROR,,ERROR,,UNKNOWN,UNKNOWN
+TXN_7580803,,4,,,,UNKNOWN,
+TXN_2939069,nan,nan,ERROR,20.0,UNKNOWN,Takeaway,2023-09-06
+TXN_4401563,nan,ERROR,,15.0,Digital Wallet,Takeaway,
+TXN_8443384,UNKNOWN,,,20.0,,,
+TXN_9793806,Tea,3,1.5,,ERROR,Takeaway,2023-04-25
+TXN_6532452,Smoothie,5,,20.0,,Takeaway,nan
+TXN_5963749,,,,,,ERROR,
+TXN_8944202,Smoothie,,4.0,12.0,Credit Card,,
+TXN_1340358,Sandwich,,,,,,2023-06-09
+TXN_6959328,Sandwich,,4.0,nan,,nan,
+TXN_8077929,,,1.5,4.5,,,
+TXN_8724602,,4,3.0,12.0,UNKNOWN,,2023-06-26
+TXN_7860953,Sandwich,ERROR,,4.0,,Takeaway,nan
+TXN_8164119,nan,3,,4.5,,,2023-01-07
+TXN_7809290,,,,,,,2023-10-14
+TXN_5675095,,4,,16.0,,,2023-05-18
+TXN_4296023,,ERROR,ERROR,,UNKNOWN,,
+TXN_4350854,,,,,,,
+TXN_1867158,nan,,ERROR,4.0,Digital Wallet,,
+TXN_7688029,UNKNOWN,nan,3.0,,,In-store,
+TXN_3420633,,UNKNOWN,5.0,20.0,Digital Wallet,,
+TXN_5220527,Cookie,,,4.0,ERROR,Takeaway,
+TXN_7463102,Smoothie,5,,20.0,Cash,Takeaway,2023-11-27
+TXN_8430882,Sandwich,2,,UNKNOWN,Digital Wallet,ERROR,2023-06-17
+TXN_5413433,,4,,12.0,Digital Wallet,,
+TXN_9388222,,,,,Digital Wallet,In-store,
+TXN_5660949,UNKNOWN,,1.0,,,In-store,nan
+TXN_4118960,,,,20.0,,,2023-09-24
+TXN_1128577,,,4.0,,,,
+TXN_6533267,Tea,,UNKNOWN,4.5,,,2023-07-14
+TXN_5087453,,UNKNOWN,1.5,UNKNOWN,Cash,Takeaway,2023-04-09
+TXN_5584275,Smoothie,,4.0,,,,2023-07-10
+TXN_6372031,,UNKNOWN,3.0,,Digital Wallet,In-store,2023-08-11
+TXN_7484638,Sandwich,,,UNKNOWN,,In-store,2023-10-17
+TXN_7108012,,1,,,UNKNOWN,,
+TXN_7308096,Tea,,,,UNKNOWN,,
+TXN_5488764,ERROR,,2.0,,nan,,nan
+TXN_1767872,,,5.0,,,,ERROR
+TXN_9271577,,UNKNOWN,,,,In-store,2023-04-13
+TXN_6440555,,,,4.0,ERROR,,2023-07-11
+TXN_9789310,,,,16.0,Credit Card,,
+TXN_6259087,Sandwich,2,,,,In-store,
+TXN_1151605,,1,2.0,2.0,Digital Wallet,,2023-05-02
+TXN_4602430,,3,,ERROR,,,
+TXN_5570967,Coffee,,,ERROR,nan,nan,2023-12-12
+TXN_8046891,ERROR,1,,2.0,Credit Card,Takeaway,2023-02-24
+TXN_7770487,,1,,,,UNKNOWN,
+TXN_9943050,,,,,Digital Wallet,,2023-05-16
+TXN_2694605,Cookie,,,2.0,Credit Card,,
+TXN_1927704,ERROR,,,10.0,,In-store,2023-01-05
+TXN_1929398,Sandwich,1,,,Digital Wallet,,
+TXN_3093284,,,2.0,8.0,Digital Wallet,,
+TXN_9608095,,,2.0,,Credit Card,In-store,2023-12-07
+TXN_3386311,Juice,,nan,UNKNOWN,UNKNOWN,nan,2023-11-30
+TXN_4613595,UNKNOWN,3,5.0,15.0,Credit Card,,UNKNOWN
+TXN_4152991,,5,4.0,,Digital Wallet,,
+TXN_1196324,Tea,4,1.5,6.0,,,
+TXN_6621007,,2,,,,Takeaway,
+TXN_1234390,Cake,2,,,Digital Wallet,Takeaway,
+TXN_6271633,,UNKNOWN,3.0,6.0,,ERROR,
+TXN_4805204,,,,,,,2023-04-25
+TXN_8030379,,,,,Cash,,
+TXN_7746634,,5,,15.0,Digital Wallet,,2023-07-04
+TXN_2935758,Smoothie,,,ERROR,UNKNOWN,,2023-09-03
+TXN_5473680,,,2.0,,Credit Card,Takeaway,
+TXN_9775900,,,UNKNOWN,ERROR,,ERROR,
+TXN_9861083,,,,20.0,Credit Card,ERROR,2023-01-21
+TXN_4548698,,,,,Cash,Takeaway,
+TXN_3894173,ERROR,5,ERROR,,Digital Wallet,Takeaway,2023-10-07
+TXN_9365766,,,3.0,12.0,Digital Wallet,,2023-02-13
+TXN_2422584,Tea,,,1.5,Cash,,ERROR
+TXN_6880338,Cake,3,,9.0,Digital Wallet,UNKNOWN,nan
+TXN_9362958,Juice,,,,,ERROR,2023-07-19
+TXN_5296578,Coffee,,2.0,,Credit Card,Takeaway,2023-04-15
+TXN_2435025,,1,3.0,,Cash,,
+TXN_6991528,,,,,,Takeaway,2023-08-17
+TXN_2154866,UNKNOWN,,,3.0,,ERROR,2023-08-11
+TXN_5236861,Coffee,,2.0,nan,Cash,nan,
+TXN_9433035,,1,,,Cash,In-store,
+TXN_2970600,,1,5.0,5.0,,In-store,
+TXN_3984842,Tea,,,,,Takeaway,2023-03-22
+TXN_2897727,,,,,UNKNOWN,Takeaway,
+TXN_8918905,,,,nan,nan,,2023-06-05
+TXN_6396940,,2,UNKNOWN,2.0,Credit Card,,2023-02-26
+TXN_1474329,nan,,,8.0,,UNKNOWN,
+TXN_2798736,Sandwich,,4.0,,Digital Wallet,In-store,2023-01-15
+TXN_1489194,Coffee,3,,6.0,,,
+TXN_7627772,nan,ERROR,4.0,nan,Credit Card,UNKNOWN,ERROR
+TXN_3936883,Coffee,,2.0,,,ERROR,
+TXN_1817275,,2,,10.0,,In-store,
+TXN_3617989,UNKNOWN,,UNKNOWN,,UNKNOWN,,2023-09-29
+TXN_1566564,,3,,,Credit Card,Takeaway,UNKNOWN
+TXN_1991987,,3,,UNKNOWN,ERROR,,2023-10-22
+TXN_7232524,Cookie,ERROR,,,,,
+TXN_1442096,Cookie,UNKNOWN,,3.0,nan,In-store,2023-06-27
+TXN_2337888,Coffee,1,2.0,,UNKNOWN,UNKNOWN,ERROR
+TXN_8297751,Salad,,5.0,15.0,,,2023-04-08
+TXN_9241048,Cake,,,UNKNOWN,UNKNOWN,,2023-08-27
+TXN_7548260,ERROR,2,,6.0,,Takeaway,2023-02-27
+TXN_1234907,Juice,,,,,,
+TXN_7317475,Salad,4,5.0,,,ERROR,2023-06-21
+TXN_1317114,,2,,ERROR,,Takeaway,
+TXN_6655017,Smoothie,4,,16.0,,UNKNOWN,2023-12-04
+TXN_7478306,,,1.5,3.0,nan,In-store,2023-06-14
+TXN_8036247,,UNKNOWN,,,Credit Card,UNKNOWN,2023-09-29
+TXN_4143264,Salad,,,5.0,Credit Card,,2023-08-17
+TXN_5124519,Smoothie,3,,12.0,Credit Card,,2023-09-07
+TXN_7215900,,nan,2.0,,,Takeaway,
+TXN_6622980,Salad,4,,,Digital Wallet,,2023-09-26
+TXN_9819697,,3,ERROR,,Digital Wallet,In-store,2023-05-16
+TXN_1721342,UNKNOWN,,4.0,,nan,UNKNOWN,
+TXN_7979028,nan,,,12.0,,nan,
+TXN_9675940,ERROR,,,15.0,nan,,2023-06-02
+TXN_7427357,Cake,4,UNKNOWN,,,UNKNOWN,2023-10-31
+TXN_5806624,Cookie,,,,nan,In-store,2023-07-09
+TXN_6670371,ERROR,,,4.5,,Takeaway,2023-05-01
+TXN_2302259,Juice,,,,,,
+TXN_4921865,Tea,,1.5,3.0,Digital Wallet,,2023-02-06
+TXN_2897794,Cookie,4,,,,nan,
+TXN_4623642,,nan,4.0,,,Takeaway,nan
+TXN_2813872,,1,,ERROR,,Takeaway,2023-05-01
+TXN_7866805,,ERROR,4.0,12.0,Digital Wallet,,
+TXN_1887555,,2,,UNKNOWN,ERROR,In-store,nan
+TXN_9872258,,,,12.0,,,2023-07-24
+TXN_2903973,,2,3.0,UNKNOWN,,,2023-12-26
+TXN_1811216,Sandwich,1,,,Digital Wallet,ERROR,
+TXN_5549522,Juice,nan,3.0,,,,2023-12-16
+TXN_2840861,Tea,UNKNOWN,1.5,,nan,,ERROR
+TXN_1088497,Sandwich,,4.0,4.0,,Takeaway,2023-07-05
+TXN_4083872,Salad,2,5.0,10.0,,,
+TXN_4064326,Cookie,ERROR,,2.0,,Takeaway,
+TXN_6541284,UNKNOWN,,,,,,2023-03-01
+TXN_3413156,Juice,1,3.0,,Credit Card,,UNKNOWN
+TXN_7418152,UNKNOWN,nan,1.0,4.0,UNKNOWN,ERROR,2023-09-21
+TXN_5868082,UNKNOWN,5,,,Credit Card,,2023-10-22
+TXN_1413335,Salad,1,5.0,,,,
+TXN_7286934,Smoothie,,nan,8.0,Credit Card,In-store,2023-03-27
+TXN_7233393,Juice,,3.0,,,,
+TXN_2474286,Juice,2,UNKNOWN,6.0,Digital Wallet,,2023-12-09
+TXN_6700141,Sandwich,UNKNOWN,4.0,4.0,Cash,Takeaway,
+TXN_2714524,Sandwich,ERROR,UNKNOWN,UNKNOWN,,nan,UNKNOWN
+TXN_4030519,,,,,Digital Wallet,Takeaway,UNKNOWN
+TXN_8716594,Salad,,,,Credit Card,,2023-08-26
+TXN_5159483,,nan,,6.0,Digital Wallet,,nan
+TXN_3158921,,1,4.0,4.0,Digital Wallet,,2023-04-16
+TXN_2741928,,,3.0,,,In-store,2023-10-06
+TXN_2838958,Coffee,UNKNOWN,,2.0,,,2023-03-10
+TXN_1710476,,,3.0,12.0,Digital Wallet,Takeaway,2023-05-22
+TXN_2495788,,,1.0,,nan,,2023-12-16
+TXN_2844982,Cookie,1,,1.0,,Takeaway,2023-03-04
+TXN_9345439,,nan,2.0,4.0,,,
+TXN_9710430,,,4.0,12.0,,,2023-01-10
+TXN_9206049,,ERROR,1.0,1.0,,,
+TXN_8748070,,,,,,,
+TXN_1079241,,,3.0,9.0,,Takeaway,2023-07-16
+TXN_7878520,Sandwich,,4.0,12.0,nan,ERROR,
+TXN_7682621,Sandwich,4,,,Cash,Takeaway,2023-11-07
+TXN_3291900,Smoothie,,,,,nan,
+TXN_1721366,Smoothie,,4.0,,Digital Wallet,In-store,
+TXN_1577802,Juice,2,3.0,,,UNKNOWN,2023-11-29
+TXN_2866735,ERROR,,1.0,,nan,Takeaway,2023-03-13
+TXN_5056971,,4,1.5,nan,,ERROR,
+TXN_2371827,Cookie,,1.0,,Cash,In-store,2023-04-03
+TXN_6443522,Smoothie,,nan,,nan,nan,2023-06-22
+TXN_1228888,Cookie,,1.0,1.0,,,2023-10-05
+TXN_1898102,Cake,,,12.0,,,
+TXN_6142529,Tea,ERROR,,,,In-store,
+TXN_9279935,Coffee,2,,4.0,,,
+TXN_2501656,Cake,ERROR,nan,,nan,,2023-07-02
+TXN_6959065,Coffee,5,2.0,,,Takeaway,2023-05-05
+TXN_6265760,,ERROR,,3.0,Credit Card,Takeaway,
+TXN_3655322,Juice,3,UNKNOWN,,Digital Wallet,,2023-10-03
+TXN_5734319,,5,,,ERROR,,2023-06-01
+TXN_2330694,Salad,,,,,In-store,2023-05-31
+TXN_4183749,ERROR,,,,,,
+TXN_1792405,Tea,3,1.5,ERROR,,,
+TXN_6101067,Smoothie,1,,,ERROR,Takeaway,
+TXN_5202752,Smoothie,5,4.0,,ERROR,nan,nan
+TXN_8714850,Juice,,3.0,15.0,,ERROR,ERROR
+TXN_4919285,,4,2.0,UNKNOWN,,nan,
+TXN_1571824,Cookie,,1.0,nan,Cash,ERROR,
+TXN_6268823,Smoothie,2,,ERROR,Digital Wallet,ERROR,2023-04-18
+TXN_5578828,,4,1.0,4.0,Cash,,
+TXN_9597063,Coffee,2,2.0,4.0,Digital Wallet,In-store,UNKNOWN
+TXN_6867132,Cake,,,,Cash,In-store,
+TXN_1971865,ERROR,nan,,UNKNOWN,,Takeaway,2023-04-11
+TXN_6724588,,,,,Digital Wallet,In-store,2023-10-16
+TXN_2882571,,1,3.0,3.0,Credit Card,,
+TXN_6640488,,3,,4.5,,Takeaway,2023-04-01
+TXN_7621512,,4,5.0,20.0,Digital Wallet,In-store,
+TXN_6076602,,,nan,ERROR,,In-store,2023-02-07
+TXN_2340643,ERROR,5,5.0,25.0,,,
+TXN_3238759,,5,ERROR,,Digital Wallet,ERROR,
+TXN_3585602,Juice,2,3.0,,,,
+TXN_2639283,Juice,5,3.0,,Digital Wallet,Takeaway,2023-08-13
+TXN_7292790,Cookie,nan,1.0,,ERROR,In-store,ERROR
+TXN_7631496,,,1.0,,Digital Wallet,,
+TXN_7179827,Juice,,UNKNOWN,12.0,,nan,2023-06-28
+TXN_6046363,,5,nan,,Digital Wallet,,ERROR
+TXN_2418609,nan,UNKNOWN,,8.0,Digital Wallet,In-store,
+TXN_9970964,,,UNKNOWN,,,nan,2023-07-07
+TXN_5946779,nan,,,,Cash,,
+TXN_8982328,,,3.0,,,,2023-10-20
+TXN_4972634,,UNKNOWN,4.0,20.0,UNKNOWN,,nan
+TXN_3886583,Tea,,,4.5,,In-store,
+TXN_4039864,ERROR,,3.0,,,In-store,
+TXN_8103754,Salad,,,,Cash,,ERROR
+TXN_4583009,ERROR,5,nan,,,ERROR,2023-01-08
+TXN_8863649,,,,,UNKNOWN,,
+TXN_1830432,,,,nan,,,
+TXN_2880516,ERROR,,,1.5,,In-store,2023-03-26
+TXN_2294603,ERROR,1,,,ERROR,,ERROR
+TXN_1220061,nan,3,,12.0,,In-store,2023-09-03
+TXN_8016623,Tea,2,1.5,,,nan,2023-05-09
+TXN_1458905,,,,4.0,Digital Wallet,UNKNOWN,
+TXN_7994903,,,ERROR,,,In-store,2023-01-09
+TXN_2185727,,4,5.0,,,,
+TXN_8971366,nan,,,6.0,Digital Wallet,In-store,
+TXN_3669866,ERROR,ERROR,1.5,,,,2023-05-10
+TXN_9395223,Cookie,,1.0,,,In-store,UNKNOWN
+TXN_5808719,,UNKNOWN,,3.0,,,
+TXN_1533652,Tea,,1.5,4.5,,,
+TXN_8127681,,1,,4.0,Credit Card,Takeaway,2023-09-02
+TXN_7705153,nan,ERROR,1.5,,Digital Wallet,,2023-01-25
+TXN_9517548,UNKNOWN,,2.0,6.0,Cash,UNKNOWN,2023-01-25
+TXN_4467046,Salad,UNKNOWN,,ERROR,,,
+TXN_8167530,UNKNOWN,,,9.0,Cash,,2023-03-08
+TXN_5492822,Coffee,,,,Digital Wallet,Takeaway,
+TXN_1091115,Sandwich,5,,,,,
+TXN_7961171,Juice,3,,,nan,,
+TXN_6177334,,UNKNOWN,ERROR,3.0,Credit Card,ERROR,
+TXN_9965686,Cake,,3.0,12.0,ERROR,Takeaway,2023-10-02
+TXN_5303413,,1,ERROR,2.0,,ERROR,nan
+TXN_9845746,,nan,,,,,
+TXN_6135727,,,3.0,,Digital Wallet,Takeaway,
+TXN_3660227,,4,UNKNOWN,,,,2023-05-13
+TXN_4064310,,4,,ERROR,Cash,UNKNOWN,2023-07-24
+TXN_9616828,UNKNOWN,,,,Digital Wallet,,
+TXN_1522122,Cookie,,1.0,,Credit Card,In-store,UNKNOWN
+TXN_8759461,Tea,,,3.0,nan,UNKNOWN,
+TXN_6276679,Cookie,3,,3.0,,,
+TXN_9386165,Sandwich,,4.0,8.0,,nan,
+TXN_6064232,,2,,UNKNOWN,,,2023-04-09
+TXN_3604017,,nan,,12.0,Digital Wallet,In-store,
+TXN_1465584,,1,4.0,,,In-store,2023-04-29
+TXN_7419274,,2,,,,,ERROR
+TXN_2205071,Coffee,5,UNKNOWN,nan,Credit Card,,2023-11-23
+TXN_5790078,,,3.0,,,Takeaway,
+TXN_4119210,,,1.5,4.5,Cash,,
+TXN_2349072,ERROR,5,,,Cash,Takeaway,
+TXN_2194305,Sandwich,,,,,,
+TXN_4837447,,2,,6.0,,,ERROR
+TXN_4046095,nan,,3.0,UNKNOWN,,Takeaway,2023-10-12
+TXN_9707159,Cake,nan,,15.0,,,2023-11-10
+TXN_9983518,ERROR,,,UNKNOWN,,ERROR,2023-07-18
+TXN_1714348,Sandwich,,4.0,8.0,Cash,ERROR,2023-12-31
+TXN_8211288,,,4.0,ERROR,UNKNOWN,In-store,2023-04-23
+TXN_6335423,Coffee,,2.0,4.0,,In-store,
+TXN_9475783,,5,,,Credit Card,nan,2023-02-11
+TXN_1645743,,4,nan,4.0,,,ERROR
+TXN_2377667,,3,UNKNOWN,12.0,Digital Wallet,Takeaway,2023-10-27
+TXN_6716151,Sandwich,3,4.0,,,,2023-01-26
+TXN_5303258,ERROR,,,16.0,,In-store,2023-09-28
+TXN_9263030,,,,,ERROR,,
+TXN_7855761,,1,,,,,
+TXN_9455977,,,ERROR,1.5,UNKNOWN,UNKNOWN,
+TXN_4528522,,,,nan,,nan,
+TXN_7049861,,,,,Cash,,
+TXN_9104710,Salad,,ERROR,,ERROR,,
+TXN_8859144,Cake,nan,,,,,2023-01-15
+TXN_4271034,,,,12.0,,In-store,
+TXN_6676143,,,ERROR,,Cash,,nan
+TXN_3016079,,,4.0,,Digital Wallet,,2023-09-24
+TXN_9812021,Tea,,ERROR,7.5,nan,,
+TXN_7947711,,3,,,,,
+TXN_3949676,ERROR,4,nan,,,In-store,
+TXN_4283693,,2,,,ERROR,,
+TXN_2274945,Sandwich,ERROR,,,UNKNOWN,ERROR,ERROR
+TXN_6787259,,2,4.0,8.0,Credit Card,In-store,
+TXN_8533584,,ERROR,1.0,2.0,Cash,,ERROR
+TXN_4311369,,2,4.0,,,,
+TXN_7485706,Cookie,,,5.0,,Takeaway,2023-11-15
+TXN_9908225,,,4.0,,,,2023-01-04
+TXN_7163533,UNKNOWN,,4.0,16.0,Credit Card,UNKNOWN,UNKNOWN
+TXN_6867995,,,1.0,3.0,,In-store,
+TXN_6067979,ERROR,,4.0,4.0,UNKNOWN,In-store,
+TXN_6069730,,UNKNOWN,3.0,3.0,Cash,,2023-02-05
+TXN_4224401,,3,5.0,,,In-store,
+TXN_9858152,,2,,8.0,Digital Wallet,,2023-01-28
+TXN_4060332,,3,,12.0,Credit Card,,
+TXN_2905218,,nan,4.0,20.0,ERROR,,ERROR
+TXN_8277583,Cookie,UNKNOWN,1.0,,Digital Wallet,,ERROR
+TXN_2078317,,nan,,1.5,,,
+TXN_7057481,Smoothie,,,,,UNKNOWN,nan
+TXN_1828494,,,,6.0,,nan,
+TXN_3509609,Smoothie,,,12.0,,,
+TXN_3709853,,2,4.0,8.0,,Takeaway,2023-08-21
+TXN_9781679,,ERROR,,8.0,,,2023-09-08
+TXN_9370771,Juice,,,,Cash,In-store,
+TXN_5914284,,2,2.0,4.0,,,
+TXN_9878649,Smoothie,5,4.0,,,Takeaway,
+TXN_9461980,Salad,UNKNOWN,5.0,,Credit Card,,2023-04-14
+TXN_8090470,,,,,,Takeaway,
+TXN_9067752,Smoothie,,,,Digital Wallet,nan,2023-04-24
+TXN_8593064,Smoothie,nan,,,Cash,,2023-03-12
+TXN_8659330,ERROR,4,,,,,2023-08-20
+TXN_2317867,,5,UNKNOWN,7.5,Cash,,2023-01-23
+TXN_4913329,,UNKNOWN,2.0,10.0,,,
+TXN_8830809,Sandwich,5,,,,,
+TXN_9662632,Salad,4,5.0,20.0,,In-store,2023-08-10
+TXN_6923480,nan,nan,2.0,,ERROR,Takeaway,2023-10-27
+TXN_8875195,Sandwich,,4.0,20.0,Credit Card,,2023-08-21
+TXN_9928552,Sandwich,,,,Credit Card,UNKNOWN,
+TXN_3456748,Juice,2,,nan,,In-store,ERROR
+TXN_6218380,,,,4.0,Cash,,
+TXN_3839691,Coffee,,ERROR,,,In-store,2023-02-13
+TXN_2559020,nan,,,,,ERROR,2023-07-20
+TXN_8607376,Coffee,,,,nan,,
+TXN_5858713,ERROR,2,1.0,,,,2023-03-05
+TXN_8687088,,2,ERROR,2.0,nan,In-store,2023-05-11
+TXN_5139074,Cake,1,,3.0,,,2023-11-16
+TXN_5301926,Cake,1,3.0,,Digital Wallet,Takeaway,UNKNOWN
+TXN_3454881,,nan,5.0,,,In-store,
+TXN_2904046,Smoothie,1,UNKNOWN,ERROR,,,2023-12-11
+TXN_6540200,Tea,,,UNKNOWN,Digital Wallet,In-store,2023-10-23
+TXN_9188774,,1,1.5,,Digital Wallet,,2023-04-14
+TXN_7493800,Cake,5,3.0,15.0,,,2023-08-16
+TXN_5065748,,,,,,,
+TXN_1698600,Salad,,5.0,20.0,Cash,Takeaway,2023-07-31
+TXN_3463568,,,5.0,nan,,,2023-04-12
+TXN_6784478,,,,,,Takeaway,
+TXN_3866162,,5,3.0,,,Takeaway,nan
+TXN_4650834,Salad,,,15.0,,,
+TXN_1192970,ERROR,,2.0,nan,,Takeaway,2023-06-17
+TXN_6687699,,,,20.0,,In-store,2023-09-11
+TXN_6433362,,2,,2.0,,,2023-12-07
+TXN_4463677,,nan,,25.0,,,2023-02-27
+TXN_5297746,,3,2.0,,,In-store,
+TXN_8145813,nan,4,,,Digital Wallet,,
+TXN_3801485,,,,10.0,,,2023-11-10
+TXN_2312908,Coffee,3,,6.0,,UNKNOWN,
+TXN_9579691,,5,nan,5.0,UNKNOWN,,
+TXN_3462602,Cake,ERROR,3.0,ERROR,ERROR,In-store,2023-08-27
+TXN_7511351,Tea,ERROR,,,Cash,Takeaway,
+TXN_1020478,,1,,,,,2023-03-09
+TXN_4975029,Smoothie,,4.0,,Cash,,2023-04-23
+TXN_8640673,Juice,,UNKNOWN,,,In-store,UNKNOWN
+TXN_7857126,,,ERROR,4.0,Cash,,
+TXN_3635628,,3,4.0,,Digital Wallet,In-store,2023-10-28
+TXN_9454387,ERROR,2,,10.0,Cash,Takeaway,2023-01-02
+TXN_9660362,,2,3.0,6.0,,,
+TXN_6332405,,3,,,Digital Wallet,nan,
+TXN_8860052,,ERROR,UNKNOWN,nan,Credit Card,,
+TXN_6732833,,,ERROR,5.0,Digital Wallet,,nan
+TXN_6232398,,,,6.0,,In-store,2023-07-05
+TXN_7670296,UNKNOWN,,,,,,
+TXN_6658070,,2,,,,UNKNOWN,2023-11-03
+TXN_4228838,,,,,ERROR,Takeaway,
+TXN_1272118,nan,,nan,4.0,ERROR,Takeaway,
+TXN_2569119,Juice,,,3.0,Credit Card,Takeaway,
+TXN_7992512,Sandwich,5,4.0,,ERROR,In-store,ERROR
+TXN_2417271,,,,,nan,,ERROR
+TXN_9425096,UNKNOWN,5,4.0,,Credit Card,nan,
+TXN_6236737,Juice,,3.0,nan,UNKNOWN,In-store,
+TXN_9691364,nan,nan,ERROR,,,In-store,
+TXN_5132482,Juice,ERROR,3.0,,Digital Wallet,,
+TXN_9969836,Cookie,nan,,5.0,,,2023-04-06
+TXN_7938279,Tea,3,,4.5,,Takeaway,
+TXN_6398450,Tea,,,,,In-store,ERROR
+TXN_8384428,Cookie,,,1.0,Digital Wallet,ERROR,
+TXN_7667139,Sandwich,3,,12.0,Credit Card,Takeaway,
+TXN_1396019,Coffee,,,8.0,ERROR,UNKNOWN,
+TXN_4811225,ERROR,5,UNKNOWN,7.5,Cash,Takeaway,2023-11-01
+TXN_5414186,UNKNOWN,1,4.0,,Credit Card,,
+TXN_1236759,nan,1,2.0,2.0,,In-store,
+TXN_4755860,Juice,5,3.0,,,,
+TXN_1755817,Salad,5,5.0,25.0,,,2023-07-17
+TXN_1349640,Juice,2,3.0,6.0,ERROR,In-store,ERROR
+TXN_9660030,UNKNOWN,,3.0,15.0,,In-store,UNKNOWN
+TXN_6618160,UNKNOWN,UNKNOWN,,7.5,Cash,Takeaway,
+TXN_4590013,Tea,5,1.5,,Cash,,
+TXN_2457961,,nan,nan,,,,2023-06-08
+TXN_2208949,Cake,4,ERROR,,Cash,,2023-08-05
+TXN_6806968,Cookie,,1.0,,,Takeaway,2023-07-03
+TXN_4252608,nan,,3.0,9.0,UNKNOWN,,2023-08-23
+TXN_1917336,Sandwich,UNKNOWN,4.0,,Cash,,2023-04-12
+TXN_6476719,UNKNOWN,,3.0,15.0,,nan,
+TXN_7153455,Coffee,4,,8.0,UNKNOWN,Takeaway,
+TXN_7383137,,2,2.0,UNKNOWN,Credit Card,,
+TXN_4801947,ERROR,UNKNOWN,3.0,,,,
+TXN_2547156,nan,nan,1.0,,,,
+TXN_8621278,nan,2,,,Cash,Takeaway,2023-02-01
+TXN_2423167,,,,9.0,Digital Wallet,,2023-06-29
+TXN_3910293,ERROR,4,3.0,,Cash,In-store,nan
+TXN_9320353,Salad,,,,,ERROR,
+TXN_8837015,,3,3.0,,,In-store,2023-06-11
+TXN_5536056,Smoothie,3,,,,nan,
+TXN_4809626,Coffee,,UNKNOWN,10.0,UNKNOWN,Takeaway,
+TXN_4787754,Juice,2,ERROR,,nan,,
+TXN_6021363,,UNKNOWN,,,,Takeaway,
+TXN_2477650,,1,,,Cash,,nan
+TXN_4987376,,2,1.5,3.0,Digital Wallet,,
+TXN_7362526,,,,3.0,,Takeaway,2023-09-16
+TXN_6324687,nan,1,,,,,
+TXN_6283718,Smoothie,3,4.0,12.0,,Takeaway,nan
+TXN_3048882,Juice,,ERROR,,Cash,,
+TXN_5922981,Salad,5,5.0,,Digital Wallet,Takeaway,2023-11-10
+TXN_4108567,Coffee,ERROR,2.0,4.0,,,
+TXN_6361593,,4,4.0,,,Takeaway,
+TXN_2134763,nan,3,,9.0,nan,nan,2023-03-28
+TXN_6451595,Juice,2,3.0,,,Takeaway,2023-03-26
+TXN_6925284,,UNKNOWN,3.0,,Digital Wallet,ERROR,2023-01-21
+TXN_5750248,,,,,Digital Wallet,In-store,2023-07-20
+TXN_6438980,Salad,,nan,,Credit Card,,2023-11-10
+TXN_1982031,Cookie,,,4.0,Cash,,
+TXN_3060286,Tea,2,1.5,3.0,,Takeaway,2023-08-10
+TXN_6086123,Juice,,,,Credit Card,Takeaway,
+TXN_4389662,nan,,,4.0,,Takeaway,2023-08-09
+TXN_2147448,Coffee,4,2.0,,,,2023-11-27
+TXN_9857832,Tea,,1.5,,UNKNOWN,In-store,
+TXN_1292430,Smoothie,,4.0,,Credit Card,Takeaway,2023-03-09
+TXN_1434598,ERROR,ERROR,ERROR,ERROR,Cash,UNKNOWN,2023-11-18
+TXN_9775984,,2,3.0,,Credit Card,,
+TXN_9567915,Cake,nan,,,,ERROR,UNKNOWN
+TXN_4062634,,2,5.0,UNKNOWN,,ERROR,ERROR
+TXN_2404800,,ERROR,4.0,,,In-store,nan
+TXN_4501915,nan,,3.0,,,,
+TXN_8732935,Cookie,,,4.0,Credit Card,,ERROR
+TXN_3270584,Cake,,3.0,9.0,,,
+TXN_1927324,Sandwich,,nan,,,,2023-08-29
+TXN_7371782,,,,4.5,,,
+TXN_2593909,Juice,,3.0,nan,UNKNOWN,,
+TXN_3745153,,,4.0,16.0,,,UNKNOWN
+TXN_6874195,,3,,9.0,Cash,Takeaway,
+TXN_5172383,nan,,3.0,9.0,ERROR,,2023-03-28
+TXN_9288999,,,1.0,UNKNOWN,,In-store,2023-05-01
+TXN_2244418,,,5.0,,,,2023-10-15
+TXN_3888864,Sandwich,1,4.0,4.0,Credit Card,In-store,
+TXN_4356114,,2,UNKNOWN,6.0,,Takeaway,2023-05-05
+TXN_2097023,Salad,,5.0,,,Takeaway,2023-11-10
+TXN_9891576,,,,12.0,,Takeaway,2023-04-28
+TXN_9830755,Cookie,5,,ERROR,nan,ERROR,
+TXN_8809659,,2,3.0,,UNKNOWN,,2023-01-16
+TXN_7554731,,,,3.0,Credit Card,In-store,
+TXN_8652021,,,3.0,3.0,,UNKNOWN,nan
+TXN_7797507,,,4.0,,,Takeaway,2023-06-06
+TXN_6430534,ERROR,5,,ERROR,Cash,Takeaway,2023-01-29
+TXN_9693344,ERROR,,1.5,,,,UNKNOWN
+TXN_8082317,ERROR,nan,3.0,,,Takeaway,2023-08-18
+TXN_1569729,,,,20.0,,Takeaway,
+TXN_8991609,,nan,nan,20.0,,,
+TXN_5000665,Cake,,3.0,9.0,,In-store,nan
+TXN_7153321,,5,,25.0,,Takeaway,
+TXN_7328705,Cookie,ERROR,,ERROR,Digital Wallet,,nan
+TXN_6904952,,ERROR,,20.0,,Takeaway,
+TXN_4440412,nan,3,4.0,,nan,Takeaway,
+TXN_6068074,,2,4.0,,,In-store,2023-06-01
+TXN_1701798,,2,2.0,4.0,Cash,,2023-07-24
+TXN_2102950,,5,,10.0,Digital Wallet,Takeaway,2023-12-07
+TXN_2210019,UNKNOWN,3,,,,In-store,
+TXN_3877643,,4,3.0,UNKNOWN,,,ERROR
+TXN_3755657,,2,4.0,8.0,Digital Wallet,In-store,2023-03-24
+TXN_3488082,,1,,,,ERROR,2023-04-12
+TXN_3342106,Sandwich,,nan,ERROR,,,
+TXN_1967032,ERROR,1,,,ERROR,ERROR,ERROR
+TXN_9012517,,2,,,UNKNOWN,ERROR,
+TXN_5303092,Tea,,1.5,3.0,Credit Card,In-store,2023-05-05
+TXN_6568307,,1,2.0,,,ERROR,2023-07-16
+TXN_5572520,,ERROR,,,ERROR,,
+TXN_1970180,,2,3.0,,Digital Wallet,Takeaway,
+TXN_4777601,,1,,,,In-store,
+TXN_9432758,nan,3,1.0,nan,UNKNOWN,UNKNOWN,2023-10-02
+TXN_8469087,Salad,2,,10.0,,Takeaway,2023-11-06
+TXN_9599703,,nan,,6.0,Digital Wallet,In-store,
+TXN_5445994,Juice,,ERROR,,UNKNOWN,,2023-06-11
+TXN_6845073,UNKNOWN,1,1.0,1.0,,,2023-04-05
+TXN_5425668,,,,5.0,UNKNOWN,,2023-04-09
+TXN_9205425,,,,12.0,Digital Wallet,Takeaway,
+TXN_9306482,ERROR,2,,nan,Digital Wallet,,2023-01-16
+TXN_4734366,,,UNKNOWN,4.0,,Takeaway,ERROR
+TXN_6090715,,,3.0,9.0,Credit Card,In-store,UNKNOWN
+TXN_7155957,Salad,5,5.0,,,In-store,2023-02-22
+TXN_4350828,Juice,2,,,Digital Wallet,,2023-02-16
+TXN_9567719,Sandwich,,ERROR,,,,2023-01-24
+TXN_1084010,,,,8.0,Credit Card,In-store,2023-08-11
+TXN_6769554,Coffee,,2.0,,Credit Card,,2023-02-06
+TXN_8587529,,ERROR,UNKNOWN,nan,Credit Card,nan,2023-07-09
+TXN_6945985,,nan,1.5,4.5,Digital Wallet,,
+TXN_4117627,UNKNOWN,3,nan,9.0,,In-store,
+TXN_9061106,Cake,,3.0,12.0,nan,Takeaway,ERROR
+TXN_2381411,Coffee,UNKNOWN,,nan,,In-store,2023-07-30
+TXN_9178545,,,,,,In-store,
+TXN_8535886,Tea,5,,,,ERROR,2023-05-13
+TXN_6926855,ERROR,UNKNOWN,4.0,,Cash,Takeaway,
+TXN_5332773,,,2.0,,Digital Wallet,,2023-05-04
+TXN_7508715,,2,,,Cash,In-store,
+TXN_9728789,Cookie,3,,,,In-store,2023-03-29
+TXN_2515796,Tea,nan,nan,4.5,Credit Card,Takeaway,2023-02-06
+TXN_2369294,Sandwich,nan,,,Cash,Takeaway,2023-09-07
+TXN_9444736,Tea,5,UNKNOWN,,,Takeaway,ERROR
+TXN_1993675,,3,,,Cash,,
+TXN_7754136,Cookie,,1.0,,,In-store,ERROR
+TXN_6419344,,,3.0,,,In-store,2023-05-26
+TXN_8749404,Coffee,4,,8.0,,,nan
+TXN_6411385,,,,,,ERROR,2023-06-06
+TXN_4768744,Tea,nan,,7.5,Cash,,
+TXN_2393219,Juice,,3.0,ERROR,Digital Wallet,In-store,
+TXN_8661276,,,,,,,
+TXN_5974796,,,UNKNOWN,,Cash,,
+TXN_7687146,Coffee,1,nan,2.0,,Takeaway,2023-12-02
+TXN_9728414,Tea,1,UNKNOWN,nan,,nan,
+TXN_7589318,,,,12.0,Cash,In-store,
+TXN_8732269,,,3.0,6.0,Credit Card,,2023-01-11
+TXN_8196921,,ERROR,2.0,,,ERROR,
+TXN_3779320,Tea,4,1.5,,,,2023-03-27
+TXN_6895165,,ERROR,,,,Takeaway,
+TXN_6241505,,UNKNOWN,,,,Takeaway,
+TXN_4682737,,,2.0,4.0,,Takeaway,
+TXN_9061471,Cake,,,,,Takeaway,2023-07-13
+TXN_8410979,ERROR,,,,,,2023-05-02
+TXN_8014289,Juice,,UNKNOWN,,,In-store,2023-12-04
+TXN_1292476,,,,,Digital Wallet,Takeaway,
+TXN_5808749,,,nan,,,ERROR,
+TXN_2168513,Cake,1,nan,,,In-store,ERROR
+TXN_7248722,,,,UNKNOWN,,ERROR,ERROR
+TXN_1850339,,,,UNKNOWN,nan,Takeaway,2023-01-17
+TXN_4551353,Tea,,,7.5,Digital Wallet,In-store,UNKNOWN
+TXN_5188843,Smoothie,,,8.0,Cash,,2023-02-06
+TXN_4821343,nan,,,,Credit Card,,
+TXN_8404563,Tea,1,,UNKNOWN,UNKNOWN,,
+TXN_8942133,,,,nan,Cash,,2023-10-04
+TXN_6963106,ERROR,,ERROR,ERROR,,,
+TXN_1899827,,5,2.0,10.0,,Takeaway,
+TXN_9157625,ERROR,5,1.5,nan,UNKNOWN,Takeaway,2023-02-10
+TXN_5433077,,4,ERROR,nan,,In-store,2023-11-29
+TXN_7954416,Coffee,1,2.0,2.0,,In-store,2023-06-04
+TXN_7421687,,5,,10.0,Credit Card,In-store,
+TXN_7187140,Juice,,nan,ERROR,Credit Card,In-store,2023-05-25
+TXN_8843061,nan,,4.0,,,,
+TXN_7079566,,,ERROR,,,In-store,2023-10-20
+TXN_3937788,UNKNOWN,1,4.0,4.0,Cash,In-store,2023-06-27
+TXN_8343414,,2,UNKNOWN,10.0,Credit Card,Takeaway,
+TXN_4801327,,5,3.0,15.0,Cash,nan,
+TXN_6025054,Coffee,,2.0,UNKNOWN,Credit Card,Takeaway,
+TXN_7495804,,UNKNOWN,,9.0,,,
+TXN_8183734,UNKNOWN,,,2.0,Digital Wallet,,
+TXN_2785654,Tea,UNKNOWN,,,Credit Card,Takeaway,
+TXN_1512159,Cake,2,,6.0,Credit Card,In-store,2023-11-25
+TXN_6372515,Cookie,,ERROR,1.0,UNKNOWN,In-store,nan
+TXN_6994245,,,,,,,2023-12-30
+TXN_1283149,,,,,Credit Card,nan,nan
+TXN_6822426,,,,ERROR,,In-store,
+TXN_5896728,,,3.0,12.0,,,2023-10-06
+TXN_4407308,ERROR,,,6.0,,In-store,2023-09-19
+TXN_7710078,Juice,,3.0,6.0,nan,Takeaway,
+TXN_4982165,Tea,,1.5,,nan,,
+TXN_1581562,Coffee,,,,,,
+TXN_2716560,,ERROR,,ERROR,Credit Card,,nan
+TXN_4141941,,2,2.0,,,,
+TXN_5129701,,2,,8.0,UNKNOWN,Takeaway,2023-11-09
+TXN_5618631,Coffee,,2.0,10.0,Credit Card,In-store,
+TXN_6496379,Sandwich,1,4.0,4.0,,Takeaway,
+TXN_2386202,Salad,,5.0,,,In-store,2023-01-22
+TXN_9190061,,,,25.0,,Takeaway,UNKNOWN
+TXN_2495471,,3,,15.0,nan,,
+TXN_8022892,Sandwich,,4.0,16.0,,In-store,2023-08-07
+TXN_4298189,Coffee,1,ERROR,2.0,,In-store,2023-10-13
+TXN_3007866,,,,,,In-store,
+TXN_2848421,Cookie,,1.0,1.0,Digital Wallet,In-store,nan
+TXN_6014389,nan,,1.0,5.0,ERROR,In-store,
+TXN_7358729,,,nan,2.0,ERROR,Takeaway,2023-02-25
+TXN_9815521,,3,UNKNOWN,,Credit Card,ERROR,2023-05-26
+TXN_5835004,Smoothie,,,,Credit Card,,
+TXN_2786231,Juice,,3.0,3.0,Cash,,2023-08-17
+TXN_4262451,Coffee,1,,,Digital Wallet,Takeaway,2023-10-16
+TXN_2713279,,,1.0,,Digital Wallet,In-store,
+TXN_4247602,Salad,,5.0,25.0,Credit Card,Takeaway,2023-07-13
+TXN_6643922,Coffee,5,UNKNOWN,10.0,Digital Wallet,,
+TXN_4728936,,,3.0,12.0,Digital Wallet,,2023-02-27
+TXN_6377838,Cake,2,3.0,,,,2023-02-19
+TXN_5391160,,2,3.0,6.0,nan,In-store,2023-03-09
+TXN_1985223,,3,,,Digital Wallet,Takeaway,2023-09-21
+TXN_2944460,Salad,1,,,,,
+TXN_3986876,ERROR,,UNKNOWN,,UNKNOWN,,ERROR
+TXN_4464373,,2,1.0,2.0,Digital Wallet,,ERROR
+TXN_7246683,Smoothie,,ERROR,4.0,,Takeaway,2023-05-17
+TXN_3691228,,UNKNOWN,,9.0,Cash,,UNKNOWN
+TXN_8105705,nan,nan,3.0,UNKNOWN,Digital Wallet,,nan
+TXN_5531648,,,,10.0,Cash,Takeaway,
+TXN_9938977,,,ERROR,,Cash,nan,
+TXN_3326626,,ERROR,3.0,6.0,Cash,,2023-09-26
+TXN_4843989,Tea,4,,UNKNOWN,Digital Wallet,,nan
+TXN_9438576,,,,1.0,ERROR,In-store,2023-05-05
+TXN_1899114,Tea,nan,,,,,
+TXN_9161256,Smoothie,,4.0,,Digital Wallet,,2023-01-01
+TXN_1372003,Tea,nan,nan,6.0,Digital Wallet,,2023-10-13
+TXN_2119809,ERROR,,5.0,,,In-store,2023-04-21
+TXN_5114283,ERROR,ERROR,1.5,,Digital Wallet,,2023-05-28
+TXN_8492074,,3,,4.5,Digital Wallet,In-store,2023-11-12
+TXN_5127984,Sandwich,,ERROR,,Cash,In-store,nan
+TXN_1196223,Juice,3,nan,,,In-store,UNKNOWN
+TXN_5401244,Salad,UNKNOWN,,5.0,Credit Card,In-store,2023-07-08
+TXN_8365857,,,4.0,20.0,,,nan
+TXN_9349657,,2,1.0,2.0,,In-store,2023-03-14
+TXN_1161606,,5,,,UNKNOWN,ERROR,
+TXN_7565894,,,nan,5.0,,Takeaway,2023-07-15
+TXN_9277276,,nan,UNKNOWN,ERROR,Credit Card,,
+TXN_1576076,,3,,,,Takeaway,
+TXN_3587916,Salad,,,15.0,Cash,,2023-07-09
+TXN_9080521,UNKNOWN,,UNKNOWN,,Credit Card,In-store,
+TXN_9648941,Coffee,2,,,,Takeaway,
+TXN_9989719,Smoothie,,4.0,8.0,UNKNOWN,,
+TXN_2264883,,ERROR,,6.0,,,2023-12-24
+TXN_6862603,,,,20.0,,Takeaway,2023-04-17
+TXN_9852820,,,5.0,10.0,,,2023-08-27
+TXN_9531812,,2,4.0,8.0,,,
+TXN_2119373,Salad,,5.0,,Credit Card,,UNKNOWN
+TXN_6803555,Tea,,1.5,,Digital Wallet,Takeaway,2023-05-31
+TXN_2539469,,,UNKNOWN,6.0,Credit Card,,2023-09-24
+TXN_3116803,Coffee,,2.0,2.0,Credit Card,In-store,2023-09-10
+TXN_7403963,Sandwich,4,4.0,nan,Cash,,
+TXN_4966750,,,1.0,3.0,,,ERROR
+TXN_7770188,,,3.0,15.0,Digital Wallet,,
+TXN_1865302,,,,,,In-store,2023-08-16
+TXN_4224423,,nan,nan,9.0,,Takeaway,2023-08-27
+TXN_5719592,ERROR,,,UNKNOWN,,nan,
+TXN_6121301,Smoothie,nan,4.0,,,Takeaway,2023-01-07
+TXN_7514279,Salad,,5.0,5.0,Credit Card,,
+TXN_4508067,,5,,nan,nan,Takeaway,2023-03-19
+TXN_1516961,Sandwich,,UNKNOWN,,Credit Card,Takeaway,2023-11-01
+TXN_4040941,Cookie,1,,,,In-store,2023-02-20
+TXN_4183705,Tea,,,,,UNKNOWN,2023-11-23
+TXN_5151780,Salad,,,,,,ERROR
+TXN_7873479,Cookie,1,1.0,,,Takeaway,nan
+TXN_3801966,Sandwich,ERROR,,16.0,Digital Wallet,In-store,2023-01-14
+TXN_7750963,Tea,4,,,nan,nan,
+TXN_8134280,Cookie,,1.0,1.0,Digital Wallet,Takeaway,
+TXN_2014042,,,,4.0,ERROR,Takeaway,
+TXN_7276478,,nan,4.0,,,,2023-09-07
+TXN_6036240,,,,,Credit Card,,
+TXN_2882871,,,,,Credit Card,,2023-08-30
+TXN_9673685,Salad,,ERROR,5.0,,,UNKNOWN
+TXN_3547569,,4,,,Digital Wallet,,2023-08-04
+TXN_2964982,,1,4.0,,nan,,2023-04-15
+TXN_5723229,,5,3.0,,Digital Wallet,Takeaway,2023-06-23
+TXN_1065721,,4,,,Cash,,2023-12-06
+TXN_2253852,Cookie,,1.0,2.0,,ERROR,UNKNOWN
+TXN_6994752,Juice,,3.0,,Cash,,2023-06-17
+TXN_8260297,,,5.0,,Cash,,
+TXN_7152012,,,UNKNOWN,,Digital Wallet,,ERROR
+TXN_3313534,Cookie,,,2.0,,UNKNOWN,2023-01-05
+TXN_4969431,UNKNOWN,ERROR,5.0,,Credit Card,,2023-04-11
+TXN_3544380,nan,,,3.0,UNKNOWN,,UNKNOWN
+TXN_2104473,Cake,3,3.0,UNKNOWN,Digital Wallet,,2023-01-01
+TXN_3819405,Juice,4,3.0,,,In-store,2023-02-16
+TXN_1696813,Cookie,,1.0,,,In-store,
+TXN_1984774,Tea,,,4.5,Cash,,
+TXN_1057760,,nan,3.0,12.0,Credit Card,Takeaway,
+TXN_1728644,Coffee,nan,2.0,2.0,,,2023-04-07
+TXN_4146795,,,1.5,,UNKNOWN,,
+TXN_5018462,Smoothie,UNKNOWN,4.0,nan,,,ERROR
+TXN_1417400,,,,2.0,,In-store,
+TXN_4422898,,2,5.0,10.0,Credit Card,In-store,
+TXN_3196388,UNKNOWN,,5.0,,,In-store,2023-03-04
+TXN_6960031,UNKNOWN,,nan,20.0,Digital Wallet,ERROR,2023-04-25
+TXN_8963106,Coffee,5,2.0,UNKNOWN,Cash,In-store,
+TXN_7875743,,5,3.0,15.0,Cash,,2023-04-17
+TXN_1933315,Juice,2,,6.0,UNKNOWN,nan,2023-09-29
+TXN_2504703,Smoothie,5,nan,,Digital Wallet,Takeaway,
+TXN_3113428,Juice,2,ERROR,,,In-store,
+TXN_7838802,UNKNOWN,,1.0,,,ERROR,
+TXN_6736326,,,ERROR,,,ERROR,
+TXN_9327861,Tea,,,,,,2023-07-17
+TXN_8340038,,,,,Digital Wallet,,2023-07-15
+TXN_2275799,,,,,,,UNKNOWN
+TXN_1861717,,,1.5,,ERROR,,ERROR
+TXN_3421079,,1,4.0,4.0,,In-store,
+TXN_4971607,Smoothie,,ERROR,20.0,,,2023-03-30
+TXN_6966241,UNKNOWN,,,,Digital Wallet,,2023-04-13
+TXN_5777164,,1,4.0,4.0,Credit Card,Takeaway,
+TXN_8649416,Cake,5,3.0,ERROR,UNKNOWN,UNKNOWN,
+TXN_4565080,,UNKNOWN,ERROR,16.0,,In-store,
+TXN_8348710,,1,2.0,,Cash,,
+TXN_7764175,,3,ERROR,15.0,UNKNOWN,,2023-09-02
+TXN_8316135,,,5.0,,nan,,UNKNOWN
+TXN_7910956,Coffee,5,2.0,UNKNOWN,,,2023-07-21
+TXN_1142233,,,,7.5,nan,nan,2023-09-01
+TXN_8532735,,2,2.0,,Cash,Takeaway,
+TXN_1697299,ERROR,,,12.0,Cash,,2023-10-08
+TXN_8445753,Tea,4,1.5,6.0,Cash,,
+TXN_6612143,ERROR,,nan,7.5,,nan,
+TXN_5654331,Coffee,4,,8.0,Cash,,2023-07-31
+TXN_1213938,,,5.0,25.0,,,UNKNOWN
+TXN_8482887,,,,5.0,Digital Wallet,,
+TXN_9548077,UNKNOWN,,1.5,3.0,Cash,In-store,
+TXN_9185022,,3,,,Digital Wallet,,nan
+TXN_6841993,nan,,3.0,UNKNOWN,Cash,Takeaway,
+TXN_9541057,nan,,nan,12.0,,In-store,2023-04-24
+TXN_2451247,Tea,,1.5,,ERROR,,
+TXN_6272908,Juice,,3.0,,Cash,nan,2023-12-01
+TXN_4048690,,3,3.0,ERROR,,In-store,
+TXN_3522385,,4,4.0,16.0,,,
+TXN_9756401,,3,,15.0,,,
+TXN_7260110,Salad,5,nan,,UNKNOWN,In-store,2023-03-07
+TXN_1588687,ERROR,nan,2.0,ERROR,,Takeaway,2023-08-22
+TXN_3125699,Juice,1,,3.0,Credit Card,,
+TXN_5666369,Juice,UNKNOWN,3.0,nan,Digital Wallet,,UNKNOWN
+TXN_8955306,nan,,2.0,6.0,Credit Card,,2023-10-14
+TXN_7851403,,,2.0,,,Takeaway,
+TXN_6403012,,5,3.0,,Cash,In-store,
+TXN_2294776,Juice,,,,Credit Card,,2023-04-10
+TXN_2556999,Tea,1,nan,,Credit Card,ERROR,ERROR
+TXN_8732682,UNKNOWN,5,5.0,,Credit Card,,2023-04-07
+TXN_7226052,Sandwich,,,,,,
+TXN_8112788,nan,,ERROR,4.0,,nan,
+TXN_4179583,Smoothie,,4.0,UNKNOWN,Digital Wallet,,ERROR
+TXN_3787265,,1,,,Credit Card,ERROR,2023-12-16
+TXN_3577683,,UNKNOWN,1.0,2.0,Digital Wallet,,
+TXN_1837764,Tea,3,1.5,,,,ERROR
+TXN_1534763,,UNKNOWN,,,Cash,,
+TXN_4485458,Sandwich,4,,16.0,,,2023-12-08
+TXN_3964550,,ERROR,1.5,nan,Credit Card,nan,2023-06-09
+TXN_4529101,Cookie,2,ERROR,2.0,ERROR,In-store,
+TXN_5213761,Coffee,,UNKNOWN,,nan,Takeaway,
+TXN_9535721,,UNKNOWN,UNKNOWN,UNKNOWN,,In-store,UNKNOWN
+TXN_7267366,ERROR,,,,,Takeaway,2023-06-02
+TXN_5426507,UNKNOWN,2,3.0,,,Takeaway,ERROR
+TXN_3855408,,1,,,nan,,
+TXN_6992783,Tea,1,1.5,,,,
+TXN_2785262,,nan,ERROR,15.0,,,2023-08-30
+TXN_5476485,UNKNOWN,2,3.0,6.0,,In-store,2023-01-07
+TXN_2581559,Sandwich,,,,UNKNOWN,,nan
+TXN_5968921,,,,25.0,,,2023-10-10
+TXN_6349424,Sandwich,nan,4.0,,Cash,,
+TXN_3851928,Juice,3,3.0,9.0,,,ERROR
+TXN_7791293,Salad,,nan,15.0,,UNKNOWN,
+TXN_4693942,Sandwich,,,16.0,Cash,Takeaway,2023-12-16
+TXN_5563486,Juice,ERROR,3.0,15.0,,,2023-03-13
+TXN_5422843,,UNKNOWN,,8.0,Cash,,
+TXN_6650875,,ERROR,ERROR,,,UNKNOWN,2023-01-29
+TXN_3898445,,,,12.0,,ERROR,
+TXN_4184461,Salad,,5.0,,Digital Wallet,,
+TXN_2772639,,,1.5,,,In-store,2023-08-30
+TXN_5109348,Cake,4,3.0,,nan,In-store,2023-02-10
+TXN_9054074,,,3.0,,ERROR,Takeaway,2023-10-15
+TXN_1232346,,5,,25.0,Digital Wallet,ERROR,nan
+TXN_1911093,Tea,,nan,,,UNKNOWN,
+TXN_6826409,,,4.0,4.0,,,2023-10-21
+TXN_5309677,Coffee,,2.0,,Cash,,2023-08-09
+TXN_6704284,Salad,,5.0,,Credit Card,Takeaway,
+TXN_2354394,Tea,,ERROR,6.0,Cash,,ERROR
+TXN_6097664,,4,5.0,20.0,,,UNKNOWN
+TXN_1660104,UNKNOWN,,,,,,
+TXN_8565799,,4,4.0,UNKNOWN,,ERROR,2023-04-22
+TXN_4606893,Juice,5,3.0,ERROR,,,
+TXN_1759063,,UNKNOWN,,nan,Digital Wallet,,
+TXN_7953750,Sandwich,nan,,20.0,Cash,In-store,
+TXN_4959078,ERROR,2,,UNKNOWN,Digital Wallet,,
+TXN_7861799,ERROR,nan,1.0,,,Takeaway,2023-05-23
+TXN_2562041,,5,3.0,,Cash,,
+TXN_4308634,Coffee,nan,2.0,,,In-store,2023-02-14
+TXN_3792683,nan,4,,20.0,Digital Wallet,,2023-08-06
+TXN_4006067,,4,ERROR,,,,2023-01-30
+TXN_1928131,nan,1,,,ERROR,nan,2023-04-17
+TXN_6393305,,,5.0,25.0,,,
+TXN_9176288,Tea,ERROR,,3.0,UNKNOWN,In-store,
+TXN_4339925,UNKNOWN,1,,,,,
+TXN_8999360,Juice,ERROR,3.0,,,,2023-09-27
+TXN_6188262,Juice,,3.0,3.0,Cash,Takeaway,
+TXN_3706457,Tea,,ERROR,ERROR,,,
+TXN_9612533,,,,nan,UNKNOWN,In-store,UNKNOWN
+TXN_4948026,,,1.5,,Digital Wallet,In-store,
+TXN_8741663,,1,nan,nan,Credit Card,Takeaway,2023-01-21
+TXN_2112522,Sandwich,5,,nan,ERROR,UNKNOWN,
+TXN_6420902,,UNKNOWN,UNKNOWN,ERROR,,nan,nan
+TXN_4365321,Salad,4,5.0,,Cash,In-store,
+TXN_4457299,Smoothie,,,,,,2023-09-19
+TXN_8273780,,,5.0,,,,nan
+TXN_4224427,,,3.0,12.0,Cash,Takeaway,2023-01-23
+TXN_5344848,,1,5.0,5.0,ERROR,,
+TXN_6411708,,4,2.0,8.0,UNKNOWN,,2023-05-20
+TXN_8153550,,,,2.0,,ERROR,2023-10-12
+TXN_5921442,Smoothie,4,,16.0,,Takeaway,
+TXN_8966400,ERROR,,UNKNOWN,15.0,nan,,
+TXN_4556831,,2,,,,,
+TXN_8866974,Smoothie,nan,4.0,,nan,ERROR,
+TXN_9954652,Coffee,2,,,,,
+TXN_5762440,,5,4.0,,nan,In-store,2023-03-05
+TXN_6120851,,,,,Cash,UNKNOWN,nan
+TXN_9668108,ERROR,,,,Cash,,
+TXN_9933628,,,,20.0,,nan,2023-07-20
+TXN_2858441,,2,UNKNOWN,8.0,Credit Card,ERROR,
+TXN_3897619,,3,4.0,nan,UNKNOWN,Takeaway,
+TXN_6170729,,3,,12.0,UNKNOWN,,

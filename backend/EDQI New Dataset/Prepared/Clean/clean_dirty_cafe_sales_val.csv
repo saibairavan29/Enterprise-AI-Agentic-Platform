@@ -1,0 +1,464 @@
+Transaction ID,Item,Quantity,Price Per Unit,Total Spent,Payment Method,Location,Transaction Date
+TXN_9400181,Sandwich,5,4.0,20.0,Cash,In-store,2023-06-03
+TXN_2621580,Tea,2,1.5,3.0,Cash,In-store,2023-03-22
+TXN_6258471,Coffee,5,2.0,10.0,Digital Wallet,In-store,2023-09-23
+TXN_1648671,Sandwich,3,4.0,12.0,Cash,Takeaway,2023-05-21
+TXN_9249507,Cookie,4,1.0,4.0,Credit Card,In-store,2023-11-21
+TXN_9879996,Coffee,4,2.0,8.0,Digital Wallet,In-store,2023-03-01
+TXN_7803615,Salad,3,5.0,15.0,Cash,In-store,2023-12-13
+TXN_8472308,Cookie,2,1.0,2.0,Digital Wallet,Takeaway,2023-08-19
+TXN_8250651,Sandwich,4,4.0,16.0,Digital Wallet,In-store,2023-03-13
+TXN_2031459,Cake,3,3.0,9.0,Cash,Takeaway,2023-07-04
+TXN_4134594,Sandwich,3,4.0,12.0,Digital Wallet,In-store,2023-09-27
+TXN_8224079,Cookie,5,1.0,5.0,Cash,In-store,2023-10-16
+TXN_5499915,Cookie,2,1.0,2.0,Digital Wallet,Takeaway,2023-02-01
+TXN_4980282,Cake,1,3.0,3.0,Digital Wallet,In-store,2023-10-22
+TXN_7558641,Coffee,1,2.0,2.0,Digital Wallet,In-store,2023-12-22
+TXN_6368719,Cake,4,3.0,12.0,Credit Card,Takeaway,2023-01-03
+TXN_3607652,Salad,4,5.0,20.0,Digital Wallet,In-store,2023-06-05
+TXN_9068244,Sandwich,5,4.0,20.0,Digital Wallet,Takeaway,2023-10-19
+TXN_3740963,Salad,2,5.0,10.0,Digital Wallet,Takeaway,2023-01-22
+TXN_6422433,Sandwich,5,4.0,20.0,Digital Wallet,Takeaway,2023-05-09
+TXN_9228978,Coffee,5,2.0,10.0,Digital Wallet,In-store,2023-02-09
+TXN_2126408,Cookie,3,1.0,3.0,Cash,Takeaway,2023-10-19
+TXN_3397609,Smoothie,2,4.0,8.0,Digital Wallet,In-store,2023-07-22
+TXN_2915281,Cookie,1,1.0,1.0,Digital Wallet,In-store,2023-07-01
+TXN_9236713,Cookie,5,1.0,5.0,Cash,In-store,2023-09-13
+TXN_5242469,Coffee,4,2.0,8.0,Credit Card,Takeaway,2023-04-01
+TXN_1655100,Cake,4,3.0,12.0,Credit Card,Takeaway,2023-12-20
+TXN_4961655,Juice,5,3.0,15.0,Cash,Takeaway,2023-05-06
+TXN_5595352,Juice,1,3.0,3.0,Cash,In-store,2023-02-20
+TXN_2269396,Coffee,3,2.0,6.0,Digital Wallet,In-store,2023-10-26
+TXN_9263967,Cookie,3,1.0,3.0,Credit Card,In-store,2023-09-14
+TXN_9196322,Cookie,4,1.0,4.0,Digital Wallet,In-store,2023-08-12
+TXN_3461209,Juice,4,3.0,12.0,Credit Card,In-store,2023-04-26
+TXN_3725837,Coffee,5,2.0,10.0,Cash,In-store,2023-10-22
+TXN_8336656,Salad,5,5.0,25.0,Cash,Takeaway,2023-12-02
+TXN_5350401,Sandwich,2,4.0,8.0,Digital Wallet,In-store,2023-10-28
+TXN_3794585,Sandwich,1,4.0,4.0,Credit Card,In-store,2023-02-10
+TXN_9890874,Sandwich,5,4.0,20.0,Cash,In-store,2023-09-02
+TXN_7764154,Salad,2,5.0,10.0,Credit Card,Takeaway,2023-12-09
+TXN_7615147,Sandwich,4,4.0,16.0,Cash,In-store,2023-05-19
+TXN_6057379,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-03-18
+TXN_9626053,Salad,1,5.0,5.0,Cash,Takeaway,2023-08-11
+TXN_1437083,Smoothie,2,4.0,8.0,Credit Card,In-store,2023-03-15
+TXN_4792702,Sandwich,1,4.0,4.0,Cash,Takeaway,2023-06-28
+TXN_6791398,Coffee,1,2.0,2.0,Credit Card,Takeaway,2023-12-17
+TXN_6078834,Smoothie,1,4.0,4.0,Digital Wallet,Takeaway,2023-04-28
+TXN_8076559,Cake,5,3.0,15.0,Cash,Takeaway,2023-11-02
+TXN_1154979,Coffee,3,2.0,6.0,Credit Card,In-store,2023-12-11
+TXN_6899834,Cake,3,3.0,9.0,Credit Card,Takeaway,2023-01-27
+TXN_9526867,Cookie,2,1.0,2.0,Digital Wallet,Takeaway,2023-10-21
+TXN_4915908,Sandwich,5,4.0,20.0,Credit Card,In-store,2023-06-06
+TXN_7043825,Juice,2,3.0,6.0,Cash,Takeaway,2023-02-07
+TXN_6451377,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-03-19
+TXN_5575561,Tea,4,1.5,6.0,Digital Wallet,Takeaway,2023-02-13
+TXN_6731518,Cookie,1,1.0,1.0,Digital Wallet,Takeaway,2023-12-04
+TXN_9047278,Tea,4,1.5,6.0,Credit Card,Takeaway,2023-06-20
+TXN_7365744,Cookie,4,1.0,4.0,Cash,In-store,2023-08-20
+TXN_9847116,Salad,3,5.0,15.0,Cash,Takeaway,2023-07-28
+TXN_1854102,Coffee,2,2.0,4.0,Digital Wallet,Takeaway,2023-07-18
+TXN_8313892,Salad,3,5.0,15.0,Credit Card,Takeaway,2023-11-29
+TXN_1622123,Cookie,2,1.0,2.0,Cash,Takeaway,2023-01-05
+TXN_6386662,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-12-04
+TXN_5491825,Cake,4,3.0,12.0,Cash,In-store,2023-06-09
+TXN_2560137,Cake,1,3.0,3.0,Cash,Takeaway,2023-10-13
+TXN_1335337,Tea,3,1.5,4.5,Credit Card,In-store,2023-09-06
+TXN_1893222,Smoothie,5,4.0,20.0,Credit Card,In-store,2023-12-20
+TXN_4075432,Sandwich,5,4.0,20.0,Cash,In-store,2023-09-12
+TXN_9454212,Juice,5,3.0,15.0,Cash,In-store,2023-11-19
+TXN_6191769,Salad,1,5.0,5.0,Credit Card,Takeaway,2023-05-17
+TXN_7864080,Tea,5,1.5,7.5,Credit Card,Takeaway,2023-11-12
+TXN_2463115,Sandwich,5,4.0,20.0,Credit Card,Takeaway,2023-09-12
+TXN_7376092,Cookie,4,1.0,4.0,Cash,In-store,2023-11-07
+TXN_8278982,Smoothie,5,4.0,20.0,Credit Card,Takeaway,2023-09-06
+TXN_7411993,Cake,2,3.0,6.0,Digital Wallet,In-store,2023-02-11
+TXN_2192787,Sandwich,5,4.0,20.0,Cash,In-store,2023-01-01
+TXN_9287133,Cake,5,3.0,15.0,Digital Wallet,In-store,2023-04-20
+TXN_2624121,Tea,5,1.5,7.5,Digital Wallet,In-store,2023-01-28
+TXN_4903004,Tea,4,1.5,6.0,Digital Wallet,In-store,2023-12-03
+TXN_5331122,Salad,4,5.0,20.0,Credit Card,In-store,2023-09-26
+TXN_8410712,Juice,5,3.0,15.0,Digital Wallet,Takeaway,2023-10-23
+TXN_1270603,Juice,4,3.0,12.0,Credit Card,Takeaway,2023-12-03
+TXN_9695128,Cake,1,3.0,3.0,Cash,In-store,2023-12-21
+TXN_8793244,Cake,4,3.0,12.0,Credit Card,Takeaway,2023-05-08
+TXN_2564219,Salad,1,5.0,5.0,Digital Wallet,Takeaway,2023-07-18
+TXN_1411744,Smoothie,4,4.0,16.0,Credit Card,Takeaway,2023-09-17
+TXN_6117497,Coffee,2,2.0,4.0,Digital Wallet,In-store,2023-02-13
+TXN_1491299,Juice,2,3.0,6.0,Credit Card,In-store,2023-02-27
+TXN_3277379,Salad,2,5.0,10.0,Credit Card,Takeaway,2023-01-06
+TXN_3061266,Cookie,4,1.0,4.0,Credit Card,In-store,2023-12-06
+TXN_5902629,Cookie,3,1.0,3.0,Cash,Takeaway,2023-01-26
+TXN_1108663,Juice,3,3.0,9.0,Cash,Takeaway,2023-08-16
+TXN_8878830,Coffee,4,2.0,8.0,Credit Card,Takeaway,2023-10-11
+TXN_3274105,Cookie,5,1.0,5.0,Credit Card,Takeaway,2023-07-28
+TXN_2810280,Smoothie,1,4.0,4.0,Digital Wallet,Takeaway,2023-06-25
+TXN_9500986,Cookie,2,1.0,2.0,Digital Wallet,Takeaway,2023-05-10
+TXN_6092344,Cookie,5,1.0,5.0,Credit Card,Takeaway,2023-12-04
+TXN_6851654,Salad,1,5.0,5.0,Digital Wallet,Takeaway,2023-01-25
+TXN_5889912,Salad,1,5.0,5.0,Cash,In-store,2023-09-26
+TXN_3720223,Cake,4,3.0,12.0,Cash,Takeaway,2023-10-22
+TXN_8751289,Tea,2,1.5,3.0,Cash,In-store,2023-09-10
+TXN_1145592,Juice,1,3.0,3.0,Credit Card,Takeaway,2023-09-11
+TXN_9485101,Cookie,2,1.0,2.0,Cash,Takeaway,2023-11-01
+TXN_9865855,Coffee,3,2.0,6.0,Digital Wallet,Takeaway,2023-04-18
+TXN_8913492,Sandwich,4,4.0,16.0,Credit Card,In-store,2023-12-25
+TXN_1009421,Cookie,4,1.0,4.0,Cash,Takeaway,2023-02-21
+TXN_1324760,Tea,4,1.5,6.0,Cash,In-store,2023-01-18
+TXN_8292441,Salad,1,5.0,5.0,Cash,Takeaway,2023-09-15
+TXN_8608811,Cake,5,3.0,15.0,Credit Card,Takeaway,2023-01-05
+TXN_4368729,Coffee,3,2.0,6.0,Digital Wallet,In-store,2023-06-11
+TXN_4877933,Juice,5,3.0,15.0,Digital Wallet,In-store,2023-01-12
+TXN_5644235,Salad,4,5.0,20.0,Cash,In-store,2023-03-25
+TXN_4356564,Coffee,2,2.0,4.0,Credit Card,Takeaway,2023-10-05
+TXN_8553273,Juice,5,3.0,15.0,Cash,In-store,2023-01-15
+TXN_2210265,Juice,2,3.0,6.0,Credit Card,Takeaway,2023-06-14
+TXN_4979250,Tea,3,1.5,4.5,Cash,In-store,2023-11-01
+TXN_9207050,Cookie,5,1.0,5.0,Digital Wallet,In-store,2023-07-21
+TXN_7145872,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-04-15
+TXN_9762035,Smoothie,1,4.0,4.0,Cash,Takeaway,2023-08-21
+TXN_2887411,Smoothie,2,4.0,8.0,Cash,In-store,2023-01-16
+TXN_8062897,Smoothie,2,4.0,8.0,Digital Wallet,Takeaway,2023-10-02
+TXN_1719440,Cookie,5,1.0,5.0,Digital Wallet,Takeaway,2023-07-13
+TXN_5664467,Tea,4,1.5,6.0,Digital Wallet,Takeaway,2023-11-06
+TXN_5685028,Cake,5,3.0,15.0,Digital Wallet,Takeaway,2023-08-12
+TXN_3131555,Sandwich,2,4.0,8.0,Cash,Takeaway,2023-12-04
+TXN_3465980,Cookie,4,1.0,4.0,Cash,Takeaway,2023-07-08
+TXN_8384628,Salad,3,5.0,15.0,Credit Card,Takeaway,2023-08-22
+TXN_4778105,Juice,4,3.0,12.0,Digital Wallet,In-store,2023-10-08
+TXN_7321789,Juice,3,3.0,9.0,Digital Wallet,Takeaway,2023-05-10
+TXN_9725461,Smoothie,3,4.0,12.0,Credit Card,In-store,2023-11-25
+TXN_9315755,Cake,5,3.0,15.0,Cash,Takeaway,2023-09-26
+TXN_5625110,Salad,3,5.0,15.0,Digital Wallet,Takeaway,2023-11-07
+TXN_5190685,Cookie,4,1.0,4.0,Cash,Takeaway,2023-11-12
+TXN_6539480,Cake,5,3.0,15.0,Cash,Takeaway,2023-08-25
+TXN_3711712,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-08-20
+TXN_1268480,Salad,5,5.0,25.0,Cash,In-store,2023-04-18
+TXN_1665810,Sandwich,5,4.0,20.0,Digital Wallet,In-store,2023-02-26
+TXN_1399696,Cake,5,3.0,15.0,Cash,In-store,2023-04-08
+TXN_8133627,Cake,5,3.0,15.0,Cash,In-store,2023-08-15
+TXN_1775278,Juice,4,3.0,12.0,Credit Card,Takeaway,2023-02-22
+TXN_8571235,Cake,1,3.0,3.0,Cash,Takeaway,2023-03-01
+TXN_2617257,Cookie,1,1.0,1.0,Cash,Takeaway,2023-08-20
+TXN_6179169,Sandwich,2,4.0,8.0,Cash,In-store,2023-10-21
+TXN_6887407,Cake,3,3.0,9.0,Cash,In-store,2023-09-15
+TXN_6040882,Cookie,1,1.0,1.0,Cash,In-store,2023-06-06
+TXN_3390882,Sandwich,3,4.0,12.0,Credit Card,In-store,2023-07-03
+TXN_1872692,Salad,5,5.0,25.0,Cash,In-store,2023-08-09
+TXN_4986514,Tea,3,1.5,4.5,Credit Card,In-store,2023-06-06
+TXN_6037144,Tea,3,1.5,4.5,Cash,Takeaway,2023-09-02
+TXN_4726531,Salad,5,5.0,25.0,Cash,Takeaway,2023-09-09
+TXN_2371464,Smoothie,4,4.0,16.0,Cash,In-store,2023-09-20
+TXN_7637178,Coffee,3,2.0,6.0,Digital Wallet,Takeaway,2023-05-26
+TXN_9281710,Juice,3,3.0,9.0,Credit Card,In-store,2023-08-05
+TXN_2798420,Tea,5,1.5,7.5,Digital Wallet,Takeaway,2023-03-17
+TXN_5353468,Tea,2,1.5,3.0,Credit Card,In-store,2023-11-30
+TXN_6083650,Coffee,2,2.0,4.0,Digital Wallet,Takeaway,2023-07-01
+TXN_6478978,Juice,3,3.0,9.0,Credit Card,Takeaway,2023-10-27
+TXN_5275315,Smoothie,2,4.0,8.0,Digital Wallet,In-store,2023-01-19
+TXN_2005789,Juice,3,3.0,9.0,Credit Card,Takeaway,2023-03-13
+TXN_4607933,Smoothie,2,4.0,8.0,Credit Card,In-store,2023-09-22
+TXN_3206293,Cookie,5,1.0,5.0,Digital Wallet,Takeaway,2023-05-04
+TXN_2954575,Tea,2,1.5,3.0,Digital Wallet,Takeaway,2023-11-14
+TXN_1921415,Cake,1,3.0,3.0,Cash,Takeaway,2023-11-03
+TXN_6063689,Cookie,3,1.0,3.0,Cash,In-store,2023-02-01
+TXN_1307239,Coffee,1,2.0,2.0,Digital Wallet,Takeaway,2023-10-26
+TXN_2365394,Cake,2,3.0,6.0,Digital Wallet,In-store,2023-04-06
+TXN_4762520,Smoothie,1,4.0,4.0,Cash,Takeaway,2023-07-17
+TXN_6869880,Juice,4,3.0,12.0,Digital Wallet,Takeaway,2023-08-05
+TXN_1443201,Cookie,5,1.0,5.0,Credit Card,In-store,2023-10-03
+TXN_9157460,Cake,4,3.0,12.0,Digital Wallet,Takeaway,2023-01-23
+TXN_1927431,Cookie,1,1.0,1.0,Credit Card,In-store,2023-02-07
+TXN_3279039,Cake,4,3.0,12.0,Credit Card,In-store,2023-06-26
+TXN_8413949,Juice,1,3.0,3.0,Credit Card,In-store,2023-10-14
+TXN_3956393,Cookie,4,1.0,4.0,Credit Card,In-store,2023-01-14
+TXN_5530717,Juice,1,3.0,3.0,Credit Card,In-store,2023-03-10
+TXN_3518789,Coffee,2,2.0,4.0,Digital Wallet,Takeaway,2023-12-01
+TXN_2212234,Juice,2,3.0,6.0,Cash,In-store,2023-12-22
+TXN_4566012,Cookie,5,1.0,5.0,Credit Card,Takeaway,2023-05-10
+TXN_1661068,Salad,3,5.0,15.0,Cash,Takeaway,2023-04-09
+TXN_9850541,Cookie,4,1.0,4.0,Cash,Takeaway,2023-09-02
+TXN_3589218,Salad,2,5.0,10.0,Credit Card,In-store,2023-06-21
+TXN_9284099,Cake,2,3.0,6.0,Digital Wallet,In-store,2023-07-20
+TXN_7454416,Tea,1,1.5,1.5,Credit Card,Takeaway,2023-12-07
+TXN_7179013,Juice,5,3.0,15.0,Credit Card,In-store,2023-05-06
+TXN_7694559,Cookie,3,1.0,3.0,Cash,Takeaway,2023-05-05
+TXN_9617454,Smoothie,1,4.0,4.0,Digital Wallet,Takeaway,2023-08-22
+TXN_3458602,Cake,2,3.0,6.0,Cash,In-store,2023-11-18
+TXN_7656355,Sandwich,3,4.0,12.0,Credit Card,Takeaway,2023-09-11
+TXN_5279972,Smoothie,4,4.0,16.0,Credit Card,Takeaway,2023-01-07
+TXN_1607471,Sandwich,2,4.0,8.0,Credit Card,Takeaway,2023-01-03
+TXN_1244739,Salad,2,5.0,10.0,Credit Card,Takeaway,2023-09-13
+TXN_4506936,Cookie,1,1.0,1.0,Credit Card,Takeaway,2023-03-20
+TXN_7738013,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-11-28
+TXN_1004184,Smoothie,1,4.0,4.0,Credit Card,In-store,2023-05-18
+TXN_2980632,Cookie,3,1.0,3.0,Credit Card,Takeaway,2023-01-14
+TXN_7876388,Cookie,4,1.0,4.0,Cash,In-store,2023-10-05
+TXN_1398769,Smoothie,1,4.0,4.0,Cash,In-store,2023-06-02
+TXN_5880883,Sandwich,5,4.0,20.0,Digital Wallet,In-store,2023-02-02
+TXN_1891141,Juice,4,3.0,12.0,Digital Wallet,In-store,2023-10-25
+TXN_8304002,Juice,1,3.0,3.0,Credit Card,Takeaway,2023-05-02
+TXN_1445532,Coffee,3,2.0,6.0,Cash,Takeaway,2023-03-03
+TXN_5530097,Juice,2,3.0,6.0,Credit Card,Takeaway,2023-12-19
+TXN_6381860,Coffee,1,2.0,2.0,Digital Wallet,In-store,2023-08-21
+TXN_5537517,Smoothie,3,4.0,12.0,Digital Wallet,Takeaway,2023-10-27
+TXN_4676976,Smoothie,3,4.0,12.0,Digital Wallet,In-store,2023-05-26
+TXN_5321145,Sandwich,5,4.0,20.0,Digital Wallet,Takeaway,2023-08-29
+TXN_3884995,Juice,5,3.0,15.0,Cash,In-store,2023-12-25
+TXN_4178488,Sandwich,3,4.0,12.0,Cash,In-store,2023-05-08
+TXN_3216618,Salad,4,5.0,20.0,Credit Card,In-store,2023-12-30
+TXN_8360779,Cookie,4,1.0,4.0,Credit Card,In-store,2023-10-25
+TXN_5039782,Tea,3,1.5,4.5,Credit Card,Takeaway,2023-06-21
+TXN_1170198,Tea,4,1.5,6.0,Credit Card,In-store,2023-02-09
+TXN_3629728,Smoothie,1,4.0,4.0,Digital Wallet,Takeaway,2023-03-11
+TXN_5765294,Cookie,4,1.0,4.0,Digital Wallet,In-store,2023-11-14
+TXN_3478169,Juice,2,3.0,6.0,Cash,In-store,2023-02-03
+TXN_3619141,Cookie,4,1.0,4.0,Digital Wallet,In-store,2023-09-30
+TXN_7160017,Juice,1,3.0,3.0,Cash,In-store,2023-09-27
+TXN_8742689,Tea,5,1.5,7.5,Digital Wallet,Takeaway,2023-01-05
+TXN_5263693,Juice,1,3.0,3.0,Digital Wallet,Takeaway,2023-01-20
+TXN_3427754,Smoothie,2,4.0,8.0,Digital Wallet,Takeaway,2023-08-06
+TXN_5020643,Tea,3,1.5,4.5,Digital Wallet,In-store,2023-10-19
+TXN_8170122,Cookie,5,1.0,5.0,Digital Wallet,In-store,2023-03-20
+TXN_1826919,Juice,4,3.0,12.0,Credit Card,In-store,2023-02-21
+TXN_3135048,Salad,1,5.0,5.0,Credit Card,Takeaway,2023-02-03
+TXN_7543921,Coffee,3,2.0,6.0,Cash,In-store,2023-12-06
+TXN_1186221,Salad,4,5.0,20.0,Cash,Takeaway,2023-04-21
+TXN_9028798,Cake,2,3.0,6.0,Cash,In-store,2023-05-25
+TXN_3300171,Cookie,5,1.0,5.0,Credit Card,In-store,2023-02-14
+TXN_2227781,Cake,1,3.0,3.0,Cash,Takeaway,2023-01-21
+TXN_1412415,Juice,3,3.0,9.0,Cash,In-store,2023-02-24
+TXN_1950777,Salad,5,5.0,25.0,Cash,Takeaway,2023-08-26
+TXN_9338442,Cake,1,3.0,3.0,Digital Wallet,In-store,2023-12-29
+TXN_6410244,Tea,4,1.5,6.0,Credit Card,Takeaway,2023-01-06
+TXN_9619442,Cake,4,3.0,12.0,Digital Wallet,In-store,2023-05-23
+TXN_7780748,Cookie,3,1.0,3.0,Credit Card,In-store,2023-01-19
+TXN_1015883,Cookie,4,1.0,4.0,Cash,In-store,2023-10-16
+TXN_3112013,Sandwich,5,4.0,20.0,Cash,In-store,2023-01-06
+TXN_2784588,Juice,2,3.0,6.0,Cash,Takeaway,2023-03-26
+TXN_2398895,Juice,5,3.0,15.0,Digital Wallet,In-store,2023-04-04
+TXN_5124080,Cookie,1,1.0,1.0,Credit Card,In-store,2023-01-14
+TXN_5525916,Coffee,2,2.0,4.0,Cash,Takeaway,2023-03-02
+TXN_4417257,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-05-06
+TXN_2871592,Cookie,4,1.0,4.0,Cash,In-store,2023-08-07
+TXN_3039985,Cookie,5,1.0,5.0,Digital Wallet,In-store,2023-04-08
+TXN_4568452,Cookie,3,1.0,3.0,Digital Wallet,In-store,2023-01-14
+TXN_9089797,Coffee,1,2.0,2.0,Credit Card,Takeaway,2023-09-19
+TXN_3785678,Tea,1,1.5,1.5,Credit Card,Takeaway,2023-03-13
+TXN_7327362,Coffee,5,2.0,10.0,Credit Card,In-store,2023-06-29
+TXN_1556046,Sandwich,4,4.0,16.0,Credit Card,Takeaway,2023-04-09
+TXN_3706167,Sandwich,5,4.0,20.0,Digital Wallet,Takeaway,2023-10-02
+TXN_5036614,Smoothie,4,4.0,16.0,Digital Wallet,In-store,2023-10-10
+TXN_1417291,Juice,4,3.0,12.0,Digital Wallet,In-store,2023-05-11
+TXN_5243032,Cookie,1,1.0,1.0,Cash,Takeaway,2023-08-24
+TXN_5960979,Coffee,5,2.0,10.0,Digital Wallet,In-store,2023-05-03
+TXN_2308317,Coffee,2,2.0,4.0,Digital Wallet,Takeaway,2023-11-13
+TXN_2519044,Salad,5,5.0,25.0,Digital Wallet,Takeaway,2023-05-20
+TXN_2851147,Salad,2,5.0,10.0,Digital Wallet,In-store,2023-06-24
+TXN_5852244,Cake,2,3.0,6.0,Credit Card,Takeaway,2023-10-15
+TXN_3995266,Sandwich,1,4.0,4.0,Credit Card,In-store,2023-04-21
+TXN_4413776,Coffee,5,2.0,10.0,Cash,Takeaway,2023-07-21
+TXN_2855149,Sandwich,2,4.0,8.0,Cash,In-store,2023-07-16
+TXN_5734442,Cookie,4,1.0,4.0,Credit Card,Takeaway,2023-10-01
+TXN_4020100,Cookie,1,1.0,1.0,Cash,In-store,2023-08-09
+TXN_8522571,Juice,2,3.0,6.0,Credit Card,Takeaway,2023-09-19
+TXN_9447946,Smoothie,2,4.0,8.0,Credit Card,In-store,2023-10-21
+TXN_7254494,Coffee,5,2.0,10.0,Credit Card,Takeaway,2023-03-16
+TXN_5671075,Tea,5,1.5,7.5,Cash,In-store,2023-12-25
+TXN_4876685,Tea,1,1.5,1.5,Digital Wallet,Takeaway,2023-07-14
+TXN_9399452,Cake,4,3.0,12.0,Credit Card,In-store,2023-12-03
+TXN_2156128,Sandwich,1,4.0,4.0,Digital Wallet,In-store,2023-07-21
+TXN_3651743,Cake,5,3.0,15.0,Cash,In-store,2023-04-24
+TXN_6026451,Juice,2,3.0,6.0,Cash,In-store,2023-11-06
+TXN_6685570,Tea,1,1.5,1.5,Credit Card,In-store,2023-03-14
+TXN_5229351,Coffee,3,2.0,6.0,Digital Wallet,Takeaway,2023-08-14
+TXN_3974663,Juice,3,3.0,9.0,Cash,Takeaway,2023-10-02
+TXN_2858635,Sandwich,1,4.0,4.0,Digital Wallet,In-store,2023-09-28
+TXN_9699948,Coffee,5,2.0,10.0,Cash,In-store,2023-04-18
+TXN_5409141,Coffee,5,2.0,10.0,Cash,Takeaway,2023-02-02
+TXN_1084222,Coffee,4,2.0,8.0,Digital Wallet,In-store,2023-06-03
+TXN_7872478,Juice,4,3.0,12.0,Credit Card,In-store,2023-04-25
+TXN_2389110,Sandwich,2,4.0,8.0,Cash,In-store,2023-05-30
+TXN_6027031,Juice,5,3.0,15.0,Credit Card,In-store,2023-11-15
+TXN_3343585,Cake,1,3.0,3.0,Cash,In-store,2023-09-17
+TXN_4329116,Cake,3,3.0,9.0,Credit Card,In-store,2023-09-29
+TXN_4142781,Sandwich,5,4.0,20.0,Digital Wallet,Takeaway,2023-01-30
+TXN_4255116,Juice,4,3.0,12.0,Credit Card,In-store,2023-12-24
+TXN_5722175,Tea,2,1.5,3.0,Digital Wallet,Takeaway,2023-03-01
+TXN_8107970,Coffee,2,2.0,4.0,Credit Card,Takeaway,2023-06-03
+TXN_6097759,Smoothie,4,4.0,16.0,Cash,In-store,2023-06-18
+TXN_4894647,Salad,2,5.0,10.0,Cash,Takeaway,2023-12-26
+TXN_4158904,Juice,2,3.0,6.0,Digital Wallet,In-store,2023-01-31
+TXN_7832527,Cake,3,3.0,9.0,Cash,In-store,2023-01-26
+TXN_9691955,Juice,3,3.0,9.0,Credit Card,In-store,2023-11-03
+TXN_6233021,Juice,5,3.0,15.0,Digital Wallet,Takeaway,2023-12-22
+TXN_8235381,Cookie,3,1.0,3.0,Digital Wallet,In-store,2023-03-01
+TXN_2406283,Juice,4,3.0,12.0,Digital Wallet,In-store,2023-02-24
+TXN_1670597,Coffee,2,2.0,4.0,Cash,Takeaway,2023-05-21
+TXN_2294397,Coffee,5,2.0,10.0,Digital Wallet,In-store,2023-02-25
+TXN_2320493,Smoothie,1,4.0,4.0,Digital Wallet,In-store,2023-03-22
+TXN_8385625,Tea,4,1.5,6.0,Digital Wallet,Takeaway,2023-12-23
+TXN_3901665,Juice,1,3.0,3.0,Credit Card,Takeaway,2023-10-19
+TXN_9627891,Coffee,2,2.0,4.0,Credit Card,In-store,2023-01-09
+TXN_5528426,Smoothie,4,4.0,16.0,Cash,Takeaway,2023-06-01
+TXN_1823906,Salad,3,5.0,15.0,Digital Wallet,In-store,2023-06-26
+TXN_1610137,Coffee,3,2.0,6.0,Cash,Takeaway,2023-04-02
+TXN_4268746,Cake,5,3.0,15.0,Credit Card,In-store,2023-01-12
+TXN_7208983,Salad,1,5.0,5.0,Digital Wallet,In-store,2023-09-28
+TXN_7368194,Smoothie,2,4.0,8.0,Credit Card,In-store,2023-10-29
+TXN_7412782,Cookie,2,1.0,2.0,Digital Wallet,Takeaway,2023-03-28
+TXN_2372348,Cake,2,3.0,6.0,Digital Wallet,Takeaway,2023-01-05
+TXN_3094786,Sandwich,4,4.0,16.0,Credit Card,Takeaway,2023-01-16
+TXN_8659963,Cake,4,3.0,12.0,Cash,Takeaway,2023-01-21
+TXN_1950008,Smoothie,4,4.0,16.0,Digital Wallet,In-store,2023-07-24
+TXN_3801179,Juice,2,3.0,6.0,Cash,In-store,2023-12-07
+TXN_5335079,Cake,1,3.0,3.0,Cash,In-store,2023-02-20
+TXN_5746800,Coffee,4,2.0,8.0,Credit Card,Takeaway,2023-07-04
+TXN_4630658,Smoothie,1,4.0,4.0,Cash,Takeaway,2023-07-10
+TXN_6610487,Coffee,5,2.0,10.0,Digital Wallet,Takeaway,2023-09-18
+TXN_6889357,Salad,1,5.0,5.0,Cash,Takeaway,2023-03-08
+TXN_1529845,Juice,3,3.0,9.0,Credit Card,In-store,2023-01-25
+TXN_1731476,Sandwich,1,4.0,4.0,Digital Wallet,Takeaway,2023-04-19
+TXN_1760092,Coffee,1,2.0,2.0,Credit Card,Takeaway,2023-04-15
+TXN_8306630,Sandwich,2,4.0,8.0,Credit Card,In-store,2023-04-26
+TXN_9694799,Tea,3,1.5,4.5,Cash,Takeaway,2023-04-14
+TXN_6733436,Juice,2,3.0,6.0,Credit Card,Takeaway,2023-02-02
+TXN_2905118,Tea,5,1.5,7.5,Digital Wallet,Takeaway,2023-03-04
+TXN_8749775,Cake,5,3.0,15.0,Cash,Takeaway,2023-10-30
+TXN_8273645,Juice,2,3.0,6.0,Cash,Takeaway,2023-11-02
+TXN_4688236,Coffee,4,2.0,8.0,Cash,In-store,2023-07-05
+TXN_8859035,Cake,3,3.0,9.0,Digital Wallet,Takeaway,2023-01-19
+TXN_9374286,Coffee,5,2.0,10.0,Cash,In-store,2023-08-07
+TXN_6577619,Salad,3,5.0,15.0,Credit Card,In-store,2023-07-22
+TXN_6748374,Salad,1,5.0,5.0,Credit Card,Takeaway,2023-07-24
+TXN_6481150,Salad,4,5.0,20.0,Digital Wallet,In-store,2023-03-30
+TXN_5457767,Cake,3,3.0,9.0,Cash,In-store,2023-08-14
+TXN_8432624,Juice,3,3.0,9.0,Cash,Takeaway,2023-06-24
+TXN_7343660,Salad,5,5.0,25.0,Credit Card,In-store,2023-08-06
+TXN_4476076,Smoothie,2,4.0,8.0,Digital Wallet,Takeaway,2023-03-26
+TXN_3994585,Cake,3,3.0,9.0,Digital Wallet,In-store,2023-07-24
+TXN_3920273,Smoothie,4,4.0,16.0,Digital Wallet,In-store,2023-09-05
+TXN_7268387,Juice,3,3.0,9.0,Credit Card,Takeaway,2023-04-09
+TXN_2929426,Salad,5,5.0,25.0,Cash,Takeaway,2023-01-29
+TXN_7629728,Coffee,4,2.0,8.0,Digital Wallet,In-store,2023-12-15
+TXN_8903958,Juice,2,3.0,6.0,Digital Wallet,Takeaway,2023-11-12
+TXN_1505837,Sandwich,3,4.0,12.0,Credit Card,In-store,2023-12-15
+TXN_6770844,Juice,1,3.0,3.0,Digital Wallet,In-store,2023-05-08
+TXN_4699911,Coffee,2,2.0,4.0,Digital Wallet,Takeaway,2023-07-21
+TXN_3472433,Coffee,4,2.0,8.0,Credit Card,Takeaway,2023-10-29
+TXN_8155540,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-03-19
+TXN_4382802,Sandwich,1,4.0,4.0,Digital Wallet,Takeaway,2023-07-17
+TXN_1322421,Juice,4,3.0,12.0,Credit Card,Takeaway,2023-03-05
+TXN_8159772,Cake,1,3.0,3.0,Credit Card,In-store,2023-10-02
+TXN_4360970,Tea,3,1.5,4.5,Digital Wallet,Takeaway,2023-06-28
+TXN_6318017,Tea,3,1.5,4.5,Cash,In-store,2023-06-23
+TXN_2841233,Cookie,1,1.0,1.0,Cash,Takeaway,2023-12-01
+TXN_1985396,Sandwich,3,4.0,12.0,Cash,In-store,2023-01-23
+TXN_6345619,Cake,5,3.0,15.0,Digital Wallet,Takeaway,2023-12-09
+TXN_3561149,Juice,4,3.0,12.0,Digital Wallet,Takeaway,2023-05-20
+TXN_5029453,Sandwich,2,4.0,8.0,Digital Wallet,In-store,2023-06-24
+TXN_9001844,Sandwich,1,4.0,4.0,Cash,Takeaway,2023-08-02
+TXN_2741424,Tea,4,1.5,6.0,Credit Card,In-store,2023-05-03
+TXN_6881662,Salad,2,5.0,10.0,Digital Wallet,Takeaway,2023-07-10
+TXN_4276442,Cake,4,3.0,12.0,Credit Card,In-store,2023-01-25
+TXN_7956243,Cake,4,3.0,12.0,Cash,Takeaway,2023-05-23
+TXN_7467621,Salad,4,5.0,20.0,Credit Card,Takeaway,2023-01-28
+TXN_2112848,Cookie,4,1.0,4.0,Credit Card,In-store,2023-10-16
+TXN_8014645,Cake,2,3.0,6.0,Cash,Takeaway,2023-07-06
+TXN_1935119,Coffee,4,2.0,8.0,Credit Card,Takeaway,2023-07-15
+TXN_7645464,Tea,5,1.5,7.5,Cash,Takeaway,2023-08-17
+TXN_4991594,Smoothie,2,4.0,8.0,Credit Card,In-store,2023-12-08
+TXN_4060215,Salad,3,5.0,15.0,Credit Card,In-store,2023-01-12
+TXN_6541329,Cookie,2,1.0,2.0,Cash,Takeaway,2023-09-28
+TXN_1740742,Tea,4,1.5,6.0,Digital Wallet,In-store,2023-10-06
+TXN_6714749,Sandwich,1,4.0,4.0,Credit Card,Takeaway,2023-08-02
+TXN_3695238,Salad,5,5.0,25.0,Cash,Takeaway,2023-04-20
+TXN_9649503,Cake,1,3.0,3.0,Credit Card,Takeaway,2023-01-02
+TXN_2616353,Smoothie,3,4.0,12.0,Cash,Takeaway,2023-06-24
+TXN_3608237,Salad,1,5.0,5.0,Digital Wallet,Takeaway,2023-11-26
+TXN_4568379,Cookie,3,1.0,3.0,Digital Wallet,In-store,2023-05-28
+TXN_2667131,Sandwich,2,4.0,8.0,Credit Card,Takeaway,2023-10-10
+TXN_5171248,Cake,5,3.0,15.0,Digital Wallet,In-store,2023-06-14
+TXN_4757873,Tea,1,1.5,1.5,Credit Card,In-store,2023-09-12
+TXN_9246986,Tea,4,1.5,6.0,Cash,Takeaway,2023-09-08
+TXN_6053755,Cookie,4,1.0,4.0,Digital Wallet,Takeaway,2023-01-18
+TXN_2729959,Smoothie,4,4.0,16.0,Digital Wallet,In-store,2023-02-01
+TXN_1633607,Juice,1,3.0,3.0,Cash,Takeaway,2023-03-13
+TXN_4797429,Salad,5,5.0,25.0,Digital Wallet,In-store,2023-11-07
+TXN_2925996,Cake,3,3.0,9.0,Cash,Takeaway,2023-04-11
+TXN_9389300,Salad,3,5.0,15.0,Credit Card,Takeaway,2023-01-14
+TXN_2470530,Cake,1,3.0,3.0,Digital Wallet,Takeaway,2023-03-21
+TXN_4375708,Sandwich,4,4.0,16.0,Credit Card,Takeaway,2023-08-01
+TXN_7412012,Coffee,1,2.0,2.0,Cash,In-store,2023-08-02
+TXN_7631505,Sandwich,4,4.0,16.0,Cash,In-store,2023-07-08
+TXN_5209346,Smoothie,3,4.0,12.0,Credit Card,In-store,2023-02-22
+TXN_9801552,Sandwich,4,4.0,16.0,Credit Card,Takeaway,2023-04-20
+TXN_9824238,Tea,5,1.5,7.5,Cash,In-store,2023-07-14
+TXN_4059695,Salad,3,5.0,15.0,Cash,Takeaway,2023-12-30
+TXN_5279293,Sandwich,3,4.0,12.0,Digital Wallet,Takeaway,2023-11-11
+TXN_3543930,Juice,2,3.0,6.0,Credit Card,Takeaway,2023-10-10
+TXN_5747509,Cookie,2,1.0,2.0,Cash,In-store,2023-10-30
+TXN_3865641,Cake,5,3.0,15.0,Digital Wallet,In-store,2023-09-15
+TXN_6915068,Juice,2,3.0,6.0,Cash,In-store,2023-11-26
+TXN_1983422,Cookie,2,1.0,2.0,Digital Wallet,In-store,2023-06-26
+TXN_5468153,Smoothie,5,4.0,20.0,Digital Wallet,In-store,2023-12-15
+TXN_9363711,Coffee,5,2.0,10.0,Digital Wallet,Takeaway,2023-11-23
+TXN_4742049,Juice,1,3.0,3.0,Credit Card,Takeaway,2023-09-10
+TXN_3399636,Juice,3,3.0,9.0,Digital Wallet,Takeaway,2023-08-07
+TXN_9869593,Cake,2,3.0,6.0,Digital Wallet,Takeaway,2023-10-03
+TXN_8061866,Salad,4,5.0,20.0,Cash,Takeaway,2023-12-13
+TXN_5079166,Salad,5,5.0,25.0,Credit Card,Takeaway,2023-04-15
+TXN_5260646,Tea,4,1.5,6.0,Cash,Takeaway,2023-11-18
+TXN_5452978,Salad,2,5.0,10.0,Cash,In-store,2023-04-10
+TXN_4887189,Smoothie,3,4.0,12.0,Cash,Takeaway,2023-07-19
+TXN_3758250,Salad,3,5.0,15.0,Cash,In-store,2023-09-08
+TXN_9789876,Salad,4,5.0,20.0,Cash,Takeaway,2023-09-05
+TXN_5863650,Tea,1,1.5,1.5,Digital Wallet,In-store,2023-08-09
+TXN_6744096,Coffee,1,2.0,2.0,Digital Wallet,In-store,2023-11-15
+TXN_1903825,Salad,4,5.0,20.0,Digital Wallet,Takeaway,2023-04-01
+TXN_7568175,Salad,1,5.0,5.0,Cash,In-store,2023-11-06
+TXN_9929033,Coffee,2,2.0,4.0,Cash,Takeaway,2023-02-17
+TXN_1121833,Coffee,4,2.0,8.0,Credit Card,In-store,2023-03-16
+TXN_4566950,Coffee,2,2.0,4.0,Cash,Takeaway,2023-09-29
+TXN_4745933,Salad,1,5.0,5.0,Digital Wallet,In-store,2023-11-05
+TXN_3252542,Sandwich,5,4.0,20.0,Digital Wallet,In-store,2023-09-22
+TXN_8210816,Salad,4,5.0,20.0,Digital Wallet,Takeaway,2023-08-12
+TXN_6016707,Juice,1,3.0,3.0,Cash,In-store,2023-06-27
+TXN_3541304,Sandwich,3,4.0,12.0,Cash,In-store,2023-04-22
+TXN_1950187,Tea,2,1.5,3.0,Credit Card,Takeaway,2023-04-13
+TXN_7719510,Juice,3,3.0,9.0,Credit Card,Takeaway,2023-08-14
+TXN_2887257,Cookie,3,1.0,3.0,Credit Card,In-store,2023-08-27
+TXN_8795794,Sandwich,3,4.0,12.0,Cash,In-store,2023-02-13
+TXN_1875220,Tea,3,1.5,4.5,Cash,In-store,2023-03-07
+TXN_4747863,Cookie,2,1.0,2.0,Digital Wallet,In-store,2023-10-04
+TXN_9639089,Juice,4,3.0,12.0,Credit Card,In-store,2023-05-14
+TXN_4579086,Cake,2,3.0,6.0,Credit Card,In-store,2023-07-20
+TXN_2764544,Juice,4,3.0,12.0,Cash,In-store,2023-04-02
+TXN_3645674,Tea,4,1.5,6.0,Cash,Takeaway,2023-07-18
+TXN_4543793,Sandwich,2,4.0,8.0,Cash,In-store,2023-10-12
+TXN_2575331,Cookie,5,1.0,5.0,Cash,In-store,2023-03-20
+TXN_5201123,Salad,2,5.0,10.0,Digital Wallet,Takeaway,2023-07-12
+TXN_6172528,Smoothie,3,4.0,12.0,Credit Card,In-store,2023-05-18
+TXN_4668931,Juice,3,3.0,9.0,Cash,In-store,2023-07-09
+TXN_9034955,Cookie,1,1.0,1.0,Credit Card,In-store,2023-09-07
+TXN_3546303,Tea,2,1.5,3.0,Digital Wallet,Takeaway,2023-09-11
+TXN_8494583,Cookie,5,1.0,5.0,Credit Card,In-store,2023-11-29
+TXN_3787234,Tea,2,1.5,3.0,Digital Wallet,In-store,2023-03-15
+TXN_8495889,Cake,1,3.0,3.0,Cash,Takeaway,2023-06-26
+TXN_4008135,Cookie,5,1.0,5.0,Cash,Takeaway,2023-11-25
+TXN_3587915,Salad,2,5.0,10.0,Digital Wallet,Takeaway,2023-06-24
+TXN_4940237,Cake,2,3.0,6.0,Cash,Takeaway,2023-08-03
+TXN_3205813,Juice,3,3.0,9.0,Cash,In-store,2023-04-25
+TXN_1190402,Cake,1,3.0,3.0,Credit Card,Takeaway,2023-12-01
+TXN_7641606,Coffee,3,2.0,6.0,Credit Card,Takeaway,2023-12-26
+TXN_6091542,Juice,5,3.0,15.0,Digital Wallet,Takeaway,2023-01-17
+TXN_3224397,Cookie,4,1.0,4.0,Digital Wallet,Takeaway,2023-05-15
+TXN_1488481,Coffee,4,2.0,8.0,Credit Card,Takeaway,2023-07-28
+TXN_2079029,Cake,5,3.0,15.0,Cash,In-store,2023-05-11
+TXN_2845506,Tea,2,1.5,3.0,Digital Wallet,Takeaway,2023-12-30
+TXN_8367194,Juice,1,3.0,3.0,Digital Wallet,Takeaway,2023-02-04
+TXN_4157300,Tea,4,1.5,6.0,Cash,Takeaway,2023-09-23
+TXN_1841204,Salad,3,5.0,15.0,Digital Wallet,In-store,2023-04-18
+TXN_4767609,Coffee,3,2.0,6.0,Digital Wallet,In-store,2023-10-15
+TXN_1169615,Smoothie,5,4.0,20.0,Digital Wallet,In-store,2023-03-16
+TXN_4723089,Sandwich,4,4.0,16.0,Cash,In-store,2023-05-23

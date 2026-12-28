@@ -1,0 +1,72 @@
+[
+  {
+    "file": "healthcare_heart_cleveland.csv",
+    "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data",
+    "source": "UCI ML Repository (Heart Disease - Cleveland)",
+    "license": "CC BY 4.0",
+    "domain": "Healthcare",
+    "format": "CSV",
+    "status": "Downloaded",
+    "bytes": 18461
+  },
+  {
+    "file": "hr_ibm_attrition.csv",
+    "url": "https://raw.githubusercontent.com/IBM/employee-attrition-aif360/master/data/emp_attrition.csv",
+    "source": "IBM AIF360 / GitHub Public",
+    "license": "Apache-2.0",
+    "domain": "HR",
+    "format": "CSV",
+    "status": "Downloaded",
+    "bytes": 227977
+  },
+  {
+    "file": "it_logs_bgl_sample.txt",
+    "url": "https://raw.githubusercontent.com/logpai/loghub/master/BGL/BGL_2k.log",
+    "source": "LogHub (LogPAI) BGL 2k System Logs",
+    "license": "MIT",
+    "domain": "IT/System Logs",
+    "format": "TXT",
+    "status": "Downloaded",
+    "bytes": 317150
+  },
+  {
+    "file": "it_logs_hdfs_sample.txt",
+    "url": "https://raw.githubusercontent.com/logpai/loghub/master/HDFS/HDFS_2k.log",
+    "source": "LogHub (LogPAI) HDFS 2k System Logs",
+    "license": "MIT",
+    "domain": "IT/System Logs",
+    "format": "TXT",
+    "status": "Downloaded",
+    "bytes": 287848
+  },
+  {
+    "file": "json_nobel_prizes.json",
+    "url": "https://api.nobelprize.org/v1/prize.json",
+    "source": "Nobel Prize Open Data API",
+    "license": "CC0 / Public Domain",
+    "domain": "Enterprise / Reference Records",
+    "format": "JSON",
+    "status": "Downloaded",
+    "bytes": 234679
+  },
+  {
+    "file": "json_movies_vega.json",
+    "url": "https://raw.githubusercontent.com/vega/vega-datasets/main/data/movies.json",
+    "source": "Vega Datasets (GitHub)",
+    "license": "BSD-3-Clause",
+    "domain": "Media / Catalog",
+    "format": "JSON",
+    "status": "Downloaded",
+    "bytes": 1399981
+  },
+  {
+    "file": "xlsx_sample_financial.xlsx",
+    "url": "https://go.microsoft.com/fwlink/?LinkID=521962",
+    "source": "Microsoft Financial Sample Workbook",
+    "license": "Public Sample",
+    "domain": "Retail / Finance",
+    "format": "XLSX",
+    "status": "Downloaded",
+    "bytes": 83418
+  }
+]

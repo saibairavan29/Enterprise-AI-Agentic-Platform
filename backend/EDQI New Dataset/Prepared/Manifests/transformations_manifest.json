@@ -1,0 +1,102 @@
+{
+  "seed": 20261228,
+  "transformations": {
+    "CLEAN_BASELINE": {
+      "defect_categories": [],
+      "defect_severity": "NONE",
+      "rationale": "Verified clean source baseline passing all schema, completeness, type, and domain checks."
+    },
+    "T_TAB_MED_MISSING": {
+      "defect_categories": [
+        "MISSING_VALUES"
+      ],
+      "defect_severity": "MEDIUM",
+      "rationale": "Controlled 15% random cell blanking across non-key columns; keys and types intact."
+    },
+    "T_TAB_MED_SENTINEL_FMT": {
+      "defect_categories": [
+        "SENTINEL_VALUES",
+        "WHITESPACE_FORMATTING",
+        "INVALID_DATE_FORMAT"
+      ],
+      "defect_severity": "MEDIUM",
+      "rationale": "Controlled 10% ERROR/UNKNOWN sentinels, whitespace padding, and non-ISO date formatting."
+    },
+    "T_TAB_POOR_HIGH_MISSING": {
+      "defect_categories": [
+        "MISSING_VALUES",
+        "SENTINEL_VALUES"
+      ],
+      "defect_severity": "HIGH",
+      "rationale": "Severe 45% missing-cell corruption combined with 15% ERROR/nan sentinel injection."
+    },
+    "T_TAB_POOR_DUP_ARITH": {
+      "defect_categories": [
+        "DUPLICATE_RECORDS",
+        "DUPLICATE_BUSINESS_KEYS",
+        "ARITHMETIC_INCONSISTENCY",
+        "INVALID_NUMERIC_VALUES"
+      ],
+      "defect_severity": "HIGH",
+      "rationale": "Severe 25% duplicate keys/rows combined with 20% negative/broken arithmetic values and invalid dates."
+    },
+    "T_TAB_POOR_SCHEMA_TYPE": {
+      "defect_categories": [
+        "INVALID_DATA_TYPES",
+        "MISSING_VALUES",
+        "DUPLICATE_RECORDS"
+      ],
+      "defect_severity": "HIGH",
+      "rationale": "Severe 30% numeric type mismatches, 25% missing non-key fields, and 20% duplicate rows."
+    },
+    "T_JSON_MED_MISSING_KEYS": {
+      "defect_categories": [
+        "MISSING_KEYS",
+        "NULL_VALUES"
+      ],
+      "defect_severity": "MEDIUM",
+      "rationale": "Controlled removal/nulling of 20% non-primary JSON keys across records."
+    },
+    "T_JSON_POOR_SCHEMA_TYPE": {
+      "defect_categories": [
+        "SCHEMA_VIOLATION",
+        "INVALID_DATA_TYPES",
+        "DUPLICATE_OBJECTS"
+      ],
+      "defect_severity": "HIGH",
+      "rationale": "Severe JSON type corruption, key deletion (40%), and 25% duplicate objects."
+    },
+    "T_PDF_MED_PARTIAL_OCR": {
+      "defect_categories": [
+        "OCR_DEGRADATION",
+        "MISSING_RECEIPT_INFO"
+      ],
+      "defect_severity": "MEDIUM",
+      "rationale": "Simulated 30% line drop and header truncation on verified text-layer PDF receipt (measures extraction quality)."
+    },
+    "T_PDF_POOR_UNREADABLE": {
+      "defect_categories": [
+        "UNREADABLE_TEXT",
+        "EXTRACTION_FAILURE"
+      ],
+      "defect_severity": "HIGH",
+      "rationale": "Simulated severe OCR/text loss (>85% text dropped, <=15 chars) (measures extraction quality)."
+    },
+    "T_TXT_MED_PARTIAL_TRUNC": {
+      "defect_categories": [
+        "TRUNCATED_TEXT",
+        "MISSING_LINES"
+      ],
+      "defect_severity": "MEDIUM",
+      "rationale": "Controlled 30% line loss and partial line truncation on structured system log text (measures extraction quality)."
+    },
+    "T_TXT_POOR_GARBLED": {
+      "defect_categories": [
+        "ENCODING_CORRUPTION",
+        "SEVERE_TEXT_LOSS"
+      ],
+      "defect_severity": "HIGH",
+      "rationale": "Severe 85% text loss + replacement-character corruption on system log text (measures extraction quality)."
+    }
+  }
+}

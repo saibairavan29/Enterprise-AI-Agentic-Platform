@@ -1,0 +1,30 @@
+{
+  "total_samples": 3513,
+  "data_quality_label_dist": {
+    "UNLABELED": 3387,
+    "POOR_QUALITY": 60,
+    "MEDIUM_QUALITY": 42,
+    "HIGH_QUALITY": 24
+  },
+  "extraction_quality_label_dist": {
+    "HIGH_QUALITY": 1129,
+    "MEDIUM_QUALITY": 1129,
+    "POOR_QUALITY": 1129,
+    "UNLABELED": 126
+  },
+  "partition_dist": {
+    "train": 2406,
+    "test": 555,
+    "val": 552
+  },
+  "modality_dist": {
+    "PDF": 3369,
+    "CSV": 90,
+    "XLSX": 18,
+    "JSON": 18,
+    "TXT": 18
+  },
+  "total_unlabeled_sources": 10,
+  "total_unlabeled_units": 26091,
+  "redundant_duplicate_pdfs_excluded": 90
+}

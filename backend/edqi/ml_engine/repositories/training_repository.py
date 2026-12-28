@@ -68,7 +68,7 @@ class TrainingRepository:
         """
         return list(TrainedModel.objects.all().order_by('-created_at'))
 
-    def get_models_applicability(self, file_category: str = 'tabular') -> dict:
+    def get_models_applicability(self, file_category: str = 'tabular', domain_compatible: bool = True) -> dict:
         """
         Determines authoritative dynamic model applicability status for:
         - Random Forest (Supervised tabular classifier)
@@ -91,6 +91,11 @@ class TrainingRepository:
             "isolation_forest": {"status": "NOT TRAINED", "reason": "No Isolation Forest model registered in ML Engine."}
         }
 
+        ab_nyc_mismatch_reason = "Active supervised models (RF/XGBoost) are trained for AB_NYC_2019 schema; not applicable to this dataset."
+        if not domain_compatible:
+            applicability["random_forest"] = {"status": "NOT APPLICABLE", "reason": ab_nyc_mismatch_reason}
+            applicability["xgboost"] = {"status": "NOT APPLICABLE", "reason": ab_nyc_mismatch_reason}
+
         all_models = TrainedModel.objects.all().order_by('-created_at')
 
         algo_groups = {
@@ -109,6 +114,8 @@ class TrainingRepository:
                 algo_groups["isolation_forest"].append(m)
 
         for key, models in algo_groups.items():
+            if not domain_compatible and key in ("random_forest", "xgboost"):
+                continue
             if not models:
                 continue
 

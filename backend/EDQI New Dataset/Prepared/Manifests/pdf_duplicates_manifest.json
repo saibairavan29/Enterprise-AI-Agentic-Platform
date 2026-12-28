@@ -1,0 +1,548 @@
+{
+  "total_text_layer_pdfs": 1213,
+  "unique_text_sha1_canonical": 1123,
+  "redundant_duplicate_pdfs_excluded_from_training": 90,
+  "redundant_generated_samples_removed": 270,
+  "duplicates": [
+    {
+      "original_file": "Extracted/Scanned_Receipts/2020/de/retail/unterwegs-20200314_002.pdf",
+      "text_sha1": "2e56146c444989df5ff67de53b20e2c1e5f3fca2",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/de/miscellaneous/dm_20211022.pdf",
+      "text_sha1": "53c6e233fd2a019abb138342cad2625ca8a0982c",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/de/miscellaneous/dm_20211116_002.pdf",
+      "text_sha1": "45bde2d68930f52faa2f99d5eab9138926daa603",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/de/miscellaneous/dm_20220114_001.pdf",
+      "text_sha1": "dfcb2375f4f59f74bf72d1807aa29e7bab6394f2",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/de/restaurant/amor_20211106.pdf",
+      "text_sha1": "11c1dae5b5a47b6c3b41012f61b03e150a3aa70f",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/de/restaurant/chinawhite_20211116.pdf",
+      "text_sha1": "1c25a667ed5f9d2e539d838880a8c25fd424e22e",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/de/restaurant/mio_20211211_021.pdf",
+      "text_sha1": "90931b79f820226a7dce9fc6ee4c9231668f5f36",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/de/restaurant/phoviet_20211116_001.pdf",
+      "text_sha1": "f93703b138ee9f4e395e8f28383084a80b5a0a09",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/de/retail/20210103_cyberport.pdf",
+      "text_sha1": "c14a63170d8b64a4b3e2ec333956e07c1704d949",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/de/retail/cyberport_20210403_Rechnung.pdf",
+      "text_sha1": "d7ec4f04ceedba6d852a6367ad84e890a891247d",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/de/retail/cyberport_20210813_Rechnung.pdf",
+      "text_sha1": "950c742114fcd0d7b5d16272c60df07739f78309",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/de/sportcheck-20211022_001.pdf",
+      "text_sha1": "f825296edc6b74a502f195e8ef03ded992d0ccfc",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/hr/amarin-20210309.pdf",
+      "text_sha1": "8f4b75dbae50396846150d32d70173812c59c6e4",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/bestbuy_20211211_006.pdf",
+      "text_sha1": "72d543a0ba57a093d10847aa83969be4a0d5d934",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/bestbuy_20211211_013.pdf",
+      "text_sha1": "e7d9d060c355079f71b80751ab85432a375f26d3",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/bigboy_20211211_020.pdf",
+      "text_sha1": "67a3015e736ec379655b0da2922746afe96d9233",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/cvs_20211211_003.pdf",
+      "text_sha1": "0c221dd6a489dc2843581c3edb1205df2f26f207",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/cvs_20211211_004.pdf",
+      "text_sha1": "1c12bb588f494b6ad3459086c9c76e656c83aff2",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/cvs_20211211_009.pdf",
+      "text_sha1": "3817f259b55eae039a872e9b7cfe10c6b705542d",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/fiveguys_20211211_018.pdf",
+      "text_sha1": "d59754621a169dbcf515d4201514eab81b15b3af",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/inout_20211211_001.pdf",
+      "text_sha1": "217b91fd1baea6506f55009cab468939d049aa4b",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/mgm_895557014.pdf",
+      "text_sha1": "e50a3e2554a104844a9b07c250c2dbb396896af3",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/oldnavy_20211211_007.pdf",
+      "text_sha1": "2cc80aeec302ab21e019b4fdb1657cffd89fd364",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/oldnavy_20211211_008.pdf",
+      "text_sha1": "f826ecb9b164e28121535c2a41c4615eef9dc8e3",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/oldnavy_20211211_015.pdf",
+      "text_sha1": "687916e8e92668fce52db5e5b0c8c20dc7451125",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/pacificpark_20211211_016.pdf",
+      "text_sha1": "cfadebceb958b577d658559f87c7463f7770dc79",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/panda_20211211_012.pdf",
+      "text_sha1": "ba422e120441bd6df99ba8d84f7b63a4c3a9cfe0",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/panerabread_20211211_017.pdf",
+      "text_sha1": "6c4ddd8068450e25e5bc755b3ffcf0be5997ed23",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/ross_20211211_010.pdf",
+      "text_sha1": "b2de74508bae5bd463ec7a6534e8dc34bbfd0fec",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/shakeshack_20211211.pdf",
+      "text_sha1": "0cae95246c90ee5360f48117bbcc15450823670c",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/snacks_20211211_002.pdf",
+      "text_sha1": "e88596e1e28da8a764e6c3d0ae33651012b754fd",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/snacks_20211211_019.pdf",
+      "text_sha1": "13c280d6257de91c6df66276779855453de4befd",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/wholefoods_20211211_005.pdf",
+      "text_sha1": "4f23b479d26c0ad1f9466f35af041454480098b8",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2021/us/wholefoods_20211211_011.pdf",
+      "text_sha1": "489a1d5d073d4280fdb17848b8471580439bf9dd",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/aldi_20220505.pdf",
+      "text_sha1": "0e0934622e432823725e639e900b9245adf0b3e8",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/amor_20220130.pdf",
+      "text_sha1": "1d7f44ed09e88ed852c6075c850708714a3e7d19",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/breuninger-20220507_003.pdf",
+      "text_sha1": "0e5207247ce0d7e88dc52467463f376a686b6982",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/chinawhite_20220203.pdf",
+      "text_sha1": "d074fc1254db55e42c2df313e2aab5afd3d6fd04",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/chito_20220507.pdf",
+      "text_sha1": "272b82eecc59f6f208dc013d336f07953dd6d157",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/decathlon_20220507_001.pdf",
+      "text_sha1": "f45329ed27d7f87b1351d005fd4788a87a166f03",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/deichmann-20220904.pdf",
+      "text_sha1": "8542a8c8fb4c91d6aeb0bae26713fe88c50a0c6e",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/deichmann_20220611.pdf",
+      "text_sha1": "80ef0c555e0fcfbd6d283fda2b2b8b8889aebdcd",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/dm_20220114.pdf",
+      "text_sha1": "a1f3655e06f3e2aff1f7f8be44eff6745ae8974f",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/dm_20220414_003.pdf",
+      "text_sha1": "55ca0694e0b04e192fa11db911f4a7fdd7013f82",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/dm_20220507.pdf",
+      "text_sha1": "c8d6b19b2ad44f9959bde80a0a40c9083226f03d",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/dm_20220625.pdf",
+      "text_sha1": "371fd59011f13b3db1fb1612517932d78701067a",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/dm_20220820.pdf",
+      "text_sha1": "466a2283e10a44bef0323becf618bc2d5d0075e0",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/fiveguys_20220607.pdf",
+      "text_sha1": "65802a099a9a3ceef6b21f66896f0fa492d1870e",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/galleria_20220414_001.pdf",
+      "text_sha1": "098e3526673d71d69940eff2bfdecccb956df665",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/ganos_20220604.pdf",
+      "text_sha1": "53ede05a81dfe232771b86ef30be31af7d5458c9",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/hit_20220607_002.pdf",
+      "text_sha1": "670dab649659de29ff5d17a3c8814e331b7bc575",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/hit_20220813_001.pdf",
+      "text_sha1": "00efddf0bef9b7c0ba6bd100058dc479821318c2",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/hm_20220414_003.pdf",
+      "text_sha1": "967650531e02ac7a4f6cc86961c1078cf7267865",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/indiancrown_20220416_001.pdf",
+      "text_sha1": "fb073d81e7c1228bb024b633455ee382024399bc",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/jimblock_20220607_001.pdf",
+      "text_sha1": "672b3a2d879f98be89927794a0f66299b56e7999",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/josephpub-20220507_004.pdf",
+      "text_sha1": "9f4f4188060d1f1b81738cbe3dacdd1ca60815d5",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/kimi_20220801_001.pdf",
+      "text_sha1": "ddbe561427a262034bffef152892fc956040158d",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/lagrotta_20220414.pdf",
+      "text_sha1": "8b3b687c1354562310bcb3e4b243bb27ffa5203d",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/luise_20220123.pdf",
+      "text_sha1": "8b28b7cb89d2a244ca26e45e8d98be42f7ae4178",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/markthalle_20220618.pdf",
+      "text_sha1": "3e433a5177aac03abe63ff6b8a410b5ea0cebb24",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/mcdonalds_20220617_001.pdf",
+      "text_sha1": "75b280783c61a61b893d2b131037f8e1a456d895",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/mediamarkt_20220801_002.pdf",
+      "text_sha1": "2cd19f5f271c6f842d9461ce23afb636b71efc7a",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/mediamarkt_20220821.pdf",
+      "text_sha1": "ade35ae89f109207c5849d8ff09da1c557e53770",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/natl_20220801_002.pdf",
+      "text_sha1": "b691895c1f41a2af7dec52a01bc213abe49980f6",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/olymp_20220109.pdf",
+      "text_sha1": "21d5bbc5d99268cefc7a3a514145844334674aba",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/olymp_20220505_001.pdf",
+      "text_sha1": "c16753dcbd340de78f744a4e16402225485b772e",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/pc_20220414_002.pdf",
+      "text_sha1": "f0831b514f523fb8353ce343fc57f8a3b81d2c84",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/penny_20220603.pdf",
+      "text_sha1": "7d0e6b0fcdd8046645be608d324b0331d23e5677",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/pizzaturm_20220416.pdf",
+      "text_sha1": "f0250c97e853ced404f1c74e4469982e9d09a42c",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/puskin-20220807.pdf",
+      "text_sha1": "666a71fa0b9448047585d23bac394a68431778e4",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/rewe_20220609.pdf",
+      "text_sha1": "bc86edf4b92fe4e6ff4190fbb7717f8cb3fcb9e6",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/rewe_20220611_001.pdf",
+      "text_sha1": "52b80634293e00b7a29f73d6dc591585e63cfe7a",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/rewe_20220617.pdf",
+      "text_sha1": "58099acfa5db9fe22948f5ce004a52fa770b3361",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/stadler_20220213.pdf",
+      "text_sha1": "6e57f95aa184beabd2a5febba1bb916aeb240588",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/stadler_20220213_001.pdf",
+      "text_sha1": "352ec4cde62d85f542ac132cea04ad54c5eaa440",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/de/toom_20220801_004.pdf",
+      "text_sha1": "254d31e2879bbb576cf88289e2c3cb67e09763d7",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/bastard_20220610_003.pdf",
+      "text_sha1": "99cbd630081bc8802039ee3759aa8b128d4e53fa",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/ca_20220610_001.pdf",
+      "text_sha1": "d07790a755d1fdd6aeb6a90a8724193067cea556",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/ca_20220610_004.pdf",
+      "text_sha1": "26725d71d5333a5a4317fea87ebf52d057b23c84",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/ciudad_20220610_004.pdf",
+      "text_sha1": "a1ceb404813c151221f8f2877258790f69c74f1f",
+      "partition": "val",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/goiko_20220610_002.pdf",
+      "text_sha1": "303b4c247e520fc2f4925885424173f0145bfdcd",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/grupodia_20220610_010.pdf",
+      "text_sha1": "d7f744f04012fdb313f630765d7d0711965b1c25",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/manolo_20220610.pdf",
+      "text_sha1": "50d3958571684bf3a5fe5ce946284443cfd714ba",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/metro-20220610_005.pdf",
+      "text_sha1": "c44cd86fbcf8c3579416e9b375acf729e104dd67",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/pumma_20220610_008.pdf",
+      "text_sha1": "c6a47f7eb8944ab017ea357685ee639ede4b489d",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/tavalencia_20220610_006.pdf",
+      "text_sha1": "1aa0a8024b0bd4d4522c168eb1679fd6743d7790",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/tavalencia_20220610_010.pdf",
+      "text_sha1": "6a4ff8c7199ca4ebb0f496bef054d5defec71150",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/es/tgb_20220610_007.pdf",
+      "text_sha1": "34ca55581ca0426f85423254bfc4fbd642f191fb",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/ir/fiveguys_20220722_001.pdf",
+      "text_sha1": "705342b115c174f31eb01b71730d36e44defd27e",
+      "partition": "test",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    },
+    {
+      "original_file": "Extracted/Scanned_Receipts/2022/ir/fiveguys_20220813.pdf",
+      "text_sha1": "9881e8b2496e0efe94d65b5dbb00dc7223c56064",
+      "partition": "train",
+      "reason": "Exact extracted-text duplicate of canonical PDF in same text_sha1 group"
+    }
+  ]
+}

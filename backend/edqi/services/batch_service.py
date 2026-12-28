@@ -97,7 +97,33 @@ class BatchAssessmentService:
             field_profiles=field_profs
         )
 
-        # 5. Build context container
+        # 5. Build context container with reliable file_category from source_document metadata
+        import os
+        source_name = None
+        if doc.source_document:
+            source_name = doc.source_document.original_name or (
+                os.path.basename(doc.source_document.file.name) if doc.source_document.file else None
+            )
+        if not source_name:
+            source_name = doc.title or ""
+        ext = os.path.splitext(source_name)[1].lower().strip(".")
+        if ext in {"csv", "xlsx", "xls", "tsv"}:
+            file_category = "tabular"
+        elif ext == "json":
+            file_category = "json"
+        elif ext == "pdf":
+            file_category = "pdf"
+        elif ext in {"docx", "doc", "txt", "md", "markdown", "log"}:
+            file_category = "text_doc"
+        elif ext in {"png", "jpg", "jpeg", "tiff", "bmp", "webp", "gif"}:
+            file_category = "image"
+        else:
+            file_category = None
+
+        dataset_columns = set()
+        for k in field_profs.keys():
+            dataset_columns.add(k)
+
         context = AssessmentContext(
             pipeline_id=pipeline_id,
             document_id=document_id,
@@ -108,6 +134,8 @@ class BatchAssessmentService:
         context.duplicate_employee_ids = duplicate_employee_ids
         context.duplicate_emails = duplicate_emails
         context.profiling_time_ms = profiling_time_ms
+        context.file_category = file_category
+        context.dataset_columns = dataset_columns
 
         # 6. Run incremental assessment loop (reuse unchanged record reports, track failures explicitly)
         reports = []

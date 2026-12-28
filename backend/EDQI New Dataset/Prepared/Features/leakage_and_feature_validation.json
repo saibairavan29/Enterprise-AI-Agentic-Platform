@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "total_rows": 3513,
+  "unique_sample_ids": 3513,
+  "extraction_failures": 0,
+  "format_counts": {
+    "PDF": 3369,
+    "CSV": 90,
+    "XLSX": 18,
+    "JSON": 18,
+    "TXT": 18
+  },
+  "partition_counts": {
+    "train": 2406,
+    "test": 555,
+    "val": 552
+  },
+  "pdf_source_group_overlaps": [
+    0,
+    0,
+    0
+  ],
+  "provenance_excluded_from_X": [
+    "sample_id",
+    "source_dataset",
+    "original_file",
+    "source_group",
+    "format",
+    "partition",
+    "schema_version"
+  ],
+  "feature_count_in_X": 31
+}

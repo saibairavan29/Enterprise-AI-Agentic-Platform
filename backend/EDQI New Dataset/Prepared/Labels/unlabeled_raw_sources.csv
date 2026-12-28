@@ -1,0 +1,11 @@
+dataset_id,original_file,modality,record_or_file_count,data_quality_label,extraction_quality_label,reason
+dirty_cafe_sales_raw_dirty,dirty_cafe_sales.csv,CSV,6911,UNLABELED,UNLABELED,Missing/ERROR/UNKNOWN values without independent severity label
+retail_store_sales_raw_dirty,retail_store_sales.csv,CSV,4996,UNLABELED,UNLABELED,Missing Discount Applied/Item/numeric cells without independent severity label
+healthcare_cleveland_raw_dirty,Expanded_Sources/healthcare_heart_cleveland.csv,CSV,6,UNLABELED,UNLABELED,6 rows containing '?' missing sentinel without independent severity label
+us_shein_appliances_3987,us-shein-appliances-3987.csv,CSV,3986,UNLABELED,UNLABELED,Web-scraped table with 209 dup rows & 86-99% sparse cols; no clean baseline
+trx_10k_dirty,Extracted/Dirty_Iranian_Transactions/trx-10k.csv,CSV,10000,UNLABELED,UNLABELED,"9,901 dup keys, nan sentinels, negative amounts; no independent label"
+trx_99_dirty,Extracted/Dirty_Iranian_Transactions/trx-99.csv,CSV,99,UNLABELED,UNLABELED,"Mixed dates, typos, negative amounts; no independent label"
+trx_4_sample,Extracted/Dirty_Iranian_Transactions/trx.csv,CSV,4,UNLABELED,UNLABELED,4-row toy sample; unsuitable
+scanned_receipts_image_only,Extracted/Scanned_Receipts/*.pdf (39 image-only),PDF,39,UNLABELED,UNLABELED,Image-only PDFs <=20 chars; require OCR + human review
+json_nobel_incomplete,Expanded_Sources/json_nobel_prizes.json,JSON,49,UNLABELED,UNLABELED,"49 Nobel prize entries without laureates (historical wartime years, not necessarily errors)"
+json_movies_null_title,Expanded_Sources/json_movies_vega.json,JSON,1,UNLABELED,UNLABELED,1 movie record with null Title

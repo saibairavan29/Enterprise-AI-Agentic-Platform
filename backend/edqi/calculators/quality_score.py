@@ -208,6 +208,7 @@ class QualityScoreCalculator:
 
         raw_weighted_contrib_imp = round(single_dim_imp * weight, 2)
         cum_raw_weighted_contrib_imp = round(cum_dim_imp * weight, 2)
+        exact_single_overall_impact = round(single_dim_imp * weight, 4)
 
         return {
             "affected_dimension": affected_clean.replace("_", " ").capitalize(),
@@ -216,6 +217,7 @@ class QualityScoreCalculator:
             "dimension_improvement": single_dim_imp,
             "dimension_weight": round(weight, 4),
             "raw_weighted_contribution_impact": raw_weighted_contrib_imp,
+            "exact_overall_score_impact": exact_single_overall_impact,
             "normalized_overall_score_impact": single_overall_impact,
             "overall_score_impact": single_overall_impact,
             "current_overall_score": round(current_overall_score, 2),

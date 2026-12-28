@@ -1,0 +1,221 @@
+Age,Attrition,BusinessTravel,DailyRate,Department,DistanceFromHome,Education,EducationField,EmployeeCount,EmployeeNumber,EnvironmentSatisfaction,Gender,HourlyRate,JobInvolvement,JobLevel,JobRole,JobSatisfaction,MaritalStatus,MonthlyIncome,MonthlyRate,NumCompaniesWorked,Over18,OverTime,PercentSalaryHike,PerformanceRating,RelationshipSatisfaction,StandardHours,StockOptionLevel,TotalWorkingYears,TrainingTimesLastYear,WorkLifeBalance,YearsAtCompany,YearsInCurrentRole,YearsSinceLastPromotion,YearsWithCurrManager
+41,  Yes  ,Travel_Rarely,1102,Sales,1,2,Life Sciences,1,1,2,Female,  94  ,  3  ,2,Sales Executive,4,Single,5993,19479,8,  Y  ,Yes,11,3,1,80,0,8,0,1,6,4,0,UNKNOWN
+33,No,Travel_Frequently,1392,Research & Development,3,4,Life Sciences,1,5,4,Female,56,3,1,Research Scientist,3,Married,2909,23159,1,Y,Yes,11,3,ERROR,UNKNOWN,0,8,3,  3  ,8,7,ERROR,0
+  32  ,ERROR,Travel_Frequently,1005,Research & Development,2,2,Life Sciences,1,8,4,Male,79,3,1,Laboratory Technician,4,Single,3068,11864,0,ERROR,No,13,  3  ,3,UNKNOWN,0,8,2,2,7,  7  ,3,6
+31,No,UNKNOWN,670,Research & Development,  26  ,  1  ,Life Sciences,  1  ,16,1,Male,31,3,1,Research Scientist,  3  ,Divorced,2911,15170,1,Y,  No  ,17,3,4,80,1,5,1,2,5,2,4,3
+34,ERROR,  Travel_Rarely  ,1346,Research & Development,19,2,ERROR,1,18,2,Male,93,3,UNKNOWN,Laboratory Technician,ERROR,Divorced,2661,8758,0,Y,No,11,3,3,  80  ,1,ERROR,2,3,2,  2  ,1,2
+38,No,Travel_Rarely,371,Research & Development,2,UNKNOWN,ERROR,1,24,4,Male,45,3,1,Research Scientist,4,Single,3944,  4306  ,  5  ,Y,Yes,UNKNOWN,3,3,80,  0  ,6,3,3,3,  2  ,1,2
+UNKNOWN,No,Travel_Rarely,419,Research & Development,7,4,Life Sciences,1,28,1,Female,53,ERROR,3,Research Director,2,Single,11994,21293,  0  ,Y,  No  ,11,3,3,80,ERROR,ERROR,UNKNOWN,3,12,6,2,11
+44,No,Travel_Rarely,1459,Research & Development,10,4,Other,1,40,4,  Male  ,41,3,UNKNOWN,Healthcare Representative,4,Married,6465,19121,  2  ,Y,Yes,13,3,4,80,0,  9  ,ERROR,UNKNOWN,4,2,1,3
+35,No,Travel_Rarely,890,Sales,2,3,Marketing,1,49,4,Female,97,3,1,Sales Representative,4,Married,2014,9687,1,Y,No,  13  ,3,1,80,0,ERROR,3,3,2,2,2,2
+36,No,Travel_Rarely,852,Research & Development,5,4,Life Sciences,1,51,2,  Female  ,82,2,  1  ,Research Scientist,1,Married,3419,13072,9,Y,Yes,UNKNOWN,3,UNKNOWN,80,1,6,3,4,  1  ,1,0,  0  
+ERROR,No,  Travel_Frequently  ,1141,Sales,1,3,Life Sciences,1,52,3,Female,42,4,2,Sales Executive,1,  Married  ,5376,3193,2,Y,No,  19  ,3,1,80,2,10,UNKNOWN,3,5,3,1,3
+28,Yes,Travel_Rarely,1434,Research & Development,5,4,Technical Degree,1,65,3,Male,50,  3  ,1,ERROR,3,Single,3441,11179,UNKNOWN,Y,Yes,13,3,3,80,UNKNOWN,UNKNOWN,  3  ,2,2,UNKNOWN,2,2
+29,No,Travel_Rarely,1328,Research & Development,2,ERROR,  Life Sciences  ,  1  ,94,3,Male,  76  ,3,1,  Research Scientist  ,2,ERROR,2703,4956,0,Y,No,23,4,4,UNKNOWN,1,6,3,3,5,4,0,4
+31,No,Travel_Rarely,746,Research & Development,ERROR,ERROR,Life Sciences,1,98,  3  ,Female,61,ERROR,2,Manufacturing Director,ERROR,Single,4424,20682,1,Y,No,23,UNKNOWN,4,80,0,11,2,3,11,7,1,8
+40,No,Travel_Frequently,530,Research & Development,1,4,Life Sciences,1,119,3,Male,78,2,4,Healthcare Representative,2,Married,13503,  14115  ,1,Y,No,  22  ,4,4,80,1,22,ERROR,2,22,3,11,11
+37,No,Non-Travel,1040,UNKNOWN,2,2,  Life Sciences  ,1,139,3,Male,100,2,2,Healthcare Representative,  4  ,  Divorced  ,5163,15850,5,UNKNOWN,No,14,3,4,80,UNKNOWN,17,2,4,1,0,0,0
+  22  ,No,Travel_Rarely,534,Research & Development,15,3,Medical,1,144,2,Female,59,3,1,Laboratory Technician,ERROR,Single,2871,23785,1,Y,No,  15  ,3,  3  ,80,0,1,5,3,0,0,0,0
+54,No,Non-Travel,142,Human Resources,26,3,Human Resources,1,148,4,UNKNOWN,30,4,  4  ,Manager,4,Single,17328,13871,2,Y,Yes,12,  3  ,3,80,0,23,UNKNOWN,3,5,UNKNOWN,4,4
+34,No,ERROR,1031,Research & Development,6,4,Life Sciences,UNKNOWN,151,3,Female,45,2,  2  ,Research Scientist,2,Divorced,4505,15000,6,  Y  ,No,15,3,3,80,1,12,3,  3  ,1,0,0,0
+36,No,Travel_Frequently,1467,Sales,11,  2  ,Technical Degree,1,154,2,Female,  92  ,3,3,Sales Executive,4,Married,ERROR,22952,ERROR,Y,ERROR,14,UNKNOWN,3,80,ERROR,10,  6  ,3,UNKNOWN,7,2,8
+43,ERROR,Travel_Frequently,394,  Sales  ,26,2,Life Sciences,1,158,3,Male,92,3,4,Manager,4,Married,16959,19494,UNKNOWN,Y,Yes,ERROR,3,4,80,UNKNOWN,  25  ,3,4,25,12,4,12
+25,No,Travel_Rarely,959,  Sales  ,UNKNOWN,3,Life Sciences,1,183,1,Male,41,2,2,Sales Executive,3,Married,8639,24835,2,Y,No,18,ERROR,4,80,0,6,3,3,2,2,2,2
+41,No,Travel_Rarely,933,Research & Development,9,4,  Life Sciences  ,1,200,3,Male,  94  ,3,1,Laboratory Technician,1,Married,2238,6961,2,Y,No,21,4,UNKNOWN,ERROR,1,  7  ,2,UNKNOWN,5,ERROR,1,4
+ERROR,No,Travel_Rarely,ERROR,Sales,1,5,Marketing,1,204,3,ERROR,94,3,3,Sales Executive,2,Married,7295,11439,  1  ,Y,No,13,3,1,UNKNOWN,  2  ,10,3,3,10,8,0,6
+  22  ,No,Travel_Rarely,UNKNOWN,  Research & Development  ,19,1,Medical,1,217,3,Male,UNKNOWN,3,UNKNOWN,Research Scientist,4,  Married  ,2323,11992,1,Y,No,24,4,1,ERROR,2,  2  ,6,ERROR,2,2,2,2
+28,No,  Travel_Rarely  ,440,Research & Development,  21  ,3,Medical,1,221,3,  Male  ,42,3,  1  ,Research Scientist,4,Married,2713,6672,1,Y,No,11,3,  3  ,80,1,5,2,1,5,  2  ,0,2
+50,  No  ,Travel_Rarely,1452,Research & Development,ERROR,3,Life Sciences,1,226,ERROR,Female,53,3,5,Manager,2,Single,19926,17053,UNKNOWN,Y,No,15,3,2,80,  0  ,  21  ,5,3,5,4,ERROR,4
+38,UNKNOWN,Travel_Rarely,702,Sales,1,ERROR,Life Sciences,1,230,1,Female,59,2,  2  ,Sales Executive,4,  Single  ,8686,12930,4,UNKNOWN,No,  22  ,4,3,80,0,12,2,  4  ,8,3,0,7
+19,Yes,UNKNOWN,602,Sales,1,1,Technical Degree,1,235,3,Female,  100  ,1,1,Sales Representative,1,Single,2325,20989,0,Y,UNKNOWN,21,4,1,80,0,1,5,4,  0  ,0,  0  ,0
+  30  ,No,Non-Travel,111,Research & Development,9,  3  ,Medical,1,239,3,Male,66,3,2,Laboratory Technician,1,Divorced,3072,11012,1,Y,No,11,3,3,80,2,UNKNOWN,4,3,ERROR,9,  6  ,10
+UNKNOWN,No,Travel_Rarely,1380,Research & Development,9,2,Life Sciences,1,245,3,Female,75,3,1,  Laboratory Technician  ,4,Single,2288,6319,1,  Y  ,UNKNOWN,  12  ,3,3,80,0,2,3,3,ERROR,2,2,UNKNOWN
+40,No,Travel_Rarely,989,Research & Development,4,1,Medical,1,253,  4  ,Female,46,3,5,Manager,3,Married,19033,6499,ERROR,Y,ERROR,14,3,2,80,1,21,2,3,  20  ,8,9,9
+43,No,Non-Travel,1344,ERROR,  7  ,3,UNKNOWN,1,262,UNKNOWN,Male,37,4,1,Research Scientist,4,Divorced,2089,  5228  ,4,Y,  No  ,14,3,4,80,3,7,ERROR,4,5,  4  ,2,2
+37,No,Travel_Rarely,290,  Research & Development  ,21,3,Life Sciences,1,267,2,Male,65,4,  1  ,Research Scientist,1,Married,3564,22977,1,Y,Yes,12,ERROR,1,80,1,8,  3  ,2,8,7,1,7
+ERROR,Yes,Travel_Rarely,UNKNOWN,Research & Development,ERROR,3,Technical Degree,UNKNOWN,297,  4  ,Female,UNKNOWN,3,1,Research Scientist,  1  ,Single,2657,8556,5,Y,Yes,11,3,3,80,0,8,5,  3  ,5,2,0,4
+32,Yes,Travel_Rarely,ERROR,Research & Development,1,3,  Life Sciences  ,1,331,4,Male,  62  ,2,1,Laboratory Technician,3,Single,3730,  9571  ,0,Y,Yes,UNKNOWN,3,4,80,0,4,UNKNOWN,1,3,2,1,2
+40,No,Travel_Rarely,1300,  Research & Development  ,24,2,Technical Degree,1,335,1,Male,62,UNKNOWN,2,Research Scientist,4,Divorced,  3319  ,24447,1,UNKNOWN,No,ERROR,3,ERROR,80,  2  ,9,3,  3  ,9,8,4,ERROR
+45,No,Travel_Rarely,  252  ,Research & Development,1,3,Other,1,336,  3  ,UNKNOWN,UNKNOWN,4,  5  ,Manager,4,Married,19202,15970,0,  Y  ,No,11,ERROR,3,80,1,25,2,3,24,0,1,7
+32,No,Travel_Rarely,128,ERROR,2,UNKNOWN,Technical Degree,  1  ,362,4,Male,84,2,UNKNOWN,Laboratory Technician,1,ERROR,2176,19737,4,UNKNOWN,No,ERROR,3,4,  80  ,UNKNOWN,ERROR,5,3,UNKNOWN,2,0,4
+  29  ,No,Travel_Rarely,ERROR,Sales,2,3,Medical,1,366,1,ERROR,UNKNOWN,2,2,Sales Executive,2,Married,6644,3687,2,Y,No,19,3,ERROR,80,2,10,ERROR,3,0,0,0,0
+25,No,Non-Travel,675,UNKNOWN,5,2,Life Sciences,1,369,2,UNKNOWN,85,  4  ,2,Healthcare Representative,1,Divorced,4000,UNKNOWN,1,ERROR,No,12,3,  4  ,80,2,6,2,3,6,3,1,5
+  36  ,No,Travel_Rarely,1403,Research & Development,6,3,Life Sciences,1,373,4,Male,47,3,1,Laboratory Technician,4,Married,3210,20251,0,Y,No,11,3,3,80,1,16,ERROR,ERROR,15,13,10,11
+21,No,Travel_Rarely,996,ERROR,  3  ,  2  ,Medical,1,379,4,Male,100,2,ERROR,Research Scientist,3,UNKNOWN,3230,  10531  ,1,Y,No,17,  3  ,1,80,0,3,UNKNOWN,4,3,UNKNOWN,1,  0  
+37,No,Non-Travel,UNKNOWN,Research & Development,1,4,Medical,  1  ,380,  1  ,Female,80,3,3,Research Director,4,  Divorced  ,13603,11677,2,Y,Yes,18,3,1,80,  2  ,15,2,3,5,2,0,2
+35,No,ERROR,1315,Research & Development,22,3,  Life Sciences  ,1,381,2,Female,71,4,3,  Manager  ,ERROR,UNKNOWN,11996,19100,7,Y,No,18,  3  ,2,80,1,10,6,  2  ,7,  7  ,6,2
+53,No,Travel_Rarely,ERROR,  Research & Development  ,3,4,Medical,ERROR,386,3,Male,45,UNKNOWN,4,  Research Director  ,ERROR,Married,UNKNOWN,21016,3,UNKNOWN,Yes,16,3,4,  80  ,3,21,5,2,5,3,UNKNOWN,3
+37,No,Travel_Rarely,ERROR,Research & Development,1,3,Life Sciences,1,391,4,Female,42,3,1,Research Scientist,4,  Single  ,2115,15881,1,Y,UNKNOWN,12,3,2,  80  ,0,17,3,3,17,12,5,UNKNOWN
+44,UNKNOWN,Travel_Frequently,  920  ,Research & Development,24,3,Life Sciences,1,392,4,Male,43,  3  ,UNKNOWN,ERROR,3,Divorced,3161,19920,3,Y,Yes,22,4,4,80,1,19,0,1,1,0,0,0
+28,No,Travel_Rarely,1476,Research & Development,16,  2  ,Medical,1,412,2,Male,ERROR,4,2,ERROR,1,Single,5661,4824,0,Y,ERROR,  19  ,3,3,80,0,9,2,3,8,3,0,7
+49,No,UNKNOWN,ERROR,Research & Development,UNKNOWN,2,Technical Degree,1,431,  3  ,Female,90,2,4,Healthcare Representative,3,Single,13964,ERROR,7,Y,Yes,ERROR,3,4,80,0,25,2,3,7,1,0,7
+27,No,Travel_Rarely,1130,UNKNOWN,8,4,Marketing,1,458,2,ERROR,ERROR,3,2,Sales Executive,  2  ,Married,6214,3415,1,Y,No,18,3,1,80,1,8,3,3,ERROR,UNKNOWN,0,7
+42,No,Travel_Rarely,810,Research & Development,23,5,Life Sciences,1,468,1,Female,UNKNOWN,3,  4  ,Research Director,ERROR,Single,15992,15901,2,Y,ERROR,14,3,2,80,0,16,UNKNOWN,3,1,  0  ,0,0
+48,No,Travel_Rarely,530,Sales,29,1,  Medical  ,1,473,1,Female,91,3,3,Manager,3,Married,12504,23978,3,Y,No,21,4,2,80,UNKNOWN,15,3,1,0,0,0,0
+37,No,  Travel_Rarely  ,1319,Research & Development,  6  ,  3  ,Medical,ERROR,474,3,Male,51,  4  ,2,Research Scientist,1,Divorced,  5974  ,17001,4,Y,Yes,13,  3  ,1,80,2,13,  2  ,3,7,7,6,7
+36,  No  ,UNKNOWN,845,Sales,1,5,Medical,1,479,4,Female,45,3,UNKNOWN,Sales Executive,4,  Single  ,6653,15276,4,Y,No,15,ERROR,2,80,0,UNKNOWN,6,3,  1  ,0,0,0
+57,No,Travel_Rarely,593,Research & Development,1,4,Medical,1,482,4,Male,88,3,ERROR,ERROR,3,Married,6755,2967,2,Y,UNKNOWN,ERROR,3,3,80,0,15,2,3,3,ERROR,1,2
+51,No,Travel_Rarely,1178,  Sales  ,14,2,ERROR,1,500,ERROR,Female,87,  3  ,2,Sales Executive,4,Married,  4936  ,  14862  ,4,Y,No,11,3,3,80,1,18,2,2,7,7,0,7
+  37  ,No,Travel_Rarely,1305,Research & Development,10,4,Life Sciences,1,518,3,Male,49,  3  ,2,Manufacturing Director,2,Single,4197,ERROR,2,Y,Yes,12,3,4,80,  0  ,18,2,UNKNOWN,1,0,0,1
+39,No,ERROR,1218,Research & Development,1,1,ERROR,  1  ,531,2,Male,52,3,5,Manager,3,Divorced,19197,8213,UNKNOWN,Y,Yes,14,3,3,80,  1  ,21,UNKNOWN,3,21,8,1,6
+24,Yes,UNKNOWN,1448,Sales,1,1,ERROR,1,554,1,Female,62,3,1,Sales Representative,2,Single,3202,21972,1,Y,Yes,16,ERROR,2,UNKNOWN,0,6,4,  3  ,5,3,1,4
+26,  No  ,Travel_Rarely,1349,  Research & Development  ,23,3,  Life Sciences  ,1,560,1,Female,  90  ,3,1,Research Scientist,4,Divorced,2886,3032,1,  Y  ,UNKNOWN,  22  ,4,2,80,2,3,3,  1  ,3,2,0,2
+29,Yes,Travel_Rarely,408,Research & Development,25,5,Technical Degree,1,565,  3  ,Female,71,2,  1  ,Research Scientist,2,Married,2546,UNKNOWN,5,Y,No,16,3,2,80,0,6,2,UNKNOWN,ERROR,2,1,1
+30,No,Non-Travel,1116,Research & Development,2,3,Medical,1,571,3,ERROR,49,ERROR,1,Laboratory Technician,4,Single,2564,7181,0,Y,  No  ,14,3,  3  ,80,  0  ,12,2,2,UNKNOWN,ERROR,  6  ,7
+39,ERROR,Travel_Frequently,443,  Research & Development  ,8,1,Life Sciences,1,602,3,Female,48,  3  ,1,Laboratory Technician,3,Married,3755,17872,1,Y,UNKNOWN,11,3,1,80,1,8,3,3,8,3,0,7
+42,No,Travel_Rarely,319,Research & Development,24,3,Medical,1,605,4,Male,56,3,3,Manufacturing Director,  1  ,  Married  ,7406,6950,1,Y,UNKNOWN,21,  4  ,4,80,1,10,5,2,10,9,5,8
+45,No,Travel_Rarely,  561  ,Sales,2,  3  ,Other,1,606,4,UNKNOWN,61,3,ERROR,Sales Executive,2,Married,4805,16177,0,Y,No,19,3,2,80,  1  ,9,3,4,8,7,3,  7  
+31,UNKNOWN,Travel_Rarely,1365,Sales,13,4,UNKNOWN,1,650,2,Male,UNKNOWN,UNKNOWN,2,Sales Executive,1,Divorced,ERROR,11512,2,Y,No,UNKNOWN,3,  3  ,80,UNKNOWN,9,2,1,ERROR,1,1,2
+UNKNOWN,No,Travel_Rarely,525,Sales,6,4,Medical,1,653,ERROR,Male,UNKNOWN,4,2,Sales Executive,UNKNOWN,ERROR,5460,6219,4,Y,No,22,4,4,80,2,13,4,4,7,ERROR,  5  ,7
+43,No,Travel_Frequently,  1001  ,Research & Development,9,5,Medical,1,663,UNKNOWN,Male,72,3,2,Laboratory Technician,  3  ,Divorced,UNKNOWN,ERROR,  3  ,Y,Yes,13,3,2,80,1,10,3,  3  ,8,7,4,7
+  54  ,No,Travel_Rarely,397,Human Resources,19,4,Medical,1,698,  3  ,ERROR,88,3,3,Human Resources,  2  ,Married,UNKNOWN,6729,2,Y,  No  ,UNKNOWN,3,3,80,1,  16  ,1,4,9,  7  ,7,1
+38,No,Travel_Rarely,243,Sales,7,ERROR,Marketing,1,709,4,Female,46,2,2,Sales Executive,  4  ,Single,  4028  ,7791,0,  Y  ,ERROR,20,4,1,80,0,8,2,3,7,7,0,5
+37,No,Travel_Rarely,1225,Research & Development,10,2,Life Sciences,ERROR,715,4,UNKNOWN,ERROR,4,ERROR,Research Scientist,4,Single,4680,15232,UNKNOWN,Y,No,17,3,  1  ,80,0,4,2,UNKNOWN,1,0,0,0
+  53  ,No,Travel_Rarely,970,  Research & Development  ,7,  3  ,Life Sciences,UNKNOWN,730,3,Male,UNKNOWN,4,4,Research Director,3,Married,14814,13514,3,Y,No,19,3,3,80,0,32,3,ERROR,  5  ,1,1,3
+50,No,Travel_Rarely,316,Sales,8,4,  Marketing  ,UNKNOWN,738,4,Male,54,3,1,Sales Representative,2,Married,3875,9983,7,Y,No,15,3,4,80,1,4,2,3,2,2,UNKNOWN,2
+ERROR,No,Non-Travel,UNKNOWN,Research & Development,2,4,Life Sciences,1,771,4,Female,61,3,2,Healthcare Representative,1,Divorced,UNKNOWN,4761,UNKNOWN,Y,No,11,ERROR,1,80,UNKNOWN,16,ERROR,4,1,0,ERROR,ERROR
+34,No,Travel_Rarely,121,Research & Development,2,4,  Medical  ,1,804,3,Female,86,2,1,Research Scientist,1,Single,4381,7530,1,Y,ERROR,11,3,3,  80  ,0,UNKNOWN,3,3,6,5,1,UNKNOWN
+40,No,Travel_Frequently,  791  ,Research & Development,2,2,Medical,1,807,3,Female,38,4,2,  Healthcare Representative  ,2,Married,UNKNOWN,9931,1,Y,No,24,4,4,80,  1  ,8,2,3,8,7,3,7
+34,No,Travel_Rarely,1111,Sales,8,2,UNKNOWN,1,808,3,Female,93,3,2,ERROR,1,UNKNOWN,ERROR,  13305  ,5,Y,No,17,UNKNOWN,  2  ,80,1,  6  ,  1  ,UNKNOWN,3,2,ERROR,2
+33,UNKNOWN,Travel_Rarely,118,Sales,16,3,Marketing,1,819,1,Female,69,UNKNOWN,2,Sales Executive,1,Single,5324,26507,5,Y,No,15,3,3,80,0,6,3,3,3,2,ERROR,UNKNOWN
+36,ERROR,Travel_Rarely,ERROR,Research & Development,  1  ,3,Other,1,823,3,Female,35,3,2,Manufacturing Director,2,Married,5228,23361,0,ERROR,No,15,3,1,80,1,10,2,3,ERROR,7,0,5
+35,No,Travel_Rarely,ERROR,Research & Development,1,4,UNKNOWN,1,826,4,Female,40,UNKNOWN,1,UNKNOWN,3,Single,UNKNOWN,13301,3,ERROR,No,UNKNOWN,  3  ,UNKNOWN,ERROR,  0  ,  7  ,0,3,UNKNOWN,2,2,2
+42,  No  ,Travel_Rarely,933,  Research & Development  ,29,3,UNKNOWN,1,836,ERROR,Male,98,3,UNKNOWN,Manufacturing Director,2,Married,4434,11806,1,Y,No,13,3,4,80,1,10,3,2,9,8,7,8
+38,  No  ,Travel_Frequently,  471  ,Research & Development,12,3,ERROR,1,837,1,Male,45,2,2,Healthcare Representative,1,  Divorced  ,6288,4284,2,Y,No,UNKNOWN,3,3,UNKNOWN,  1  ,13,3,2,4,3,1,2
+35,No,Travel_Rarely,950,Research & Development,7,3,Other,1,845,3,Male,59,3,3,Manufacturing Director,3,Single,10221,18869,3,Y,No,  21  ,4,2,80,  0  ,  17  ,3,4,ERROR,5,1,6
+35,No,Travel_Rarely,1343,UNKNOWN,27,1,  Medical  ,1,856,  3  ,Female,UNKNOWN,2,UNKNOWN,Research Scientist,1,Single,2559,17852,UNKNOWN,Y,No,11,  3  ,4,80,0,6,3,2,6,5,1,1
+30,No,Travel_Frequently,1012,Research & Development,5,  4  ,Life Sciences,  1  ,861,2,Male,75,2,1,Research Scientist,ERROR,Divorced,3761,2373,9,ERROR,No,12,ERROR,2,80,1,10,3,2,5,4,0,3
+44,No,Travel_Rarely,986,  Research & Development  ,8,4,Life Sciences,1,874,1,Male,62,4,1,Laboratory Technician,4,Married,2818,5044,2,Y,Yes,24,4,3,80,1,10,2,2,  3  ,2,0,2
+  42  ,No,Travel_Frequently,1271,Research & Development,2,1,Medical,  1  ,875,2,Male,35,3,  1  ,Research Scientist,4,  Single  ,UNKNOWN,9068,5,Y,Yes,14,3,4,80,0,8,2,3,UNKNOWN,1,2,2
+36,No,Travel_Rarely,  1278  ,Human Resources,8,3,Life Sciences,1,878,1,Male,77,2,1,Human Resources,1,Married,UNKNOWN,8635,0,Y,No,21,4,3,80,0,6,3,3,ERROR,4,ERROR,3
+35,No,Travel_Rarely,607,Research & Development,9,3,Life Sciences,1,880,4,Female,UNKNOWN,2,  3  ,Manufacturing Director,3,Married,UNKNOWN,23457,ERROR,Y,Yes,20,  4  ,  2  ,80,1,17,2,3,17,14,5,15
+32,No,  Non-Travel  ,300,Research & Development,ERROR,3,Life Sciences,1,882,4,Male,61,3,1,Laboratory Technician,4,Divorced,2314,  9148  ,0,Y,No,12,ERROR,2,ERROR,1,  4  ,  2  ,3,3,ERROR,0,2
+ERROR,No,Travel_Rarely,395,Sales,9,3,Marketing,  1  ,893,ERROR,Male,ERROR,2,1,Sales Representative,2,Married,2899,12102,0,Y,No,19,3,ERROR,  80  ,1,3,3,3,2,2,1,2
+50,No,Non-Travel,881,Research & Development,2,  4  ,  Life Sciences  ,1,905,1,  Male  ,98,3,ERROR,Manager,  1  ,Divorced,17924,ERROR,1,Y,No,11,3,  4  ,80,1,31,3,3,31,6,14,7
+47,UNKNOWN,Travel_Rarely,1454,Sales,2,4,Life Sciences,1,925,4,UNKNOWN,65,2,  1  ,  Sales Representative  ,4,Single,ERROR,  13137  ,1,Y,Yes,18,3,  1  ,80,0,3,3,2,3,2,1,2
+ERROR,No,  Travel_Rarely  ,UNKNOWN,Sales,14,  2  ,Medical,1,936,3,Female,68,2,ERROR,Sales Executive,UNKNOWN,Single,6244,7824,7,Y,  No  ,UNKNOWN,3,1,80,0,10,6,3,UNKNOWN,4,0,3
+58,No,UNKNOWN,1272,Research & Development,5,3,Technical Degree,1,940,3,Female,37,2,3,  Healthcare Representative  ,UNKNOWN,Divorced,10552,9255,2,Y,Yes,13,3,4,  80  ,1,24,3,3,6,0,0,4
+49,No,Travel_Rarely,527,Research & Development,8,2,Other,1,944,1,Female,51,3,  3  ,Laboratory Technician,ERROR,Married,UNKNOWN,22477,4,Y,No,UNKNOWN,3,3,80,1,29,3,  2  ,26,9,1,7
+37,  Yes  ,ERROR,ERROR,Sales,1,4,Life Sciences,1,970,1,Male,46,2,3,Sales Executive,3,Married,10609,14922,  5  ,Y,No,11,  3  ,3,80,0,17,2,1,  14  ,  1  ,11,7
+  29  ,No,Travel_Frequently,ERROR,Sales,  20  ,  3  ,UNKNOWN,1,974,3,ERROR,84,3,1,Sales Representative,4,Married,2157,18203,1,Y,No,15,3,2,80,UNKNOWN,3,ERROR,3,3,1,0,ERROR
+52,No,Travel_Rarely,1053,Research & Development,1,2,Life Sciences,1,976,4,Male,70,ERROR,4,Manager,4,Married,17099,UNKNOWN,2,Y,ERROR,15,UNKNOWN,  2  ,ERROR,1,  26  ,2,ERROR,9,8,7,8
+  38  ,No,Travel_Frequently,1391,Research & Development,10,1,Medical,  1  ,1006,3,Male,66,3,1,Research Scientist,3,  Married  ,2684,12127,0,Y,No,17,3,ERROR,80,1,ERROR,0,2,2,1,0,  2  
+22,No,Travel_Rarely,217,Research & Development,8,1,Life Sciences,UNKNOWN,1019,2,Male,94,1,1,Laboratory Technician,UNKNOWN,Married,2451,6881,1,Y,No,15,3,1,80,1,4,3,2,4,ERROR,1,1
+42,No,Travel_Rarely,265,Sales,5,2,Marketing,1,1029,4,Male,90,3,  5  ,Manager,3,Married,18303,7770,6,Y,No,13,ERROR,  2  ,  80  ,0,21,3,4,1,0,  0  ,0
+37,Yes,Travel_Rarely,1141,  Research & Development  ,11,2,Medical,1,1033,1,Female,61,1,2,Healthcare Representative,2,Married,ERROR,14382,5,  Y  ,No,ERROR,3,1,80,0,15,2,1,1,0,0,0
+41,  No  ,  Non-Travel  ,247,Research & Development,  7  ,1,ERROR,1,1035,2,Female,55,1,  5  ,Research Director,3,Divorced,19973,20284,1,Y,No,22,4,2,  80  ,  2  ,21,  3  ,3,21,16,  5  ,10
+52,Yes,Travel_Rarely,UNKNOWN,Sales,2,1,Marketing,1,1038,1,ERROR,  57  ,1,5,ERROR,4,Married,19845,25846,1,UNKNOWN,No,15,3,4,80,UNKNOWN,33,3,3,32,14,6,9
+45,No,Travel_Rarely,1234,Sales,11,2,UNKNOWN,1,1045,4,Female,90,  3  ,4,  Manager  ,4,Married,17650,5404,ERROR,Y,No,13,3,2,ERROR,1,26,4,4,9,3,1,UNKNOWN
+32,No,Non-Travel,1109,Research & Development,29,4,Medical,1,1046,ERROR,Female,69,  3  ,UNKNOWN,Laboratory Technician,3,Single,4025,11135,  9  ,  Y  ,No,12,3,UNKNOWN,80,0,10,2,3,8,7,7,  7  
+50,ERROR,Travel_Rarely,1464,Research & Development,2,4,Medical,1,1061,2,Male,62,3,5,Research Director,  3  ,Married,19237,UNKNOWN,  2  ,UNKNOWN,Yes,11,3,4,80,1,29,2,2,8,1,7,7
+40,No,Travel_Rarely,1492,Research & Development,20,ERROR,Technical Degree,1,1092,1,  Male  ,61,3,3,  Healthcare Representative  ,4,Married,10322,26542,4,Y,No,20,4,  4  ,80,1,14,6,3,ERROR,10,UNKNOWN,1
+34,No,Travel_Frequently,618,UNKNOWN,ERROR,1,Life Sciences,1,1103,1,Male,45,3,2,Healthcare Representative,4,Single,7756,22266,ERROR,  Y  ,  No  ,  17  ,3,3,80,0,7,ERROR,  2  ,6,2,0,4
+50,Yes,  Travel_Frequently  ,959,Sales,UNKNOWN,4,Other,1,1113,4,ERROR,81,3,  2  ,Sales Executive,3,Single,4728,17251,3,Y,Yes,14,  3  ,4,80,0,5,4,3,0,0,0,0
+43,No,Travel_Frequently,1082,UNKNOWN,27,3,UNKNOWN,1,1126,  3  ,Female,83,UNKNOWN,3,Manufacturing Director,1,Married,10820,11535,8,  Y  ,No,11,3,3,UNKNOWN,1,  18  ,1,3,8,7,0,1
+40,No,Travel_Rarely,1308,Research & Development,14,ERROR,UNKNOWN,1,1128,3,Male,  44  ,2,5,Research Director,  3  ,Single,19626,17544,1,Y,No,  14  ,3,1,80,  0  ,21,2,4,20,7,4,9
+39,No,Non-Travel,439,ERROR,9,3,Life Sciences,1,1132,3,Male,70,3,2,Laboratory Technician,ERROR,Single,6782,UNKNOWN,9,Y,No,15,3,3,80,0,9,2,ERROR,5,4,0,3
+36,No,Non-Travel,217,UNKNOWN,18,4,Life Sciences,1,1133,1,Male,78,3,2,Manufacturing Director,  4  ,Single,7779,23238,2,Y,No,20,4,1,80,0,18,0,3,11,9,  0  ,9
+49,ERROR,Travel_Rarely,174,Sales,8,4,Technical Degree,1,1138,4,Male,56,2,4,Sales Executive,2,Married,  13120  ,11879,ERROR,ERROR,No,17,3,UNKNOWN,ERROR,1,22,3,3,9,8,2,3
+28,No,Travel_Frequently,773,Research & Development,6,3,Life Sciences,ERROR,1154,3,Male,ERROR,2,1,Research Scientist,3,Divorced,2703,22088,UNKNOWN,Y,Yes,UNKNOWN,ERROR,4,ERROR,1,3,2,3,3,1,0,2
+  18  ,Yes,Non-Travel,247,Research & Development,8,1,Medical,1,1156,3,Male,80,3,1,Laboratory Technician,  3  ,ERROR,  1904  ,ERROR,  1  ,Y,No,12,  3  ,4,80,0,0,ERROR,3,0,0,0,0
+27,  No  ,Travel_Rarely,199,Research & Development,6,3,Life Sciences,  1  ,1162,4,ERROR,55,2,1,Research Scientist,3,ERROR,2539,7950,1,Y,No,13,3,ERROR,ERROR,1,4,0,3,ERROR,2,UNKNOWN,2
+35,No,  Travel_Rarely  ,  982  ,Research & Development,1,4,  Medical  ,1,1172,4,Male,58,2,1,Laboratory Technician,  3  ,  Married  ,2258,16340,UNKNOWN,Y,No,12,3,2,80,1,10,ERROR,3,8,0,1,7
+56,No,Travel_Rarely,718,Research & Development,4,4,Technical Degree,1,1191,4,Female,92,3,5,Manager,1,Divorced,19943,18575,UNKNOWN,Y,No,  13  ,UNKNOWN,4,80,1,28,2,3,  5  ,2,4,2
+19,No,Travel_Rarely,645,Research & Development,9,2,Life Sciences,1,1193,UNKNOWN,  Male  ,54,UNKNOWN,1,Research Scientist,1,Single,2552,7172,1,UNKNOWN,No,25,4,3,80,0,1,4,3,1,UNKNOWN,0,0
+44,Yes,Travel_Rarely,1097,Research & Development,ERROR,4,Life Sciences,1,1200,3,Male,96,ERROR,1,Research Scientist,3,ERROR,2936,UNKNOWN,1,ERROR,Yes,11,3,3,80,0,6,4,ERROR,6,  4  ,0,2
+53,No,Travel_Rarely,1223,Research & Development,7,2,Medical,1,1201,  4  ,  Female  ,50,3,5,Manager,3,Divorced,18606,18640,ERROR,Y,No,18,3,  2  ,80,1,  26  ,ERROR,3,7,7,4,7
+41,Yes,Non-Travel,906,Research & Development,5,2,Life Sciences,1,1210,1,Male,95,2,  1  ,Research Scientist,1,Divorced,2107,20293,  6  ,Y,No,17,ERROR,1,UNKNOWN,  1  ,5,2,  1  ,1,0,0,0
+50,No,Travel_Frequently,1421,ERROR,ERROR,3,Medical,1,1215,4,ERROR,30,3,4,Manager,1,Married,17856,ERROR,UNKNOWN,  Y  ,No,22,4,3,80,1,32,3,3,2,2,2,UNKNOWN
+44,No,Travel_Rarely,200,  Research & Development  ,29,4,Other,1,1225,UNKNOWN,ERROR,  32  ,3,2,Research Scientist,4,UNKNOWN,  4541  ,7744,1,ERROR,No,25,4,2,80,0,20,3,3,20,11,13,17
+40,No,ERROR,107,UNKNOWN,10,3,Technical Degree,1,1239,ERROR,UNKNOWN,84,2,2,Sales Executive,2,Divorced,6852,11591,  7  ,Y,No,12,3,2,80,1,7,2,4,5,1,1,3
+54,  No  ,Travel_Frequently,  966  ,Research & Development,ERROR,4,Life Sciences,1,1245,4,Female,53,3,  3  ,  Manufacturing Director  ,3,Divorced,10502,UNKNOWN,7,ERROR,No,17,3,UNKNOWN,80,1,33,2,1,5,4,1,4
+19,Yes,Non-Travel,504,Research & Development,UNKNOWN,3,Medical,1,1248,1,ERROR,  96  ,2,1,Research Scientist,2,Single,1859,6148,1,Y,Yes,25,4,2,80,  0  ,1,2,4,1,1,0,0
+ERROR,ERROR,Travel_Rarely,1098,Research & Development,4,2,Medical,1,1256,1,Male,85,2,  5  ,Manager,3,Married,18711,12124,  2  ,Y,No,13,3,3,80,1,23,2,4,ERROR,0,0,0
+46,No,Travel_Rarely,168,Sales,4,ERROR,Marketing,UNKNOWN,1280,4,Female,33,2,  5  ,Manager,2,Married,18789,9946,2,Y,No,ERROR,3,3,80,  1  ,26,2,  3  ,11,UNKNOWN,ERROR,ERROR
+ERROR,No,Travel_Rarely,131,Sales,2,3,UNKNOWN,1,1281,3,ERROR,86,3,2,Sales Executive,1,Single,4538,6039,0,Y,  Yes  ,12,3,4,80,0,4,3,3,3,2,0,2
+59,No,  Travel_Rarely  ,1429,Research & Development,18,4,UNKNOWN,1,1283,  4  ,Male,67,3,3,Manufacturing Director,4,Single,ERROR,20002,UNKNOWN,UNKNOWN,No,ERROR,  3  ,4,ERROR,0,25,6,2,9,7,5,4
+44,No,Travel_Rarely,1199,Research & Development,4,2,Life Sciences,1,1288,3,Male,92,4,5,Manager,1,Divorced,19190,17477,  1  ,Y,No,14,3,4,  80  ,  2  ,26,  4  ,2,25,9,14,  13  
+UNKNOWN,Yes,ERROR,ERROR,Research & Development,15,3,Medical,1,1295,1,Female,73,3,3,  Healthcare Representative  ,  4  ,Married,7978,14075,UNKNOWN,Y,No,11,3,4,ERROR,1,UNKNOWN,2,3,10,7,0,  5  
+28,  No  ,Travel_Frequently,UNKNOWN,Research & Development,2,3,Life Sciences,1,1296,ERROR,Male,52,2,1,Laboratory Technician,4,Married,3867,14222,1,Y,Yes,12,3,2,80,ERROR,2,2,3,  2  ,2,  2  ,2
+25,No,Travel_Rarely,266,Research & Development,1,3,Medical,1,1303,UNKNOWN,Female,40,3,1,Research Scientist,ERROR,  Single  ,  2096  ,18830,1,Y,No,ERROR,3,4,  80  ,0,2,3,2,  2  ,ERROR,2,1
+32,  Yes  ,Travel_Rarely,1089,  Research & Development  ,7,  2  ,  Life Sciences  ,1,1309,4,Male,UNKNOWN,  3  ,2,Laboratory Technician,3,Married,4883,22845,1,UNKNOWN,UNKNOWN,18,3,  1  ,80,1,10,3,3,10,4,1,1
+41,No,Non-Travel,ERROR,  Sales  ,10,2,Medical,1,1329,3,ERROR,  40  ,1,2,Sales Executive,2,Single,6151,22074,1,Y,No,  13  ,3,1,ERROR,0,  19  ,  4  ,3,ERROR,UNKNOWN,11,9
+56,No,Travel_Rarely,206,Human Resources,8,4,  Life Sciences  ,1,1338,4,Male,99,  3  ,ERROR,Manager,2,Single,19717,4022,6,Y,No,14,3,ERROR,80,0,36,4,3,  7  ,3,7,7
+40,No,Non-Travel,458,Research & Development,16,2,  Life Sciences  ,1,1340,3,ERROR,74,UNKNOWN,1,Research Scientist,3,Divorced,  3544  ,  8532  ,9,ERROR,ERROR,16,3,2,  80  ,1,6,  0  ,3,ERROR,UNKNOWN,0,0
+  40  ,No,Travel_Rarely,329,Research & Development,1,4,Life Sciences,1,1361,2,  Male  ,  88  ,3,1,Laboratory Technician,2,Married,2387,6762,UNKNOWN,Y,No,22,4,3,80,1,7,3,3,  4  ,2,0,3
+UNKNOWN,No,Travel_Rarely,ERROR,Research & Development,1,ERROR,Medical,  1  ,1369,4,Female,UNKNOWN,2,ERROR,Laboratory Technician,4,Married,5363,10846,0,Y,No,ERROR,  3  ,2,80,1,10,0,3,9,7,0,0
+56,No,  Travel_Rarely  ,1369,Research & Development,23,3,Life Sciences,1,1373,4,Male,68,3,4,Manufacturing Director,2,Married,13402,UNKNOWN,UNKNOWN,  Y  ,Yes,12,3,1,80,1,33,0,  3  ,  19  ,16,15,9
+40,No,Travel_Rarely,1202,  Research & Development  ,2,ERROR,  Medical  ,1,1375,2,Female,  89  ,UNKNOWN,  2  ,Healthcare Representative,3,Divorced,6377,13888,5,Y,No,20,UNKNOWN,2,80,  3  ,15,0,3,12,11,11,8
+  34  ,No,ERROR,404,Research & Development,2,4,Technical Degree,1,1383,3,Female,98,3,2,Healthcare Representative,4,UNKNOWN,ERROR,6163,1,UNKNOWN,No,11,3,4,80,0,14,2,4,14,11,4,11
+28,No,Travel_Rarely,736,  Sales  ,26,3,Life Sciences,1,1387,3,Male,48,2,2,UNKNOWN,1,Married,4724,24232,ERROR,UNKNOWN,No,11,3,3,80,1,5,0,  3  ,5,ERROR,0,4
+33,No,Travel_Frequently,1111,Sales,  5  ,1,Life Sciences,1,1395,  2  ,Male,61,3,  2  ,  Sales Executive  ,4,Married,9998,19293,6,ERROR,No,13,3,1,80,0,8,2,4,5,4,1,  2  
+39,No,Non-Travel,  1485  ,Research & Development,25,  2  ,Life Sciences,1,1397,3,Male,UNKNOWN,3,ERROR,Healthcare Representative,3,Married,10920,  3449  ,3,UNKNOWN,No,  21  ,4,2,UNKNOWN,UNKNOWN,  13  ,2,3,6,4,0,5
+58,  No  ,Travel_Rarely,1055,  Research & Development  ,  1  ,3,Medical,1,1423,4,Female,76,3,5,Research Director,1,Married,19701,22456,  3  ,Y,Yes,  21  ,4,3,  80  ,1,32,3,3,9,8,1,5
+30,No,Travel_Rarely,855,Sales,ERROR,4,UNKNOWN,1,1428,4,Female,73,  3  ,2,Sales Executive,1,Divorced,4779,12761,ERROR,UNKNOWN,  No  ,14,3,2,UNKNOWN,2,8,3,UNKNOWN,3,2,UNKNOWN,2
+36,ERROR,Travel_Rarely,ERROR,Sales,16,4,ERROR,  1  ,1436,UNKNOWN,Female,98,2,2,Sales Executive,1,Married,5647,13494,ERROR,Y,No,13,ERROR,UNKNOWN,80,2,11,3,2,3,2,0,2
+41,No,Travel_Rarely,1283,Research & Development,5,5,Medical,1,1448,2,Male,90,4,1,Research Scientist,3,Married,2127,5561,2,Y,Yes,UNKNOWN,3,  1  ,80,UNKNOWN,7,5,2,4,2,0,3
+31,No,Travel_Rarely,326,  Sales  ,ERROR,ERROR,Life Sciences,ERROR,1453,1,Male,31,3,  3  ,Sales Executive,ERROR,Divorced,10793,8386,1,Y,  No  ,18,3,1,80,1,  13  ,5,  3  ,13,7,9,9
+40,No,Non-Travel,218,  Research & Development  ,8,1,Medical,1,1468,4,Male,55,2,3,Research Director,UNKNOWN,Divorced,13757,  25178  ,2,Y,No,11,3,3,  80  ,1,  16  ,5,3,9,8,UNKNOWN,8
+ERROR,UNKNOWN,Travel_Frequently,829,Research & Development,15,ERROR,Medical,1,1485,2,Male,71,  3  ,4,Research Director,1,Divorced,  17007  ,11929,7,Y,No,14,3,4,80,2,16,3,2,14,8,6,9
+29,Yes,Travel_Frequently,115,Sales,13,  3  ,Technical Degree,UNKNOWN,1487,1,  Female  ,UNKNOWN,  3  ,2,  Sales Executive  ,2,Single,5765,17485,5,  Y  ,No,11,ERROR,1,80,0,7,4,UNKNOWN,  5  ,3,0,ERROR
+  35  ,No,Travel_Rarely,660,Sales,7,1,Life Sciences,1,1492,  4  ,Male,  76  ,3,1,Sales Representative,UNKNOWN,Married,2404,  16192  ,1,Y,No,  13  ,3,  1  ,80,1,1,3,3,1,0,0,0
+24,Yes,Travel_Frequently,381,Research & Development,9,3,Medical,1,1494,2,Male,89,3,1,  Laboratory Technician  ,1,Single,3172,16998,  2  ,Y,UNKNOWN,11,3,3,80,0,4,2,2,UNKNOWN,0,0,0
+24,No,Non-Travel,830,Sales,13,2,Life Sciences,1,1495,4,Female,78,3,  1  ,UNKNOWN,2,Married,2033,7103,1,Y,UNKNOWN,13,3,3,80,1,1,2,3,  1  ,0,0,0
+  28  ,Yes,Travel_Frequently,289,  Research & Development  ,2,2,Medical,1,1504,3,Male,ERROR,2,1,Laboratory Technician,  1  ,Single,2561,5355,7,Y,No,11,3,3,80,  0  ,8,2,2,  0  ,0,0,0
+28,No,Travel_Rarely,1083,Research & Development,29,1,Life Sciences,  1  ,1514,3,Male,96,  1  ,  2  ,Manufacturing Director,  2  ,Married,6549,3173,1,Y,No,14,ERROR,2,80,  2  ,  8  ,2,2,8,6,1,7
+33,No,Travel_Rarely,516,ERROR,ERROR,5,Life Sciences,UNKNOWN,1515,4,UNKNOWN,69,3,2,Healthcare Representative,3,Single,6388,22049,2,Y,Yes,17,ERROR,1,UNKNOWN,0,14,  6  ,3,0,0,0,0
+54,No,Travel_Frequently,1050,Research & Development,11,UNKNOWN,Medical,1,1520,2,Female,87,3,4,ERROR,4,Divorced,16032,24456,3,Y,UNKNOWN,20,4,1,80,1,26,  2  ,3,14,9,1,12
+23,No,Travel_Rarely,507,Research & Development,UNKNOWN,UNKNOWN,Life Sciences,1,1533,  1  ,ERROR,97,  3  ,2,Laboratory Technician,3,Single,  2272  ,24812,0,Y,No,14,3,2,80,0,5,2,3,4,3,1,2
+29,No,Travel_Rarely,441,Research & Development,8,UNKNOWN,Other,1,1544,3,Female,39,1,2,Healthcare Representative,1,UNKNOWN,9715,7288,3,Y,No,13,3,3,80,1,ERROR,3,3,7,  7  ,0,7
+42,UNKNOWN,Travel_Frequently,288,Research & Development,2,3,Life Sciences,1,1547,UNKNOWN,Male,40,  3  ,3,Healthcare Representative,4,Married,10124,18611,2,  Y  ,Yes,14,3,3,80,1,24,3,1,20,8,UNKNOWN,9
+40,No,Travel_Rarely,1342,Sales,9,2,Medical,1,1548,1,Male,47,3,2,Sales Executive,1,Married,5473,19345,0,Y,No,12,3,4,80,0,9,5,4,8,4,7,1
+35,No,Travel_Rarely,992,Research & Development,1,3,ERROR,1,1564,4,Male,68,ERROR,ERROR,Laboratory Technician,1,Single,2450,21731,ERROR,Y,No,19,ERROR,2,80,  0  ,3,3,UNKNOWN,3,0,1,2
+34,UNKNOWN,Travel_Rarely,479,Research & Development,7,4,Medical,1,1577,1,UNKNOWN,35,3,1,Research Scientist,4,Single,2972,22061,1,Y,No,13,3,3,80,0,1,4,1,1,0,0,0
+38,ERROR,Travel_Rarely,1245,Sales,  14  ,3,Life Sciences,UNKNOWN,1582,3,Male,80,3,2,Sales Executive,2,Married,9924,12355,0,Y,  No  ,11,3,ERROR,80,UNKNOWN,10,3,3,9,8,7,  7  
+35,No,Travel_Rarely,670,Research & Development,  10  ,4,Medical,ERROR,1587,1,Female,ERROR,3,2,Healthcare Representative,3,Single,6142,4223,ERROR,  Y  ,Yes,16,3,3,80,0,10,4,3,5,2,0,4
+44,  No  ,Travel_Rarely,1313,Research & Development,7,  3  ,ERROR,1,1608,2,ERROR,31,3,5,Research Director,UNKNOWN,Divorced,19049,3549,0,Y,Yes,14,3,4,80,1,23,4,UNKNOWN,22,7,1,10
+35,No,Travel_Rarely,819,Research & Development,  18  ,5,  Life Sciences  ,1,1621,  2  ,Male,48,4,2,Research Scientist,1,Married,5208,26312,1,Y,No,11,3,4,80,0,16,2,3,16,15,  1  ,10
+  39  ,No,UNKNOWN,711,Research & Development,4,  3  ,Medical,ERROR,1633,1,Female,81,3,2,  Manufacturing Director  ,ERROR,  Single  ,5042,3140,UNKNOWN,Y,No,13,3,UNKNOWN,80,0,10,2,1,9,2,3,8
+  40  ,  Yes  ,Travel_Rarely,1329,Research & Development,7,3,  Life Sciences  ,1,1649,1,Male,73,  3  ,1,Laboratory Technician,1,Single,2166,3339,ERROR,Y,Yes,14,3,2,80,0,  10  ,  3  ,1,4,2,0,3
+36,No,Travel_Rarely,  711  ,UNKNOWN,5,  4  ,Life Sciences,UNKNOWN,1651,2,Female,42,3,ERROR,Healthcare Representative,1,Married,8008,22792,4,Y,ERROR,12,3,3,80,2,9,6,3,  3  ,2,0,2
+49,No,Travel_Rarely,465,Research & Development,  6  ,1,UNKNOWN,ERROR,1661,  3  ,ERROR,41,UNKNOWN,4,Healthcare Representative,3,Married,13966,11652,2,  Y  ,Yes,19,3,2,80,ERROR,30,3,3,15,11,2,12
+26,No,Non-Travel,786,  Research & Development  ,7,3,Medical,1,1693,4,Male,76,3,1,Laboratory Technician,4,Single,  2570  ,11925,1,Y,No,20,ERROR,3,80,0,ERROR,5,ERROR,7,7,5,ERROR
+36,  No  ,Travel_Rarely,530,Sales,2,4,Life Sciences,1,1710,3,Female,51,3,2,Sales Representative,4,Single,4502,7439,3,Y,No,15,3,3,80,0,17,2,UNKNOWN,13,7,6,7
+35,No,Travel_Rarely,1370,  Research & Development  ,27,4,Life Sciences,1,1728,4,Male,49,3,2,Manufacturing Director,3,Married,6883,5151,  2  ,Y,No,16,3,2,UNKNOWN,1,17,UNKNOWN,UNKNOWN,7,7,  0  ,7
+46,No,Travel_Rarely,ERROR,Sales,2,ERROR,  Life Sciences  ,1,1732,3,UNKNOWN,  74  ,3,3,Sales Executive,4,Divorced,10368,  5596  ,UNKNOWN,Y,Yes,12,  3  ,UNKNOWN,80,1,  13  ,5,  2  ,10,6,0,3
+31,No,Travel_Frequently,163,Research & Development,24,UNKNOWN,Technical Degree,1,1736,  4  ,Female,30,3,2,Manufacturing Director,4,Single,  5238  ,6670,2,Y,  No  ,20,4,  4  ,80,0,9,3,2,5,4,1,  4  
+  29  ,UNKNOWN,Travel_Rarely,428,UNKNOWN,9,3,Marketing,1,1752,2,Female,52,1,  1  ,UNKNOWN,  2  ,Single,2760,14630,1,Y,No,ERROR,3,  3  ,80,0,2,3,3,2,2,2,2
+  33  ,Yes,Travel_Rarely,211,Sales,16,3,Life Sciences,1,1758,1,Female,74,3,3,  Sales Executive  ,1,Single,  8564  ,10092,2,UNKNOWN,Yes,20,4,3,80,0,11,  2  ,2,UNKNOWN,0,0,0
+42,UNKNOWN,Travel_Rarely,855,UNKNOWN,12,3,Medical,1,1768,ERROR,Male,57,  3  ,1,Laboratory Technician,ERROR,Divorced,2766,8952,8,Y,No,22,4,2,  80  ,3,7,6,2,5,3,0,ERROR
+41,  No  ,Travel_Rarely,UNKNOWN,Research & Development,9,4,Life Sciences,1,1772,3,Male,94,3,1,Laboratory Technician,1,Divorced,2289,20520,1,Y,ERROR,20,4,2,80,2,5,2,3,5,3,0,4
+22,Yes,Travel_Rarely,1294,Research & Development,UNKNOWN,1,Medical,  1  ,1783,3,Female,79,3,1,Laboratory Technician,1,Married,2398,15999,1,  Y  ,  Yes  ,17,3,3,80,  0  ,1,6,3,1,0,0,  0  
+46,No,Travel_Rarely,734,Research & Development,2,4,Medical,1,1789,3,ERROR,46,  3  ,5,  Research Director  ,4,Divorced,19328,14218,ERROR,Y,ERROR,17,3,3,UNKNOWN,UNKNOWN,24,UNKNOWN,ERROR,2,1,2,2
+44,Yes,Travel_Frequently,429,Research & Development,1,  2  ,Medical,1,1792,3,Male,99,3,1,Research Scientist,2,Divorced,UNKNOWN,11092,UNKNOWN,Y,Yes,12,  3  ,  3  ,80,3,  6  ,2,2,5,UNKNOWN,2,3
+41,No,Travel_Rarely,447,UNKNOWN,5,3,Life Sciences,1,1814,2,Male,85,UNKNOWN,ERROR,Healthcare Representative,2,Single,6870,15530,  3  ,Y,No,12,3,UNKNOWN,80,0,11,3,1,3,2,1,ERROR
+58,ERROR,Travel_Frequently,1216,Research & Development,UNKNOWN,4,Life Sciences,1,1837,1,Male,87,3,4,Research Director,3,Married,  15787  ,UNKNOWN,2,Y,Yes,14,3,2,ERROR,0,  23  ,ERROR,3,2,2,2,2
+27,  No  ,Travel_Frequently,1297,Research & Development,5,2,  Life Sciences  ,1,1850,UNKNOWN,Female,53,3,1,  Laboratory Technician  ,4,Single,2379,19826,0,  Y  ,  Yes  ,14,3,  3  ,UNKNOWN,0,6,3,2,5,4,0,2
+  29  ,No,Travel_Frequently,  574  ,Research & Development,20,ERROR,Medical,1,1852,4,Male,40,3,UNKNOWN,Laboratory Technician,4,Married,3812,7003,ERROR,Y,No,13,ERROR,2,80,0,11,3,4,11,  8  ,3,10
+32,No,Travel_Frequently,1318,Sales,10,4,Marketing,1,1853,4,UNKNOWN,79,3,2,Sales Executive,UNKNOWN,ERROR,UNKNOWN,26075,8,Y,No,13,3,3,80,0,ERROR,2,4,0,0,0,0
+28,No,Non-Travel,280,ERROR,1,2,Life Sciences,1,1858,3,Male,43,ERROR,1,Human Resources,4,Divorced,2706,10494,1,Y,No,  15  ,ERROR,2,80,1,3,  2  ,3,3,2,2,2
+55,ERROR,Travel_Rarely,  836  ,Research & Development,2,4,Technical Degree,1,1873,2,UNKNOWN,98,2,1,Research Scientist,4,Married,2662,7975,8,Y,  No  ,UNKNOWN,4,2,  80  ,1,UNKNOWN,2,4,5,2,0,4
+36,No,Travel_Rarely,  1266  ,Sales,10,  4  ,Technical Degree,1,1880,2,ERROR,63,2,ERROR,Sales Executive,3,Married,5673,6060,1,Y,Yes,13,3,1,  80  ,1,10,4,3,UNKNOWN,ERROR,1,7
+37,No,Travel_Rarely,783,Research & Development,7,4,Medical,1,1885,ERROR,Male,78,3,2,Research Scientist,1,Married,  4284  ,13588,ERROR,Y,Yes,22,4,3,80,UNKNOWN,16,2,3,5,3,0,4
+44,No,Travel_Rarely,170,Research & Development,1,4,Life Sciences,1,1903,2,Male,78,4,2,Healthcare Representative,UNKNOWN,  Married  ,5033,9364,2,Y,No,15,3,4,80,1,10,5,3,2,UNKNOWN,2,2
+31,  No  ,Travel_Rarely,1079,Sales,10,2,ERROR,1,1912,ERROR,Female,86,3,UNKNOWN,  Sales Executive  ,UNKNOWN,Divorced,6583,20115,  2  ,UNKNOWN,Yes,ERROR,3,4,80,1,8,2,3,5,ERROR,  1  ,4
+39,No,Travel_Rarely,867,Research & Development,9,2,Medical,1,1936,1,  Male  ,87,UNKNOWN,UNKNOWN,Manufacturing Director,1,Married,5151,  12315  ,1,Y,  No  ,25,4,UNKNOWN,  80  ,1,10,3,3,10,0,7,9
+35,No,Travel_Rarely,682,Sales,18,  4  ,Medical,1,1945,2,  Male  ,  71  ,UNKNOWN,2,  Sales Executive  ,1,Married,5561,15975,0,Y,No,16,3,4,  80  ,1,UNKNOWN,2,  1  ,5,UNKNOWN,0,  4  
+28,No,Non-Travel,1103,Research & Development,16,3,Medical,1,1947,3,Male,49,3,1,Research Scientist,3,Single,  2144  ,2122,1,Y,UNKNOWN,14,3,ERROR,80,0,5,3,2,5,3,1,4
+34,No,Travel_Rarely,1239,Sales,13,4,Medical,1,1951,4,Male,  39  ,3,3,Sales Executive,ERROR,Divorced,UNKNOWN,22914,ERROR,  Y  ,No,18,3,3,80,1,9,2,2,8,7,  1  ,1
+32,No,Non-Travel,1146,Research & Development,ERROR,4,Medical,1,1955,3,Female,34,  3  ,2,  Healthcare Representative  ,4,Divorced,ERROR,  16542  ,5,Y,No,18,3,2,80,1,9,6,3,5,1,1,  2  
+33,No,UNKNOWN,1303,Research & Development,  7  ,UNKNOWN,Life Sciences,  1  ,1970,  4  ,Male,36,UNKNOWN,2,Healthcare Representative,3,Divorced,5968,  18079  ,1,Y,No,20,4,3,80,3,9,2,3,9,7,ERROR,  8  
+38,ERROR,Travel_Frequently,1444,Human Resources,1,4,Other,UNKNOWN,1972,4,Male,88,3,1,Human Resources,2,Married,2991,5224,0,Y,Yes,11,3,ERROR,80,1,7,ERROR,3,UNKNOWN,2,UNKNOWN,2
+38,No,Travel_Frequently,508,Research & Development,6,4,Life Sciences,1,1997,1,Male,72,  2  ,2,Manufacturing Director,  3  ,Married,5321,14284,2,Y,No,11,3,4,80,1,10,1,3,8,  3  ,  7  ,7
+35,No,Travel_Rarely,1490,Research & Development,ERROR,4,Medical,1,2003,4,Male,43,3,1,Laboratory Technician,3,  Married  ,2660,20232,7,Y,Yes,11,3,UNKNOWN,80,1,ERROR,3,3,2,2,ERROR,2
+22,No,Travel_Rarely,581,  Research & Development  ,1,2,Life Sciences,  1  ,2007,ERROR,Male,63,3,1,Research Scientist,3,ERROR,3375,UNKNOWN,ERROR,Y,ERROR,12,  3  ,4,80,0,4,2,4,3,2,  1  ,  2  
+32,No,  Travel_Rarely  ,267,Research & Development,29,UNKNOWN,Life Sciences,1,2010,3,Female,49,2,1,Laboratory Technician,2,  Single  ,2837,ERROR,1,Y,No,13,3,3,80,UNKNOWN,6,3,3,ERROR,UNKNOWN,4,1
+UNKNOWN,No,Travel_Rarely,1382,  Sales  ,8,2,Other,ERROR,2018,1,Female,85,3,  2  ,Sales Executive,3,Divorced,4907,13684,0,Y,Yes,22,4,2,80,1,6,3,2,5,3,0,4
+21,No,Travel_Rarely,UNKNOWN,Sales,5,1,Medical,1,2021,3,Male,58,3,UNKNOWN,Sales Representative,1,Single,ERROR,25479,1,Y,Yes,11,3,4,80,  0  ,ERROR,6,3,UNKNOWN,2,1,  2  
+39,No,Non-Travel,105,Research & Development,9,  3  ,ERROR,1,2022,  4  ,Male,87,3,5,Manager,4,Single,19431,15302,ERROR,Y,No,13,3,3,80,0,21,3,2,6,0,1,3
+ERROR,No,UNKNOWN,ERROR,Sales,ERROR,3,Life Sciences,1,2046,4,Female,50,3,ERROR,Sales Executive,3,Single,4850,23333,8,Y,No,15,3,ERROR,80,  0  ,ERROR,UNKNOWN,3,5,3,  0  ,1
+36,  No  ,Travel_Frequently,884,Research & Development,23,2,Medical,1,2061,3,  Male  ,ERROR,4,2,Laboratory Technician,4,Married,2571,12290,ERROR,Y,No,17,3,3,80,1,17,3,3,5,2,0,3
+UNKNOWN,No,Travel_Rarely,  613  ,Research & Development,6,  1  ,Medical,  1  ,2062,ERROR,Male,42,2,3,ERROR,1,ERROR,9991,21457,4,Y,No,15,3,1,80,1,9,5,3,7,7,1,UNKNOWN

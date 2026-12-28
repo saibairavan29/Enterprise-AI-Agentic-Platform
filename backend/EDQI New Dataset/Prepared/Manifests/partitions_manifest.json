@@ -1,0 +1,124 @@
+{
+  "seed": 20261228,
+  "split_ratio": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "datasets": {
+    "trx_extra_10k": {
+      "modality": "CSV",
+      "source_groups": 10000,
+      "clean_rows": 10000,
+      "partition_rows": {
+        "train": 7000,
+        "val": 1500,
+        "test": 1500
+      }
+    },
+    "retail_store_sales": {
+      "modality": "CSV",
+      "source_groups": 25,
+      "clean_rows": 7579,
+      "partition_rows": {
+        "train": 5145,
+        "val": 941,
+        "test": 1493
+      }
+    },
+    "dirty_cafe_sales": {
+      "modality": "CSV",
+      "source_groups": 3089,
+      "clean_rows": 3089,
+      "partition_rows": {
+        "train": 2162,
+        "val": 463,
+        "test": 464
+      }
+    },
+    "hr_ibm_attrition": {
+      "modality": "CSV",
+      "source_groups": 1470,
+      "clean_rows": 1470,
+      "partition_rows": {
+        "train": 1029,
+        "val": 220,
+        "test": 221
+      }
+    },
+    "healthcare_heart_cleveland": {
+      "modality": "CSV",
+      "source_groups": 297,
+      "clean_rows": 297,
+      "partition_rows": {
+        "train": 207,
+        "val": 44,
+        "test": 46
+      }
+    },
+    "xlsx_sample_financial": {
+      "modality": "XLSX",
+      "source_groups": 700,
+      "clean_rows": 700,
+      "partition_rows": {
+        "train": 489,
+        "val": 105,
+        "test": 106
+      }
+    },
+    "json_movies_vega": {
+      "modality": "JSON",
+      "source_groups": 3200,
+      "clean_objects": 3200,
+      "partition_objects": {
+        "train": 2240,
+        "val": 480,
+        "test": 480
+      }
+    },
+    "json_nobel_prizes": {
+      "modality": "JSON",
+      "source_groups": 639,
+      "clean_objects": 639,
+      "partition_objects": {
+        "train": 447,
+        "val": 95,
+        "test": 97
+      }
+    },
+    "it_logs_bgl": {
+      "modality": "TXT",
+      "source_groups": 2000,
+      "clean_lines": 2000,
+      "partition_lines": {
+        "train": 1400,
+        "val": 300,
+        "test": 300
+      }
+    },
+    "it_logs_hdfs": {
+      "modality": "TXT",
+      "source_groups": 2000,
+      "clean_lines": 2000,
+      "partition_lines": {
+        "train": 1400,
+        "val": 300,
+        "test": 300
+      }
+    },
+    "scanned_receipts_pdf": {
+      "modality": "PDF",
+      "grouping_key": "text_sha1",
+      "unique_text_hashes": 1123,
+      "clean_pdfs": 1213,
+      "image_only_unlabeled_pdfs": 39,
+      "partition_pdfs": {
+        "train": 786,
+        "val": 168,
+        "test": 169
+      },
+      "canonical_clean_pdfs": 1123,
+      "redundant_duplicates_excluded": 90
+    }
+  }
+}

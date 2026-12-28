@@ -1,0 +1,1718 @@
+[
+  {
+    "year": "2025",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "1050",
+        "firstname": "John",
+        "surname": "Clarke",
+        "motivation": "\"for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit\"",
+        "share": "3"
+      },
+      {
+        "id": "1051",
+        "firstname": "Michel H.",
+        "surname": "Devoret",
+        "motivation": "\"for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit\"",
+        "share": "3"
+      },
+      {
+        "id": "1052",
+        "firstname": "John M.",
+        "surname": "Martinis",
+        "motivation": "\"for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "2023",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "1026",
+        "firstname": "Pierre",
+        "surname": "Agostini",
+        "motivation": "\"for experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter\"",
+        "share": "3"
+      },
+      {
+        "id": "1027",
+        "firstname": "Ferenc",
+        "surname": "Krausz",
+        "motivation": "\"for experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter\"",
+        "share": "3"
+      },
+      {
+        "id": "1028",
+        "firstname": "Anne",
+        "surname": "L\u2019Huillier",
+        "motivation": "\"for experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "2022",
+    "category": "medicine",
+    "laureates": [
+      {
+        "id": "1011",
+        "firstname": "Svante",
+        "surname": "P\u00e4\u00e4bo",
+        "motivation": "\"for his discoveries concerning the genomes of extinct hominins and human evolution\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "2021",
+    "category": "physics",
+    "overallMotivation": "\"for groundbreaking contributions to our understanding of complex physical systems\"",
+    "laureates": [
+      {
+        "id": "999",
+        "firstname": "Syukuro",
+        "surname": "Manabe",
+        "motivation": "\"for the physical modelling of Earth\u2019s climate, quantifying variability and reliably predicting global warming\"",
+        "share": "4"
+      },
+      {
+        "id": "1000",
+        "firstname": "Klaus",
+        "surname": "Hasselmann",
+        "motivation": "\"for the physical modelling of Earth\u2019s climate, quantifying variability and reliably predicting global warming\"",
+        "share": "4"
+      },
+      {
+        "id": "1001",
+        "firstname": "Giorgio",
+        "surname": "Parisi",
+        "motivation": "\"for the discovery of the interplay of disorder and fluctuations in physical systems from atomic to planetary scales\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "2021",
+    "category": "medicine",
+    "laureates": [
+      {
+        "id": "997",
+        "firstname": "David",
+        "surname": "Julius",
+        "motivation": "\"for their discoveries of receptors for temperature and touch\"",
+        "share": "2"
+      },
+      {
+        "id": "998",
+        "firstname": "Ardem",
+        "surname": "Patapoutian",
+        "motivation": "\"for their discoveries of receptors for temperature and touch\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "2020",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "993",
+        "firstname": "Louise",
+        "surname": "Gl\u00fcck",
+        "motivation": "\"for her unmistakable poetic voice that with austere beauty makes individual existence universal\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "2019",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "976",
+        "firstname": "John",
+        "surname": "Goodenough",
+        "motivation": "\"for the development of lithium-ion batteries\"",
+        "share": "3"
+      },
+      {
+        "id": "977",
+        "firstname": "M. Stanley",
+        "surname": "Whittingham",
+        "motivation": "\"for the development of lithium-ion batteries\"",
+        "share": "3"
+      },
+      {
+        "id": "978",
+        "firstname": "Akira",
+        "surname": "Yoshino",
+        "motivation": "\"for the development of lithium-ion batteries\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "2019",
+    "category": "economics",
+    "laureates": [
+      {
+        "id": "982",
+        "firstname": "Abhijit",
+        "surname": "Banerjee",
+        "motivation": "\"for their experimental approach to alleviating global poverty\"",
+        "share": "3"
+      },
+      {
+        "id": "983",
+        "firstname": "Esther",
+        "surname": "Duflo",
+        "motivation": "\"for their experimental approach to alleviating global poverty\"",
+        "share": "3"
+      },
+      {
+        "id": "984",
+        "firstname": "Michael",
+        "surname": "Kremer",
+        "motivation": "\"for their experimental approach to alleviating global poverty\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "2017",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "948",
+        "motivation": "\"for its work to draw attention to the catastrophic humanitarian consequences of any use of nuclear weapons and for its ground-breaking efforts to achieve a treaty-based prohibition of such weapons\"",
+        "share": "1",
+        "firstname": "International Campaign to Abolish Nuclear Weapons"
+      }
+    ]
+  },
+  {
+    "year": "2015",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "921",
+        "firstname": "Tomas",
+        "surname": "Lindahl",
+        "motivation": "\"for mechanistic studies of DNA repair\"",
+        "share": "3"
+      },
+      {
+        "id": "922",
+        "firstname": "Paul",
+        "surname": "Modrich",
+        "motivation": "\"for mechanistic studies of DNA repair\"",
+        "share": "3"
+      },
+      {
+        "id": "923",
+        "firstname": "Aziz",
+        "surname": "Sancar",
+        "motivation": "\"for mechanistic studies of DNA repair\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "2015",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "925",
+        "motivation": "\"for its decisive contribution to the building of a pluralistic democracy in Tunisia in the wake of the Jasmine Revolution of 2011\"",
+        "share": "1",
+        "firstname": "National Dialogue Quartet"
+      }
+    ]
+  },
+  {
+    "year": "2014",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "909",
+        "firstname": "Eric",
+        "surname": "Betzig",
+        "motivation": "\"for the development of super-resolved fluorescence microscopy\"",
+        "share": "3"
+      },
+      {
+        "id": "910",
+        "firstname": "Stefan W.",
+        "surname": "Hell",
+        "motivation": "\"for the development of super-resolved fluorescence microscopy\"",
+        "share": "3"
+      },
+      {
+        "id": "911",
+        "firstname": "William E.",
+        "surname": "Moerner",
+        "motivation": "\"for the development of super-resolved fluorescence microscopy\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "2013",
+    "category": "economics",
+    "laureates": [
+      {
+        "id": "894",
+        "firstname": "Eugene F.",
+        "surname": "Fama",
+        "motivation": "\"for their empirical analysis of asset prices\"",
+        "share": "3"
+      },
+      {
+        "id": "895",
+        "firstname": "Lars Peter",
+        "surname": "Hansen",
+        "motivation": "\"for their empirical analysis of asset prices\"",
+        "share": "3"
+      },
+      {
+        "id": "896",
+        "firstname": "Robert J.",
+        "surname": "Shiller",
+        "motivation": "\"for their empirical analysis of asset prices\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "2013",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "893",
+        "motivation": "\"for its extensive efforts to eliminate chemical weapons\"",
+        "share": "1",
+        "firstname": "Organisation for the Prohibition of Chemical Weapons"
+      }
+    ]
+  },
+  {
+    "year": "2008",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "826",
+        "firstname": "Yoichiro",
+        "surname": "Nambu",
+        "motivation": "\"for the discovery of the mechanism of spontaneous broken symmetry in subatomic physics\"",
+        "share": "2"
+      },
+      {
+        "id": "827",
+        "firstname": "Makoto",
+        "surname": "Kobayashi",
+        "motivation": "\"for the discovery of the origin of the broken symmetry which predicts the existence of at least three families of quarks in nature\"",
+        "share": "4"
+      },
+      {
+        "id": "828",
+        "firstname": "Toshihide",
+        "surname": "Maskawa",
+        "motivation": "\"for the discovery of the origin of the broken symmetry which predicts the existence of at least three families of quarks in nature\"",
+        "share": "4"
+      }
+    ]
+  },
+  {
+    "year": "2007",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "816",
+        "firstname": "Gerhard",
+        "surname": "Ertl",
+        "motivation": "\"for his studies of chemical processes on solid surfaces\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "2007",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "814",
+        "firstname": "Albert",
+        "surname": "Fert",
+        "motivation": "\"for the discovery of Giant Magnetoresistance\"",
+        "share": "2"
+      },
+      {
+        "id": "815",
+        "firstname": "Peter",
+        "surname": "Gr\u00fcnberg",
+        "motivation": "\"for the discovery of Giant Magnetoresistance\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "2006",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "804",
+        "firstname": "John C.",
+        "surname": "Mather",
+        "motivation": "\"for their discovery of the blackbody form and anisotropy of the cosmic microwave background radiation\"",
+        "share": "2"
+      },
+      {
+        "id": "805",
+        "firstname": "George F.",
+        "surname": "Smoot",
+        "motivation": "\"for their discovery of the blackbody form and anisotropy of the cosmic microwave background radiation\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "2004",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "776",
+        "firstname": "David J.",
+        "surname": "Gross",
+        "motivation": "\"for the discovery of asymptotic freedom in the theory of the strong interaction\"",
+        "share": "3"
+      },
+      {
+        "id": "777",
+        "firstname": "H. David",
+        "surname": "Politzer",
+        "motivation": "\"for the discovery of asymptotic freedom in the theory of the strong interaction\"",
+        "share": "3"
+      },
+      {
+        "id": "778",
+        "firstname": "Frank",
+        "surname": "Wilczek",
+        "motivation": "\"for the discovery of asymptotic freedom in the theory of the strong interaction\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "2003",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "773",
+        "firstname": "Shirin",
+        "surname": "Ebadi",
+        "motivation": "\"for her efforts for democracy and human rights. She has focused especially on the struggle for the rights of women and children\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "2003",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "766",
+        "firstname": "Alexei",
+        "surname": "Abrikosov",
+        "motivation": "\"for pioneering contributions to the theory of superconductors and superfluids\"",
+        "share": "3"
+      },
+      {
+        "id": "767",
+        "firstname": "Vitaly L.",
+        "surname": "Ginzburg",
+        "motivation": "\"for pioneering contributions to the theory of superconductors and superfluids\"",
+        "share": "3"
+      },
+      {
+        "id": "768",
+        "firstname": "Anthony J.",
+        "surname": "Leggett",
+        "motivation": "\"for pioneering contributions to the theory of superconductors and superfluids\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "2002",
+    "category": "chemistry",
+    "overallMotivation": "\"for the development of methods for identification and structure analyses of biological macromolecules\"",
+    "laureates": [
+      {
+        "id": "756",
+        "firstname": "John B.",
+        "surname": "Fenn",
+        "motivation": "\"for their development of soft desorption ionisation methods for mass spectrometric analyses of biological macromolecules\"",
+        "share": "4"
+      },
+      {
+        "id": "757",
+        "firstname": "Koichi",
+        "surname": "Tanaka",
+        "motivation": "\"for their development of soft desorption ionisation methods for mass spectrometric analyses of biological macromolecules\"",
+        "share": "4"
+      },
+      {
+        "id": "758",
+        "firstname": "Kurt",
+        "surname": "W\u00fcthrich",
+        "motivation": "\"for his development of nuclear magnetic resonance spectroscopy for determining the three-dimensional structure of biological macromolecules in solution\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "2002",
+    "category": "economics",
+    "laureates": [
+      {
+        "id": "759",
+        "firstname": "Daniel",
+        "surname": "Kahneman",
+        "motivation": "\"for having integrated insights from psychological research into economic science, especially concerning human judgment and decision-making under uncertainty\"",
+        "share": "2"
+      },
+      {
+        "id": "760",
+        "firstname": "Vernon L.",
+        "surname": "Smith",
+        "motivation": "\"for having established laboratory experiments as a tool in empirical economic analysis, especially in the study of alternative market mechanisms\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "2002",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "761",
+        "firstname": "Imre",
+        "surname": "Kert\u00e9sz",
+        "motivation": "\"for writing that upholds the fragile experience of the individual against the barbaric arbitrariness of history\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "2002",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "753",
+        "firstname": "Raymond",
+        "surname": "Davis Jr.",
+        "motivation": "\"for pioneering contributions to astrophysics, in particular for the detection of cosmic neutrinos\"",
+        "share": "4"
+      },
+      {
+        "id": "754",
+        "firstname": "Masatoshi",
+        "surname": "Koshiba",
+        "motivation": "\"for pioneering contributions to astrophysics, in particular for the detection of cosmic neutrinos\"",
+        "share": "4"
+      },
+      {
+        "id": "755",
+        "firstname": "Riccardo",
+        "surname": "Giacconi",
+        "motivation": "\"for pioneering contributions to astrophysics, which have led to the discovery of cosmic X-ray sources\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "2001",
+    "category": "medicine",
+    "laureates": [
+      {
+        "id": "737",
+        "firstname": "Sir Paul",
+        "surname": "Nurse",
+        "motivation": "\"for their discoveries of key regulators of the cell cycle\"",
+        "share": "3"
+      },
+      {
+        "id": "735",
+        "firstname": "Leland",
+        "surname": "Hartwell",
+        "motivation": "\"for their discoveries of key regulators of the cell cycle\"",
+        "share": "3"
+      },
+      {
+        "id": "736",
+        "firstname": "Tim",
+        "surname": "Hunt",
+        "motivation": "\"for their discoveries of key regulators of the cell cycle\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "2000",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "729",
+        "firstname": "Alan",
+        "surname": "Heeger",
+        "motivation": "\"for the discovery and development of conductive polymers\"",
+        "share": "3"
+      },
+      {
+        "id": "730",
+        "firstname": "Alan",
+        "surname": "MacDiarmid",
+        "motivation": "\"for the discovery and development of conductive polymers\"",
+        "share": "3"
+      },
+      {
+        "id": "731",
+        "firstname": "Hideki",
+        "surname": "Shirakawa",
+        "motivation": "\"for the discovery and development of conductive polymers\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "1998",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "155",
+        "firstname": "Robert B.",
+        "surname": "Laughlin",
+        "motivation": "\"for their discovery of a new form of quantum fluid with fractionally charged excitations\"",
+        "share": "3"
+      },
+      {
+        "id": "156",
+        "firstname": "Horst L.",
+        "surname": "St\u00f6rmer",
+        "motivation": "\"for their discovery of a new form of quantum fluid with fractionally charged excitations\"",
+        "share": "3"
+      },
+      {
+        "id": "157",
+        "firstname": "Daniel C.",
+        "surname": "Tsui",
+        "motivation": "\"for their discovery of a new form of quantum fluid with fractionally charged excitations\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "1997",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "287",
+        "firstname": "Paul D.",
+        "surname": "Boyer",
+        "motivation": "\"for their elucidation of the enzymatic mechanism underlying the synthesis of adenosine triphosphate (ATP)\"",
+        "share": "4"
+      },
+      {
+        "id": "288",
+        "firstname": "John E.",
+        "surname": "Walker",
+        "motivation": "\"for their elucidation of the enzymatic mechanism underlying the synthesis of adenosine triphosphate (ATP)\"",
+        "share": "4"
+      },
+      {
+        "id": "289",
+        "firstname": "Jens C.",
+        "surname": "Skou",
+        "motivation": "\"for the first discovery of an ion-transporting enzyme, Na+, K+ -ATPase\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1997",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "674",
+        "firstname": "Dario",
+        "surname": "Fo",
+        "motivation": "\"who emulates the jesters of the Middle Ages in scourging authority and upholding the dignity of the downtrodden\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1997",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "152",
+        "firstname": "Steven",
+        "surname": "Chu",
+        "motivation": "\"for development of methods to cool and trap atoms with laser light\"",
+        "share": "3"
+      },
+      {
+        "id": "153",
+        "firstname": "Claude",
+        "surname": "Cohen-Tannoudji",
+        "motivation": "\"for development of methods to cool and trap atoms with laser light\"",
+        "share": "3"
+      },
+      {
+        "id": "154",
+        "firstname": "William D.",
+        "surname": "Phillips",
+        "motivation": "\"for development of methods to cool and trap atoms with laser light\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "1996",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "562",
+        "firstname": "Carlos Filipe Ximenes",
+        "surname": "Belo",
+        "motivation": "\"for their work towards a just and peaceful solution to the conflict in East Timor\"",
+        "share": "2"
+      },
+      {
+        "id": "563",
+        "firstname": "Jos\u00e9",
+        "surname": "Ramos-Horta",
+        "motivation": "\"for their work towards a just and peaceful solution to the conflict in East Timor\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1996",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "149",
+        "firstname": "David M.",
+        "surname": "Lee",
+        "motivation": "\"for their discovery of superfluidity in helium-3\"",
+        "share": "3"
+      },
+      {
+        "id": "150",
+        "firstname": "Douglas D.",
+        "surname": "Osheroff",
+        "motivation": "\"for their discovery of superfluidity in helium-3\"",
+        "share": "3"
+      },
+      {
+        "id": "151",
+        "firstname": "Robert C.",
+        "surname": "Richardson",
+        "motivation": "\"for their discovery of superfluidity in helium-3\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "1995",
+    "category": "economics",
+    "laureates": [
+      {
+        "id": "714",
+        "firstname": "Robert E.",
+        "surname": "Lucas Jr.",
+        "motivation": "\"for having developed and applied the hypothesis of rational expectations, and thereby having transformed macroeconomic analysis and deepened our understanding of economic policy\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1995",
+    "category": "physics",
+    "overallMotivation": "\"for pioneering experimental contributions to lepton physics\"",
+    "laureates": [
+      {
+        "id": "147",
+        "firstname": "Martin L.",
+        "surname": "Perl",
+        "motivation": "\"for the discovery of the tau lepton\"",
+        "share": "2"
+      },
+      {
+        "id": "148",
+        "firstname": "Frederick",
+        "surname": "Reines",
+        "motivation": "\"for the detection of the neutrino\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1994",
+    "category": "economics",
+    "laureates": [
+      {
+        "id": "711",
+        "firstname": "John C.",
+        "surname": "Harsanyi",
+        "motivation": "\"for their pioneering analysis of equilibria in the theory of non-cooperative games\"",
+        "share": "3"
+      },
+      {
+        "id": "712",
+        "firstname": "John F.",
+        "surname": "Nash Jr.",
+        "motivation": "\"for their pioneering analysis of equilibria in the theory of non-cooperative games\"",
+        "share": "3"
+      },
+      {
+        "id": "713",
+        "firstname": "Reinhard",
+        "surname": "Selten",
+        "motivation": "\"for their pioneering analysis of equilibria in the theory of non-cooperative games\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "1994",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "671",
+        "firstname": "Kenzaburo",
+        "surname": "Oe",
+        "motivation": "\"who with poetic force creates an imagined world, where life and myth condense to form a disconcerting picture of the human predicament today\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1994",
+    "category": "medicine",
+    "laureates": [
+      {
+        "id": "450",
+        "firstname": "Alfred G.",
+        "surname": "Gilman",
+        "motivation": "\"for their discovery of G-proteins and the role of these proteins in signal transduction in cells\"",
+        "share": "2"
+      },
+      {
+        "id": "451",
+        "firstname": "Martin",
+        "surname": "Rodbell",
+        "motivation": "\"for their discovery of G-proteins and the role of these proteins in signal transduction in cells\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1993",
+    "category": "chemistry",
+    "overallMotivation": "\"for contributions to the developments of methods within DNA-based chemistry\"",
+    "laureates": [
+      {
+        "id": "278",
+        "firstname": "Kary B.",
+        "surname": "Mullis",
+        "motivation": "\"for his invention of the polymerase chain reaction (PCR) method\"",
+        "share": "2"
+      },
+      {
+        "id": "279",
+        "firstname": "Michael",
+        "surname": "Smith",
+        "motivation": "\"for his fundamental contributions to the establishment of oligonucleotide-based, site-directed mutagenesis and its development for protein studies\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1992",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "277",
+        "firstname": "Rudolph A.",
+        "surname": "Marcus",
+        "motivation": "\"for his contributions to the theory of electron transfer reactions in chemical systems\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1990",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "552",
+        "firstname": "Mikhail",
+        "surname": "Gorbachev",
+        "motivation": "\"for the leading role he played in the radical changes in East-West relations\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1989",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "273",
+        "firstname": "Sidney",
+        "surname": "Altman",
+        "motivation": "\"for their discovery of catalytic properties of RNA\"",
+        "share": "2"
+      },
+      {
+        "id": "274",
+        "firstname": "Thomas R.",
+        "surname": "Cech",
+        "motivation": "\"for their discovery of catalytic properties of RNA\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1989",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "551",
+        "firstname": "Lhamo",
+        "surname": "Thondup",
+        "motivation": "\"for advocating peaceful solutions based upon tolerance and mutual respect in order to preserve the historical and cultural heritage of his people\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1988",
+    "category": "economics",
+    "laureates": [
+      {
+        "id": "702",
+        "firstname": "Maurice",
+        "surname": "Allais",
+        "motivation": "\"for his pioneering contributions to the theory of markets and efficient utilization of resources\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1987",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "130",
+        "firstname": "J. Georg",
+        "surname": "Bednorz",
+        "motivation": "\"for their important break-through in the discovery of superconductivity in ceramic materials\"",
+        "share": "2"
+      },
+      {
+        "id": "131",
+        "firstname": "K. Alex",
+        "surname": "M\u00fcller",
+        "motivation": "\"for their important break-through in the discovery of superconductivity in ceramic materials\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1986",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "127",
+        "firstname": "Ernst",
+        "surname": "Ruska",
+        "motivation": "\"for his fundamental work in electron optics, and for the design of the first electron microscope\"",
+        "share": "2"
+      },
+      {
+        "id": "128",
+        "firstname": "Gerd",
+        "surname": "Binnig",
+        "motivation": "\"for their design of the scanning tunneling microscope\"",
+        "share": "4"
+      },
+      {
+        "id": "129",
+        "firstname": "Heinrich",
+        "surname": "Rohrer",
+        "motivation": "\"for their design of the scanning tunneling microscope\"",
+        "share": "4"
+      }
+    ]
+  },
+  {
+    "year": "1985",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "126",
+        "firstname": "Klaus",
+        "surname": "von Klitzing",
+        "motivation": "\"for the discovery of the quantized Hall effect\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1981",
+    "category": "medicine",
+    "laureates": [
+      {
+        "id": "422",
+        "firstname": "Roger W.",
+        "surname": "Sperry",
+        "motivation": "\"for his discoveries concerning the functional specialization of the cerebral hemispheres\"",
+        "share": "2"
+      },
+      {
+        "id": "423",
+        "firstname": "David H.",
+        "surname": "Hubel",
+        "motivation": "\"for their discoveries concerning information processing in the visual system\"",
+        "share": "4"
+      },
+      {
+        "id": "424",
+        "firstname": "Torsten N.",
+        "surname": "Wiesel",
+        "motivation": "\"for their discoveries concerning information processing in the visual system\"",
+        "share": "4"
+      }
+    ]
+  },
+  {
+    "year": "1980",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "116",
+        "firstname": "James",
+        "surname": "Cronin",
+        "motivation": "\"for the discovery of violations of fundamental symmetry principles in the decay of neutral K-mesons\"",
+        "share": "2"
+      },
+      {
+        "id": "117",
+        "firstname": "Val",
+        "surname": "Fitch",
+        "motivation": "\"for the discovery of violations of fundamental symmetry principles in the decay of neutral K-mesons\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1979",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "252",
+        "firstname": "Herbert C.",
+        "surname": "Brown",
+        "motivation": "\"for their development of the use of boron- and phosphorus-containing compounds, respectively, into important reagents in organic synthesis\"",
+        "share": "2"
+      },
+      {
+        "id": "253",
+        "firstname": "Georg",
+        "surname": "Wittig",
+        "motivation": "\"for their development of the use of boron- and phosphorus-containing compounds, respectively, into important reagents in organic synthesis\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1978",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "654",
+        "firstname": "Isaac Bashevis",
+        "surname": "Singer",
+        "motivation": "\"for his impassioned narrative art which, with roots in a Polish-Jewish cultural tradition, brings universal human conditions to life\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1978",
+    "category": "medicine",
+    "laureates": [
+      {
+        "id": "414",
+        "firstname": "Werner",
+        "surname": "Arber",
+        "motivation": "\"for the discovery of restriction enzymes and their application to problems of molecular genetics\"",
+        "share": "3"
+      },
+      {
+        "id": "415",
+        "firstname": "Daniel",
+        "surname": "Nathans",
+        "motivation": "\"for the discovery of restriction enzymes and their application to problems of molecular genetics\"",
+        "share": "3"
+      },
+      {
+        "id": "416",
+        "firstname": "Hamilton O.",
+        "surname": "Smith",
+        "motivation": "\"for the discovery of restriction enzymes and their application to problems of molecular genetics\"",
+        "share": "3"
+      }
+    ]
+  },
+  {
+    "year": "1977",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "537",
+        "motivation": "\"for worldwide respect for human rights\"",
+        "share": "1",
+        "firstname": "Amnesty International"
+      }
+    ]
+  },
+  {
+    "year": "1975",
+    "category": "economics",
+    "laureates": [
+      {
+        "id": "686",
+        "firstname": "Leonid Vitaliyevich",
+        "surname": "Kantorovich",
+        "motivation": "\"for their contributions to the theory of optimum allocation of resources\"",
+        "share": "2"
+      },
+      {
+        "id": "687",
+        "firstname": "Tjalling C.",
+        "surname": "Koopmans",
+        "motivation": "\"for their contributions to the theory of optimum allocation of resources\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1972",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "241",
+        "firstname": "Christian",
+        "surname": "Anfinsen",
+        "motivation": "\"for his work on ribonuclease, especially concerning the connection between the amino acid sequence and the biologically active conformation\"",
+        "share": "2"
+      },
+      {
+        "id": "242",
+        "firstname": "Stanford",
+        "surname": "Moore",
+        "motivation": "\"for their contribution to the understanding of the connection between chemical structure and catalytic activity of the active centre of the ribonuclease molecule\"",
+        "share": "4"
+      },
+      {
+        "id": "243",
+        "firstname": "William H.",
+        "surname": "Stein",
+        "motivation": "\"for their contribution to the understanding of the connection between chemical structure and catalytic activity of the active centre of the ribonuclease molecule\"",
+        "share": "4"
+      }
+    ]
+  },
+  {
+    "year": "1971",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "240",
+        "firstname": "Gerhard",
+        "surname": "Herzberg",
+        "motivation": "\"for his contributions to the knowledge of electronic structure and geometry of molecules, particularly free radicals\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1971",
+    "category": "economics",
+    "laureates": [
+      {
+        "id": "680",
+        "firstname": "Simon",
+        "surname": "Kuznets",
+        "motivation": "\"for his empirically founded interpretation of economic growth which has led to new and deepened insight into the economic and social structure and process of development\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1971",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "645",
+        "firstname": "Pablo",
+        "surname": "Neruda",
+        "motivation": "\"for a poetry that with the action of an elemental force brings alive a continent's destiny and dreams\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1971",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "529",
+        "firstname": "Willy",
+        "surname": "Brandt",
+        "motivation": "\"for paving the way for a meaningful dialogue between East and West\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1968",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "642",
+        "firstname": "Yasunari",
+        "surname": "Kawabata",
+        "motivation": "\"for his narrative mastery, which with great sensibility expresses the essence of the Japanese mind\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1965",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "231",
+        "firstname": "Robert B.",
+        "surname": "Woodward",
+        "motivation": "\"for his outstanding achievements in the art of organic synthesis\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1964",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "230",
+        "firstname": "Dorothy Crowfoot",
+        "surname": "Hodgkin",
+        "motivation": "\"for her determinations by X-ray techniques of the structures of important biochemical substances\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1961",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "225",
+        "firstname": "Melvin",
+        "surname": "Calvin",
+        "motivation": "\"for his research on the carbon dioxide assimilation in plants\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1960",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "74",
+        "firstname": "Donald A.",
+        "surname": "Glaser",
+        "motivation": "\"for the invention of the bubble chamber\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1959",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "72",
+        "firstname": "Emilio",
+        "surname": "Segr\u00e8",
+        "motivation": "\"for their discovery of the antiproton\"",
+        "share": "2"
+      },
+      {
+        "id": "73",
+        "firstname": "Owen",
+        "surname": "Chamberlain",
+        "motivation": "\"for their discovery of the antiproton\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1957",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "221",
+        "firstname": "Lord",
+        "surname": "Todd",
+        "motivation": "\"for his work on nucleotides and nucleotide co-enzymes\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1955",
+    "category": "medicine",
+    "laureates": [
+      {
+        "id": "359",
+        "firstname": "Hugo",
+        "surname": "Theorell",
+        "motivation": "\"for his discoveries concerning the nature and mode of action of oxidation enzymes\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1954",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "217",
+        "firstname": "Linus",
+        "surname": "Pauling",
+        "motivation": "\"for his research into the nature of the chemical bond and its application to the elucidation of the structure of complex substances\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1954",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "61",
+        "firstname": "Max",
+        "surname": "Born",
+        "motivation": "\"for his fundamental research in quantum mechanics, especially for his statistical interpretation of the wavefunction\"",
+        "share": "2"
+      },
+      {
+        "id": "62",
+        "firstname": "Walther",
+        "surname": "Bothe",
+        "motivation": "\"for the coincidence method and his discoveries made therewith\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1952",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "214",
+        "firstname": "Archer J.P.",
+        "surname": "Martin",
+        "motivation": "\"for their invention of partition chromatography\"",
+        "share": "2"
+      },
+      {
+        "id": "215",
+        "firstname": "Richard L.M.",
+        "surname": "Synge",
+        "motivation": "\"for their invention of partition chromatography\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1951",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "212",
+        "firstname": "Edwin M.",
+        "surname": "McMillan",
+        "motivation": "\"for their discoveries in the chemistry of the transuranium elements\"",
+        "share": "2"
+      },
+      {
+        "id": "213",
+        "firstname": "Glenn T.",
+        "surname": "Seaborg",
+        "motivation": "\"for their discoveries in the chemistry of the transuranium elements\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1951",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "622",
+        "firstname": "P\u00e4r",
+        "surname": "Lagerkvist",
+        "motivation": "\"for the artistic vigour and true independence of mind with which he endeavours in his poetry to find answers to the eternal questions confronting mankind\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1950",
+    "category": "chemistry",
+    "laureates": [
+      {
+        "id": "210",
+        "firstname": "Otto",
+        "surname": "Diels",
+        "motivation": "\"for their discovery and development of the diene synthesis\"",
+        "share": "2"
+      },
+      {
+        "id": "211",
+        "firstname": "Kurt",
+        "surname": "Alder",
+        "motivation": "\"for their discovery and development of the diene synthesis\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1950",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "511",
+        "firstname": "Ralph",
+        "surname": "Bunche",
+        "motivation": "\"for his work as mediator in Palestine in 1948-1949\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1949",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "620",
+        "firstname": "William",
+        "surname": "Faulkner",
+        "motivation": "\"for his powerful and artistically unique contribution to the modern American novel\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1949",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "510",
+        "firstname": "John",
+        "surname": "Boyd Orr",
+        "motivation": "\"for his lifelong effort to conquer hunger and want, thereby helping to remove a major cause of military conflict and war\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1949",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "54",
+        "firstname": "Hideki",
+        "surname": "Yukawa",
+        "motivation": "\"for his prediction of the existence of mesons on the basis of theoretical work on nuclear forces\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1948",
+    "category": "medicine",
+    "laureates": [
+      {
+        "id": "346",
+        "firstname": "Paul",
+        "surname": "M\u00fcller",
+        "motivation": "\"for his discovery of the high efficiency of DDT as a contact poison against several arthropods\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1947",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "508",
+        "motivation": "\"for their pioneering work in the international peace movement and compassionate effort to relieve human suffering, thereby promoting the fraternity between nations\"",
+        "share": "2",
+        "firstname": "Friends Service Council"
+      },
+      {
+        "id": "509",
+        "motivation": "\"for their pioneering work in the international peace movement and compassionate effort to relieve human suffering, thereby promoting the fraternity between nations\"",
+        "share": "2",
+        "firstname": "American Friends Service Committee"
+      }
+    ]
+  },
+  {
+    "year": "1946",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "617",
+        "firstname": "Hermann",
+        "surname": "Hesse",
+        "motivation": "\"for his inspired writings which, while growing in boldness and penetration, exemplify the classical humanitarian ideals and high qualities of style\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1945",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "615",
+        "firstname": "Gabriela",
+        "surname": "Mistral",
+        "motivation": "\"for her lyric poetry which, inspired by powerful emotions, has made her name a symbol of the idealistic aspirations of the entire Latin American world\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1945",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "50",
+        "firstname": "Wolfgang",
+        "surname": "Pauli",
+        "motivation": "\"for the discovery of the Exclusion Principle, also called the Pauli Principle\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1943",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "48",
+        "firstname": "Otto",
+        "surname": "Stern",
+        "motivation": "\"for his contribution to the development of the molecular ray method and his discovery of the magnetic moment of the proton\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1934",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "499",
+        "firstname": "Arthur",
+        "surname": "Henderson",
+        "motivation": "\"for his untiring struggle and his courageous efforts as Chairman of the League of Nations Disarmament Conference 1931-34\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1933",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "39",
+        "firstname": "Erwin",
+        "surname": "Schr\u00f6dinger",
+        "motivation": "\"for the discovery of new productive forms of atomic theory\"",
+        "share": "2"
+      },
+      {
+        "id": "40",
+        "firstname": "Paul A.M.",
+        "surname": "Dirac",
+        "motivation": "\"for the discovery of new productive forms of atomic theory\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1927",
+    "category": "medicine",
+    "laureates": [
+      {
+        "id": "317",
+        "firstname": "Julius",
+        "surname": "Wagner-Jauregg",
+        "motivation": "\"for his discovery of the therapeutic value of malaria inoculation in the treatment of dementia paralytica\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1926",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "32",
+        "firstname": "Jean Baptiste",
+        "surname": "Perrin",
+        "motivation": "\"for his work on the discontinuous structure of matter, and especially for his discovery of sedimentation equilibrium\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1923",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "593",
+        "firstname": "William Butler",
+        "surname": "Yeats",
+        "motivation": "\"for his always inspired poetry, which in a highly artistic form gives expression to the spirit of a whole nation\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1914",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "19",
+        "firstname": "Max",
+        "surname": "von Laue",
+        "motivation": "\"for his discovery of the diffraction of X-rays by crystals\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1912",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "17",
+        "firstname": "Gustaf",
+        "surname": "Dal\u00e9n",
+        "motivation": "\"for his invention of automatic regulators for use in conjunction with gas accumulators for illuminating lighthouses and buoys\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1912",
+    "category": "medicine",
+    "laureates": [
+      {
+        "id": "306",
+        "firstname": "Alexis",
+        "surname": "Carrel",
+        "motivation": "\"in recognition of his work on vascular suture and the transplantation of blood vessels and organs\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1908",
+    "category": "peace",
+    "laureates": [
+      {
+        "id": "473",
+        "firstname": "Klas Pontus",
+        "surname": "Arnoldson",
+        "motivation": "\"for their long time work for the cause of peace as politicians, peace society leaders, orators and authors\"",
+        "share": "2"
+      },
+      {
+        "id": "474",
+        "firstname": "Fredrik",
+        "surname": "Bajer",
+        "motivation": "\"for their long time work for the cause of peace as politicians, peace society leaders, orators and authors\"",
+        "share": "2"
+      }
+    ]
+  },
+  {
+    "year": "1907",
+    "category": "literature",
+    "laureates": [
+      {
+        "id": "577",
+        "firstname": "Rudyard",
+        "surname": "Kipling",
+        "motivation": "\"in consideration of the power of observation, originality of imagination, virility of ideas and remarkable talent for narration which characterize the creations of this world-famous author\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1906",
+    "category": "physics",
+    "laureates": [
+      {
+        "id": "10",
+        "firstname": "J.J.",
+        "surname": "Thomson",
+        "motivation": "\"in recognition of the great merits of his theoretical and experimental investigations on the conduction of electricity by gases\"",
+        "share": "1"
+      }
+    ]
+  },
+  {
+    "year": "1903",
+    "category": "medicine",
+    "laureates": [
+      {
+        "id": "295",
+        "firstname": "Niels Ryberg",
+        "surname": "Finsen",
+        "motivation": "\"in recognition of his contribution to the treatment of diseases, especially lupus vulgaris, with concentrated light radiation, whereby he has opened a new avenue for medical science\"",
+        "share": "1"
+      }
+    ]
+  }
+]

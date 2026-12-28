@@ -71,6 +71,7 @@ backend/realtime_ui_test_*.xlsx
 Datasets/
 datasets/
 *.csv
+!backend/EDQI New Dataset/**/*.csv
 sample_dirty_*.json
 backend/reports/
 

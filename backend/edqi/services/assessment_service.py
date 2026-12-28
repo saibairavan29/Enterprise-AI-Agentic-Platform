@@ -51,6 +51,36 @@ class EnterpriseQualityAssessmentService:
         canonical_data = record_instance.canonical_data or {}
         
         # Instantiate registered enabled analyzers
+        if context is not None:
+            if not getattr(context, "entity_type", None):
+                context.entity_type = record_instance.entity_type
+            if not getattr(context, "file_category", None):
+                etype = str(record_instance.entity_type or "").lower().strip(".")
+                if etype in {"docx", "doc", "txt", "md", "text_doc", "document"}:
+                    context.file_category = "text_doc"
+                elif etype == "pdf":
+                    context.file_category = "pdf"
+                elif etype in {"png", "jpg", "jpeg", "tiff", "bmp", "image"}:
+                    context.file_category = "image"
+                elif etype == "json":
+                    context.file_category = "json"
+                elif record_instance.knowledge_document_id:
+                    import os
+                    doc = record_instance.knowledge_document
+                    sname = (
+                        doc.source_document.original_name
+                        if (doc.source_document and doc.source_document.original_name)
+                        else (doc.title or "")
+                    )
+                    ext = os.path.splitext(sname)[1].lower().strip(".")
+                    if ext in {"docx", "doc", "txt", "md", "markdown", "log"}:
+                        context.file_category = "text_doc"
+                    elif ext == "pdf":
+                        context.file_category = "pdf"
+                    elif ext in {"png", "jpg", "jpeg", "tiff", "bmp", "webp", "gif"}:
+                        context.file_category = "image"
+                    elif ext == "json":
+                        context.file_category = "json"
         analyzers = AnalyzerRegistry.get_enabled_analyzers(rules)
 
         dimension_scores = {}

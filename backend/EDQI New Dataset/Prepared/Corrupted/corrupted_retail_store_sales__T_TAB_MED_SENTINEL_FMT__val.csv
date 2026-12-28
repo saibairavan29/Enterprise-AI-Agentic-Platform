@@ -1,0 +1,942 @@
+Transaction ID,Customer ID,Category,Item,Price Per Unit,Quantity,Total Spent,Payment Method,Location,Transaction Date,Discount Applied
+TXN_3731986,CUST_22,Milk Products,Item_17_MILK,29.0,  9.0  ,261.0,Digital Wallet,Online,2023-07-23,True
+TXN_9728486,CUST_23,Furniture,Item_16_FUR,27.5,1.0,27.5,Credit Card,In-store,26/04/2023,False
+TXN_8776416,CUST_22,Butchers,Item_3_BUT,8.0,9.0,UNKNOWN,Cash,In-store,2024-12-14,True
+TXN_5874772,CUST_23,Food,Item_2_FOOD,6.5,7.0,  45.5  ,Cash,Online,2023-09-09,True
+TXN_7563311,CUST_23,Patisserie,  Item_17_PAT  ,29.0,8.0,232.0,  Cash  ,Online,16/11/2024,True
+TXN_4353295,CUST_22,Patisserie,Item_6_PAT,12.5,8.0,100.0,Credit Card,Online,2022-04-05,True
+TXN_4223250,CUST_16,Beverages,Item_22_BEV,36.5,7.0,ERROR,Cash,Online,31/05/2023,True
+TXN_8413369,CUST_23,Computers and electric accessories,Item_5_CEA,11.0,6.0,66.0,Credit Card,Online,09/03/2024,True
+TXN_8322008,CUST_22,Food,Item_4_FOOD,9.5,3.0,  28.5  ,Cash,In-store,2024-08-20,False
+TXN_3519817,CUST_22,Butchers,Item_18_BUT,30.5,4.0,  122.0  ,Digital Wallet,Online,14/06/2022,True
+TXN_4801202,CUST_16,Furniture,Item_1_FUR,UNKNOWN,ERROR,15.0,Digital Wallet,UNKNOWN,31/05/2024,False
+TXN_7020797,CUST_22,Food,Item_9_FOOD,17.0,5.0,85.0,Digital Wallet,In-store,2024-04-20,False
+TXN_7594834,CUST_22,UNKNOWN,Item_25_FUR,41.0,1.0,41.0,Credit Card,In-store,2024-03-16,False
+TXN_8283332,CUST_16,Beverages,Item_23_BEV,38.0,6.0,228.0,Cash,Online,13/11/2023,UNKNOWN
+TXN_3338914,CUST_16,Food,Item_20_FOOD,33.5,10.0,335.0,Digital Wallet,  Online  ,2024-05-29,False
+TXN_5822350,CUST_16,Electric household essentials,Item_23_EHE,38.0,1.0,38.0,Cash,In-store,21/03/2022,True
+TXN_5487046,ERROR,Computers and electric accessories,Item_19_CEA,  32.0  ,9.0,288.0,  Cash  ,UNKNOWN,2022-06-06,False
+TXN_7324151,CUST_16,Computers and electric accessories,  Item_21_CEA  ,35.0,2.0,70.0,Credit Card,In-store,30/08/2024,  False  
+TXN_2202698,CUST_16,Milk Products,Item_8_MILK,15.5,ERROR,93.0,Digital Wallet,In-store,2022-08-18,False
+TXN_7296074,CUST_23,Computers and electric accessories,Item_18_CEA,30.5,5.0,UNKNOWN,Credit Card,Online,ERROR,True
+TXN_8842339,CUST_22,Beverages,  Item_12_BEV  ,21.5,  8.0  ,172.0,Digital Wallet,ERROR,2023-05-14,False
+TXN_8574406,CUST_16,UNKNOWN,UNKNOWN,15.5,5.0,77.5,UNKNOWN,In-store,23/05/2024,True
+TXN_5072173,CUST_23,Computers and electric accessories,Item_10_CEA,18.5,7.0,UNKNOWN,Digital Wallet,Online,2024-09-21,True
+TXN_8817119,CUST_22,Butchers,Item_20_BUT,33.5,5.0,167.5,Credit Card,Online,2024-04-27,True
+TXN_9937190,CUST_23,Food,ERROR,  23.0  ,3.0,69.0,UNKNOWN,UNKNOWN,14/07/2023,False
+TXN_8793391,CUST_16,Beverages,Item_2_BEV,6.5,8.0,52.0,Credit Card,Online,2024-04-14,True
+TXN_5351535,CUST_23,Patisserie,  Item_25_PAT  ,41.0,8.0,328.0,Cash,  In-store  ,2024-10-15,True
+TXN_1102128,CUST_22,Furniture,Item_5_FUR,ERROR,UNKNOWN,33.0,Credit Card,UNKNOWN,UNKNOWN,False
+TXN_1795154,CUST_23,Computers and electric accessories,Item_10_CEA,18.5,7.0,129.5,Digital Wallet,UNKNOWN,2023-06-14,True
+TXN_9616213,CUST_23,Furniture,Item_24_FUR,39.5,ERROR,118.5,Credit Card,Online,2023-03-11,  True  
+TXN_7436006,UNKNOWN,Patisserie,Item_8_PAT,  15.5  ,7.0,UNKNOWN,UNKNOWN,UNKNOWN,2023-07-25,True
+TXN_2712285,CUST_22,Furniture,Item_2_FUR,  6.5  ,5.0,32.5,ERROR,  In-store  ,2022-06-25,False
+TXN_5314835,CUST_22,Patisserie,Item_1_PAT,5.0,7.0,  35.0  ,Digital Wallet,Online,UNKNOWN,  True  
+TXN_4882798,CUST_23,Furniture,Item_6_FUR,12.5,10.0,  125.0  ,  Credit Card  ,In-store,2022-04-22,True
+TXN_3949704,CUST_22,Electric household essentials,Item_21_EHE,35.0,9.0,315.0,Cash,Online,2022-06-12,False
+TXN_3256316,CUST_22,UNKNOWN,Item_17_FOOD,UNKNOWN,1.0,  29.0  ,Cash,Online,2024-07-10,False
+TXN_3055303,CUST_23,Food,Item_22_FOOD,36.5,ERROR,36.5,Cash,Online,ERROR,True
+TXN_3042204,CUST_16,Patisserie,Item_12_PAT,21.5,5.0,  107.5  ,Digital Wallet,Online,14/05/2023,True
+TXN_6215665,ERROR,Beverages,Item_23_BEV,38.0,1.0,38.0,  Digital Wallet  ,Online,ERROR,False
+TXN_3876653,CUST_23,Computers and electric accessories,UNKNOWN,14.0,7.0,98.0,Cash,In-store,06/07/2024,False
+TXN_5720404,ERROR,Beverages,ERROR,ERROR,7.0,255.5,Cash,In-store,2022-03-22,True
+TXN_9972181,CUST_22,Electric household essentials,Item_21_EHE,35.0,5.0,175.0,Cash,ERROR,2024-12-28,False
+TXN_8802743,CUST_23,Milk Products,Item_19_MILK,32.0,  6.0  ,192.0,Credit Card,Online,  2023-09-17  ,True
+TXN_4249343,CUST_22,Milk Products,Item_17_MILK,29.0,2.0,58.0,Digital Wallet,In-store,UNKNOWN,False
+TXN_3821185,CUST_23,Computers and electric accessories,Item_15_CEA,  26.0  ,4.0,ERROR,Digital Wallet,In-store,2024-09-11,True
+TXN_1721597,CUST_22,Computers and electric accessories,Item_11_CEA,20.0,1.0,20.0,ERROR,Online,20/04/2023,False
+TXN_8418594,  CUST_23  ,Food,Item_4_FOOD,UNKNOWN,9.0,85.5,Credit Card,In-store,10/12/2024,  True  
+TXN_4396240,CUST_23,Electric household essentials,Item_23_EHE,38.0,9.0,UNKNOWN,Cash,Online,28/04/2024,True
+TXN_1176248,CUST_16,UNKNOWN,Item_4_BEV,9.5,6.0,57.0,Credit Card,ERROR,06/12/2022,True
+TXN_7101386,CUST_16,Computers and electric accessories,Item_20_CEA,33.5,5.0,167.5,Cash,In-store,  2022-11-05  ,True
+TXN_8376834,CUST_16,Computers and electric accessories,Item_6_CEA,12.5,6.0,75.0,Digital Wallet,Online,2023-02-03,False
+TXN_9976272,UNKNOWN,Milk Products,UNKNOWN,27.5,  1.0  ,27.5,Credit Card,Online,  2023-08-22  ,False
+TXN_1076536,CUST_23,Computers and electric accessories,Item_8_CEA,15.5,7.0,ERROR,Digital Wallet,In-store,24/05/2023,True
+TXN_1196570,CUST_22,Beverages,  Item_6_BEV  ,12.5,8.0,100.0,Digital Wallet,Online,2024-02-09,True
+TXN_3910370,CUST_22,UNKNOWN,Item_14_BEV,  24.5  ,2.0,49.0,Digital Wallet,In-store,2022-12-23,True
+TXN_9906990,CUST_22,ERROR,Item_3_BUT,UNKNOWN,ERROR,72.0,Digital Wallet,In-store,2022-07-11,False
+TXN_1036311,CUST_16,Electric household essentials,Item_17_EHE,29.0,UNKNOWN,29.0,Cash,In-store,ERROR,False
+TXN_7359436,CUST_16,Food,  Item_14_FOOD  ,24.5,10.0,245.0,Cash,ERROR,02/01/2024,ERROR
+TXN_8519777,CUST_16,Beverages,Item_24_BEV,39.5,3.0,118.5,Digital Wallet,Online,2022-07-02,True
+TXN_1392217,CUST_23,Patisserie,Item_8_PAT,15.5,9.0,139.5,Digital Wallet,ERROR,2024-09-11,  True  
+TXN_9170556,CUST_16,Milk Products,Item_1_MILK,5.0,7.0,35.0,ERROR,In-store,2023-05-28,  True  
+TXN_8863568,CUST_22,Furniture,Item_21_FUR,  35.0  ,2.0,70.0,Digital Wallet,Online,2022-05-25,  True  
+TXN_9077506,CUST_22,Milk Products,Item_13_MILK,23.0,1.0,23.0,Credit Card,Online,11/07/2023,True
+TXN_1011915,CUST_16,Patisserie,Item_19_PAT,32.0,10.0,320.0,Credit Card,In-store,25/03/2023,True
+TXN_5703677,CUST_23,Butchers,Item_6_BUT,12.5,  9.0  ,ERROR,ERROR,In-store,2022-09-13,  False  
+TXN_6625191,CUST_22,Beverages,Item_14_BEV,  24.5  ,  8.0  ,196.0,Digital Wallet,Online,23/05/2022,ERROR
+TXN_8377286,CUST_16,Electric household essentials,Item_15_EHE,26.0,ERROR,130.0,Credit Card,In-store,25/06/2024,False
+TXN_3636688,  CUST_23  ,UNKNOWN,Item_14_PAT,ERROR,  8.0  ,196.0,Credit Card,Online,05/01/2025,False
+TXN_8423309,CUST_16,Computers and electric accessories,Item_3_CEA,8.0,9.0,72.0,Credit Card,Online,2022-05-30,False
+TXN_7988578,CUST_23,Butchers,Item_22_BUT,36.5,7.0,255.5,Credit Card,UNKNOWN,2023-01-18,  True  
+TXN_8262433,CUST_22,Computers and electric accessories,  Item_5_CEA  ,11.0,10.0,  110.0  ,Credit Card,Online,2023-09-18,False
+TXN_7829206,CUST_23,Butchers,Item_8_BUT,15.5,1.0,15.5,ERROR,Online,05/12/2024,True
+TXN_7547051,CUST_23,Food,Item_25_FOOD,41.0,  3.0  ,123.0,Digital Wallet,ERROR,2024-09-24,False
+TXN_3803930,CUST_23,Electric household essentials,Item_22_EHE,36.5,5.0,182.5,  Digital Wallet  ,Online,2025-01-14,True
+TXN_8847569,CUST_16,Electric household essentials,Item_21_EHE,35.0,ERROR,175.0,Cash,In-store,UNKNOWN,True
+TXN_6375978,CUST_23,  Milk Products  ,Item_11_MILK,20.0,10.0,  200.0  ,Digital Wallet,  In-store  ,07/04/2022,False
+TXN_5403498,CUST_16,Furniture,Item_7_FUR,UNKNOWN,7.0,98.0,Credit Card,In-store,2024-05-18,True
+TXN_9094922,ERROR,Electric household essentials,Item_19_EHE,32.0,5.0,160.0,Credit Card,In-store,2022-07-12,False
+TXN_3928788,CUST_23,Food,  Item_14_FOOD  ,24.5,8.0,196.0,Credit Card,  Online  ,2024-04-29,False
+TXN_9472056,  CUST_16  ,Milk Products,UNKNOWN,15.5,7.0,108.5,  Cash  ,ERROR,2024-06-22,True
+TXN_4494866,  CUST_22  ,Computers and electric accessories,  Item_2_CEA  ,6.5,4.0,26.0,Credit Card,In-store,2024-03-11,False
+TXN_7757078,UNKNOWN,Food,Item_11_FOOD,  20.0  ,ERROR,20.0,Digital Wallet,  Online  ,2023-02-21,False
+TXN_1273334,CUST_22,Beverages,Item_25_BEV,41.0,10.0,410.0,Digital Wallet,In-store,2022-11-04,True
+TXN_6619000,CUST_16,Furniture,  Item_12_FUR  ,21.5,10.0,215.0,Cash,Online,02/05/2024,True
+TXN_8048817,CUST_23,Patisserie,Item_22_PAT,ERROR,7.0,ERROR,Cash,In-store,2024-09-12,True
+TXN_2208386,CUST_22,Food,Item_24_FOOD,39.5,UNKNOWN,79.0,Credit Card,  Online  ,2023-08-30,True
+TXN_9181921,CUST_16,Furniture,Item_23_FUR,38.0,ERROR,76.0,Cash,In-store,22/06/2023,True
+TXN_7976109,CUST_23,Patisserie,Item_22_PAT,  36.5  ,8.0,292.0,ERROR,Online,2023-08-14,False
+TXN_4963384,CUST_22,Milk Products,Item_6_MILK,12.5,2.0,25.0,Credit Card,Online,2024-10-07,False
+TXN_3056691,CUST_22,Food,Item_2_FOOD,6.5,ERROR,32.5,ERROR,In-store,08/10/2022,True
+TXN_9835267,CUST_23,Milk Products,Item_13_MILK,23.0,8.0,ERROR,UNKNOWN,UNKNOWN,2023-07-15,UNKNOWN
+TXN_3951114,UNKNOWN,ERROR,Item_14_BEV,24.5,5.0,  122.5  ,Digital Wallet,Online,2022-01-16,True
+TXN_6699706,CUST_23,ERROR,Item_7_FUR,14.0,  1.0  ,14.0,Digital Wallet,UNKNOWN,31/12/2023,False
+TXN_9824009,UNKNOWN,  Computers and electric accessories  ,Item_5_CEA,11.0,6.0,66.0,UNKNOWN,In-store,2025-01-16,UNKNOWN
+TXN_9229474,CUST_22,Beverages,Item_11_BEV,20.0,4.0,80.0,Digital Wallet,In-store,23/05/2023,False
+TXN_7268120,CUST_23,Patisserie,Item_22_PAT,36.5,9.0,328.5,Cash,ERROR,  2023-01-15  ,False
+TXN_5078259,UNKNOWN,ERROR,  Item_2_PAT  ,6.5,3.0,19.5,Cash,  In-store  ,  2023-01-16  ,False
+TXN_7221106,CUST_22,Milk Products,Item_1_MILK,5.0,8.0,UNKNOWN,Cash,In-store,15/03/2023,True
+TXN_5565868,CUST_22,Computers and electric accessories,Item_11_CEA,20.0,UNKNOWN,180.0,Cash,In-store,2024-07-30,  True  
+TXN_4293234,ERROR,UNKNOWN,Item_6_FUR,12.5,10.0,125.0,Cash,In-store,2022-05-11,True
+TXN_9397356,CUST_23,Furniture,Item_11_FUR,20.0,  7.0  ,140.0,Credit Card,In-store,2022-02-09,UNKNOWN
+TXN_9904612,CUST_16,Patisserie,Item_7_PAT,14.0,4.0,56.0,Digital Wallet,Online,03/01/2024,False
+TXN_9297266,UNKNOWN,Patisserie,Item_7_PAT,14.0,1.0,14.0,Digital Wallet,Online,17/07/2024,False
+TXN_4742105,CUST_23,Milk Products,Item_3_MILK,8.0,7.0,56.0,Credit Card,In-store,2023-12-09,False
+TXN_2996741,CUST_16,Beverages,Item_2_BEV,6.5,  3.0  ,19.5,Credit Card,In-store,08/08/2022,False
+TXN_5507888,CUST_23,Butchers,Item_6_BUT,12.5,6.0,75.0,Credit Card,In-store,2024-01-03,True
+TXN_1374421,CUST_22,Beverages,Item_21_BEV,35.0,5.0,175.0,Cash,Online,2023-05-19,False
+TXN_9179801,CUST_23,Patisserie,ERROR,  36.5  ,3.0,109.5,Digital Wallet,Online,ERROR,UNKNOWN
+TXN_7133375,CUST_22,Milk Products,ERROR,5.0,10.0,50.0,Digital Wallet,  Online  ,2023-09-18,False
+TXN_6191176,CUST_16,Computers and electric accessories,Item_15_CEA,26.0,1.0,26.0,Digital Wallet,Online,11/10/2024,False
+TXN_5119763,CUST_22,Electric household essentials,Item_15_EHE,26.0,8.0,208.0,Digital Wallet,Online,28/03/2022,  False  
+TXN_1543544,CUST_23,Butchers,Item_17_BUT,29.0,2.0,58.0,  Credit Card  ,In-store,  2023-01-05  ,True
+TXN_2262639,CUST_23,Furniture,Item_25_FUR,ERROR,7.0,  287.0  ,Cash,ERROR,2023-12-13,True
+TXN_5034932,CUST_23,Computers and electric accessories,Item_10_CEA,18.5,10.0,185.0,ERROR,Online,28/09/2023,True
+TXN_5399331,CUST_22,Furniture,Item_7_FUR,14.0,ERROR,140.0,Credit Card,Online,ERROR,False
+TXN_6289960,CUST_16,Butchers,Item_21_BUT,35.0,4.0,140.0,Credit Card,In-store,ERROR,True
+TXN_4376968,CUST_22,Furniture,UNKNOWN,12.5,UNKNOWN,25.0,Digital Wallet,In-store,05/08/2024,False
+TXN_4990516,CUST_23,Milk Products,Item_13_MILK,  23.0  ,2.0,46.0,Digital Wallet,Online,2023-10-19,True
+TXN_7473324,CUST_16,Milk Products,Item_19_MILK,32.0,  2.0  ,  64.0  ,Cash,UNKNOWN,2022-02-05,True
+TXN_2992467,CUST_22,Electric household essentials,Item_17_EHE,29.0,  7.0  ,203.0,Credit Card,  Online  ,2024-12-27,False
+TXN_6188727,CUST_16,Computers and electric accessories,  Item_1_CEA  ,5.0,6.0,30.0,  Cash  ,  Online  ,2025-01-11,False
+TXN_7669237,CUST_22,Food,Item_11_FOOD,20.0,5.0,100.0,Credit Card,Online,UNKNOWN,False
+TXN_7504022,CUST_16,Food,Item_25_FOOD,UNKNOWN,5.0,205.0,Cash,In-store,07/04/2023,True
+TXN_3559457,CUST_23,Food,Item_6_FOOD,12.5,3.0,  37.5  ,Digital Wallet,Online,2024-01-17,True
+TXN_3530165,CUST_23,Computers and electric accessories,Item_16_CEA,27.5,9.0,247.5,Cash,In-store,2024-01-01,False
+TXN_3841708,ERROR,Beverages,Item_22_BEV,36.5,8.0,292.0,Digital Wallet,Online,23/03/2023,False
+TXN_4956684,CUST_23,  Furniture  ,Item_8_FUR,15.5,2.0,31.0,Cash,Online,2022-04-18,True
+TXN_7691551,CUST_22,Butchers,Item_23_BUT,ERROR,  6.0  ,228.0,Cash,Online,2023-11-25,True
+TXN_4276598,CUST_16,Milk Products,Item_1_MILK,5.0,UNKNOWN,45.0,Digital Wallet,Online,27/11/2023,False
+TXN_8957827,CUST_22,ERROR,Item_17_CEA,29.0,2.0,58.0,UNKNOWN,Online,2023-11-21,True
+TXN_5710740,CUST_16,Butchers,Item_23_BUT,  38.0  ,10.0,380.0,  Digital Wallet  ,Online,ERROR,True
+TXN_7515524,CUST_16,Furniture,Item_1_FUR,5.0,3.0,15.0,Digital Wallet,Online,16/10/2023,True
+TXN_1978695,CUST_22,Patisserie,Item_23_PAT,38.0,  9.0  ,342.0,Cash,UNKNOWN,2022-09-23,  False  
+TXN_9331528,CUST_23,  Electric household essentials  ,Item_19_EHE,32.0,4.0,128.0,Cash,Online,2023-12-22,False
+TXN_9429383,CUST_22,Furniture,Item_20_FUR,33.5,  7.0  ,UNKNOWN,  Digital Wallet  ,In-store,2024-06-30,False
+TXN_8570954,CUST_16,Electric household essentials,Item_19_EHE,32.0,  9.0  ,288.0,Cash,In-store,2024-04-23,True
+TXN_4399717,CUST_16,  Milk Products  ,Item_2_MILK,6.5,2.0,13.0,Credit Card,In-store,UNKNOWN,True
+TXN_1900258,CUST_16,Food,Item_3_FOOD,8.0,UNKNOWN,  16.0  ,Credit Card,In-store,2022-06-16,True
+TXN_5611269,CUST_23,Patisserie,Item_24_PAT,39.5,4.0,158.0,Credit Card,UNKNOWN,2024-08-08,UNKNOWN
+TXN_3847123,CUST_22,Butchers,Item_12_BUT,21.5,UNKNOWN,215.0,Credit Card,Online,2024-06-21,  False  
+TXN_5916266,CUST_23,Food,Item_10_FOOD,18.5,3.0,55.5,Digital Wallet,Online,19/10/2023,False
+TXN_4993247,ERROR,Electric household essentials,Item_23_EHE,38.0,2.0,76.0,Credit Card,Online,  2022-03-07  ,False
+TXN_3843648,CUST_16,Electric household essentials,Item_12_EHE,  21.5  ,7.0,UNKNOWN,Digital Wallet,Online,2022-05-18,False
+TXN_6919349,CUST_16,UNKNOWN,Item_17_CEA,29.0,9.0,261.0,UNKNOWN,  In-store  ,ERROR,ERROR
+TXN_3629874,UNKNOWN,Butchers,Item_7_BUT,14.0,8.0,112.0,Digital Wallet,  In-store  ,2024-09-18,  True  
+TXN_6407088,CUST_22,Milk Products,Item_1_MILK,ERROR,8.0,40.0,Digital Wallet,Online,2022-12-10,True
+TXN_4451594,CUST_23,Patisserie,Item_22_PAT,36.5,ERROR,292.0,  Digital Wallet  ,Online,2022-10-19,  True  
+TXN_7407092,CUST_22,ERROR,UNKNOWN,15.5,ERROR,93.0,Credit Card,Online,2023-03-08,ERROR
+TXN_2681703,CUST_22,Patisserie,Item_17_PAT,29.0,10.0,290.0,Cash,Online,2024-04-06,True
+TXN_1986816,CUST_16,ERROR,Item_23_PAT,38.0,4.0,152.0,Credit Card,Online,17/01/2023,  False  
+TXN_6617830,CUST_23,Patisserie,Item_13_PAT,23.0,10.0,230.0,Cash,UNKNOWN,2024-02-28,UNKNOWN
+TXN_1992177,CUST_23,Patisserie,Item_17_PAT,29.0,7.0,203.0,Credit Card,  In-store  ,2022-06-24,True
+TXN_3758134,CUST_16,Patisserie,Item_11_PAT,20.0,5.0,100.0,Cash,Online,2022-09-21,ERROR
+TXN_2779699,CUST_22,Food,Item_22_FOOD,36.5,8.0,292.0,Cash,In-store,2022-10-18,False
+TXN_1038979,ERROR,Computers and electric accessories,Item_5_CEA,11.0,UNKNOWN,33.0,Credit Card,Online,  2024-02-06  ,False
+TXN_3557407,CUST_16,Furniture,Item_4_FUR,9.5,3.0,  28.5  ,Cash,Online,2024-03-18,False
+TXN_7092567,CUST_22,Computers and electric accessories,ERROR,38.0,8.0,  304.0  ,ERROR,Online,06/04/2023,False
+TXN_6505976,CUST_16,Milk Products,Item_19_MILK,32.0,1.0,32.0,Digital Wallet,In-store,2023-08-24,True
+TXN_4187730,CUST_23,ERROR,Item_24_FUR,39.5,4.0,158.0,Digital Wallet,  Online  ,UNKNOWN,False
+TXN_4776341,CUST_22,Electric household essentials,Item_22_EHE,ERROR,4.0,146.0,  Cash  ,UNKNOWN,  2023-04-18  ,True
+TXN_3262173,CUST_16,Food,Item_12_FOOD,21.5,8.0,172.0,Credit Card,ERROR,2022-05-06,True
+TXN_4071268,CUST_23,  Computers and electric accessories  ,ERROR,36.5,7.0,255.5,ERROR,In-store,2024-08-20,  False  
+TXN_7343995,CUST_16,Electric household essentials,Item_15_EHE,26.0,2.0,52.0,UNKNOWN,In-store,2022-12-09,False
+TXN_1387779,CUST_16,ERROR,Item_21_FOOD,35.0,8.0,280.0,Cash,Online,2024-02-01,True
+TXN_7940060,CUST_16,Food,Item_3_FOOD,8.0,10.0,  80.0  ,Digital Wallet,Online,ERROR,False
+TXN_1880682,CUST_22,Computers and electric accessories,UNKNOWN,ERROR,10.0,245.0,Cash,In-store,2024-05-28,False
+TXN_5241473,CUST_22,Electric household essentials,Item_21_EHE,35.0,3.0,105.0,Digital Wallet,Online,  2024-08-18  ,False
+TXN_8880741,UNKNOWN,Furniture,Item_11_FUR,20.0,7.0,140.0,Cash,Online,2023-07-03,False
+TXN_6064430,  CUST_22  ,Computers and electric accessories,Item_14_CEA,UNKNOWN,1.0,24.5,Credit Card,In-store,04/03/2022,False
+TXN_1673915,CUST_16,  Furniture  ,Item_15_FUR,26.0,8.0,208.0,Digital Wallet,Online,2023-02-15,False
+TXN_5864711,CUST_22,Patisserie,Item_18_PAT,30.5,UNKNOWN,122.0,Credit Card,In-store,2022-03-02,ERROR
+TXN_9171042,  CUST_16  ,  Beverages  ,  Item_23_BEV  ,38.0,7.0,266.0,Digital Wallet,In-store,2024-05-10,True
+TXN_6562034,CUST_16,Food,Item_25_FOOD,41.0,4.0,164.0,Cash,Online,  2023-02-08  ,True
+TXN_1625647,  CUST_22  ,Computers and electric accessories,Item_3_CEA,8.0,3.0,  24.0  ,UNKNOWN,In-store,2024-01-23,True
+TXN_6689339,UNKNOWN,Electric household essentials,Item_16_EHE,  27.5  ,7.0,UNKNOWN,Cash,ERROR,04/07/2023,True
+TXN_9820980,UNKNOWN,Food,Item_17_FOOD,  29.0  ,1.0,29.0,Cash,In-store,ERROR,False
+TXN_4620709,CUST_22,Milk Products,  Item_19_MILK  ,32.0,7.0,224.0,Cash,In-store,2022-04-12,True
+TXN_3080253,CUST_23,UNKNOWN,Item_13_BUT,23.0,4.0,92.0,Credit Card,ERROR,2023-03-14,  False  
+TXN_4859554,CUST_16,Furniture,Item_23_FUR,38.0,10.0,  380.0  ,Credit Card,In-store,2023-11-14,True
+TXN_8359482,CUST_22,Beverages,Item_8_BEV,15.5,3.0,46.5,Digital Wallet,Online,2022-01-06,False
+TXN_6405900,CUST_16,Butchers,Item_21_BUT,ERROR,6.0,210.0,Credit Card,Online,UNKNOWN,True
+TXN_7978734,CUST_23,ERROR,Item_3_BEV,8.0,10.0,80.0,Digital Wallet,Online,2024-01-10,False
+TXN_5612697,CUST_22,Computers and electric accessories,  Item_14_CEA  ,24.5,3.0,73.5,Credit Card,Online,2022-10-01,True
+TXN_7390310,CUST_23,Computers and electric accessories,Item_22_CEA,36.5,  2.0  ,73.0,Credit Card,In-store,2023-11-19,  False  
+TXN_5980130,ERROR,Butchers,UNKNOWN,9.5,3.0,28.5,  Digital Wallet  ,In-store,2022-11-07,True
+TXN_7108299,CUST_22,Furniture,Item_24_FUR,39.5,5.0,197.5,  Credit Card  ,In-store,2022-09-17,  True  
+TXN_9577293,CUST_22,Electric household essentials,Item_18_EHE,30.5,5.0,152.5,Digital Wallet,Online,2023-03-04,False
+TXN_9472197,CUST_23,Butchers,ERROR,20.0,6.0,  120.0  ,Digital Wallet,In-store,2024-04-09,True
+TXN_6580606,CUST_16,Computers and electric accessories,ERROR,32.0,3.0,96.0,Credit Card,Online,2023-11-21,False
+TXN_4184687,UNKNOWN,Food,  Item_6_FOOD  ,12.5,2.0,25.0,Digital Wallet,Online,  2022-09-10  ,False
+TXN_7293443,CUST_16,ERROR,Item_13_BEV,23.0,8.0,184.0,Credit Card,In-store,2024-09-11,False
+TXN_4186609,ERROR,  Milk Products  ,Item_13_MILK,  23.0  ,9.0,207.0,Digital Wallet,In-store,09/09/2023,False
+TXN_3961196,CUST_16,Patisserie,ERROR,UNKNOWN,4.0,38.0,Cash,In-store,17/05/2023,ERROR
+TXN_3147080,CUST_22,  Butchers  ,Item_6_BUT,12.5,UNKNOWN,87.5,Digital Wallet,  In-store  ,2024-12-11,False
+TXN_5309800,CUST_16,  Butchers  ,Item_22_BUT,36.5,  4.0  ,146.0,Digital Wallet,Online,2022-10-18,False
+TXN_1532181,  CUST_23  ,  Patisserie  ,  Item_10_PAT  ,18.5,2.0,37.0,Digital Wallet,In-store,2022-06-06,True
+TXN_1640128,  CUST_16  ,Food,Item_14_FOOD,ERROR,  3.0  ,ERROR,Digital Wallet,Online,2024-10-28,True
+TXN_6549525,CUST_22,Beverages,ERROR,24.5,7.0,171.5,Digital Wallet,In-store,2023-10-02,True
+TXN_3681075,CUST_22,Butchers,Item_21_BUT,UNKNOWN,8.0,280.0,Cash,In-store,UNKNOWN,True
+TXN_7545653,UNKNOWN,Milk Products,Item_6_MILK,UNKNOWN,2.0,  25.0  ,  Digital Wallet  ,In-store,2022-11-28,ERROR
+TXN_7224484,CUST_22,Milk Products,Item_23_MILK,38.0,1.0,38.0,Cash,  Online  ,2022-11-03,True
+TXN_6402109,CUST_23,Beverages,  Item_20_BEV  ,33.5,6.0,201.0,Cash,In-store,2022-04-03,False
+TXN_3881126,CUST_23,Food,Item_20_FOOD,33.5,7.0,234.5,Credit Card,Online,2022-08-14,False
+TXN_4674285,CUST_16,UNKNOWN,Item_10_FOOD,18.5,ERROR,185.0,Digital Wallet,In-store,05/02/2024,  False  
+TXN_4717451,CUST_23,Milk Products,Item_7_MILK,14.0,ERROR,56.0,Cash,In-store,04/11/2023,False
+TXN_6610649,  CUST_22  ,Beverages,Item_7_BEV,14.0,1.0,14.0,Cash,Online,2024-06-17,False
+TXN_5627047,ERROR,Butchers,Item_24_BUT,ERROR,7.0,UNKNOWN,  Cash  ,Online,06/02/2022,True
+TXN_1524234,CUST_16,Electric household essentials,Item_7_EHE,14.0,10.0,  140.0  ,Digital Wallet,Online,12/11/2022,  False  
+TXN_5969755,UNKNOWN,Milk Products,ERROR,UNKNOWN,4.0,128.0,Cash,Online,2023-12-25,True
+TXN_7182790,CUST_23,Food,Item_25_FOOD,41.0,4.0,164.0,Credit Card,Online,2023-09-06,True
+TXN_6185500,ERROR,Computers and electric accessories,Item_13_CEA,ERROR,7.0,161.0,Cash,In-store,2024-06-04,True
+TXN_2258785,CUST_16,Butchers,Item_3_BUT,8.0,10.0,80.0,Cash,In-store,2023-01-13,False
+TXN_5317550,ERROR,Furniture,Item_17_FUR,29.0,4.0,116.0,Credit Card,In-store,2024-05-14,ERROR
+TXN_3588227,CUST_22,Butchers,Item_22_BUT,36.5,8.0,292.0,  Credit Card  ,UNKNOWN,2022-05-09,True
+TXN_3381866,CUST_16,Beverages,Item_20_BEV,33.5,8.0,  268.0  ,Digital Wallet,Online,2024-09-07,False
+TXN_4029684,CUST_16,Furniture,Item_21_FUR,35.0,7.0,245.0,Digital Wallet,In-store,2024-04-19,True
+TXN_1141808,CUST_23,Patisserie,Item_8_PAT,15.5,2.0,31.0,  Credit Card  ,Online,ERROR,  False  
+TXN_5936341,CUST_23,Patisserie,Item_19_PAT,  32.0  ,8.0,256.0,Digital Wallet,Online,2022-07-13,True
+TXN_6730972,CUST_22,UNKNOWN,Item_22_BUT,ERROR,4.0,146.0,Cash,In-store,2024-09-05,False
+TXN_5578636,CUST_23,UNKNOWN,Item_25_PAT,41.0,UNKNOWN,164.0,Credit Card,ERROR,2024-06-03,False
+TXN_8961064,CUST_16,ERROR,Item_4_BUT,UNKNOWN,10.0,95.0,Digital Wallet,UNKNOWN,2024-06-22,True
+TXN_2624160,CUST_16,Butchers,Item_25_BUT,ERROR,  10.0  ,410.0,Digital Wallet,  Online  ,2022-06-19,True
+TXN_3746744,CUST_16,Food,Item_24_FOOD,39.5,5.0,197.5,Digital Wallet,ERROR,2023-10-02,False
+TXN_9032953,CUST_23,Beverages,Item_4_BEV,9.5,7.0,66.5,Credit Card,  In-store  ,19/04/2022,False
+TXN_9497226,CUST_16,Furniture,Item_21_FUR,  35.0  ,3.0,105.0,Credit Card,In-store,2024-04-25,True
+TXN_4892629,  CUST_22  ,Furniture,  Item_21_FUR  ,35.0,5.0,175.0,Credit Card,In-store,  2024-02-20  ,True
+TXN_5539624,ERROR,Milk Products,Item_19_MILK,32.0,8.0,256.0,Digital Wallet,Online,2022-08-26,False
+TXN_2394468,CUST_16,Milk Products,  Item_7_MILK  ,14.0,7.0,98.0,Credit Card,In-store,19/11/2022,  True  
+TXN_7440936,CUST_22,Electric household essentials,Item_8_EHE,UNKNOWN,1.0,15.5,Digital Wallet,Online,20/08/2024,False
+TXN_7405215,CUST_22,Computers and electric accessories,Item_8_CEA,15.5,8.0,124.0,ERROR,  Online  ,07/01/2022,True
+TXN_9197649,CUST_16,Milk Products,Item_18_MILK,ERROR,5.0,152.5,Cash,In-store,2023-10-21,True
+TXN_9700363,CUST_16,UNKNOWN,Item_18_MILK,30.5,4.0,122.0,ERROR,Online,2022-08-05,False
+TXN_7509489,CUST_23,Computers and electric accessories,  Item_17_CEA  ,29.0,7.0,203.0,Credit Card,Online,2024-05-22,False
+TXN_3930213,CUST_22,Milk Products,ERROR,12.5,  3.0  ,37.5,Digital Wallet,In-store,  2024-12-11  ,False
+TXN_9680847,CUST_23,Electric household essentials,  Item_1_EHE  ,UNKNOWN,1.0,ERROR,Credit Card,In-store,ERROR,True
+TXN_8192943,CUST_22,ERROR,Item_24_BUT,39.5,1.0,39.5,Credit Card,In-store,2024-10-02,True
+TXN_8876899,CUST_22,Butchers,Item_17_BUT,29.0,UNKNOWN,87.0,Credit Card,Online,2022-09-05,False
+TXN_1517466,CUST_23,  Computers and electric accessories  ,Item_16_CEA,27.5,5.0,137.5,Credit Card,In-store,UNKNOWN,False
+TXN_9403711,CUST_23,Furniture,UNKNOWN,41.0,9.0,369.0,Credit Card,Online,2022-08-21,False
+TXN_6239964,ERROR,Milk Products,Item_22_MILK,36.5,ERROR,109.5,Credit Card,In-store,2023-01-31,False
+TXN_3068745,CUST_23,Butchers,UNKNOWN,27.5,4.0,110.0,Digital Wallet,Online,2023-01-14,  True  
+TXN_7490771,CUST_22,UNKNOWN,Item_20_MILK,33.5,9.0,301.5,Credit Card,Online,2024-03-18,True
+TXN_7969117,CUST_16,Beverages,Item_22_BEV,36.5,6.0,219.0,Credit Card,In-store,2023-10-05,False
+TXN_9763916,CUST_22,Electric household essentials,  Item_12_EHE  ,21.5,1.0,21.5,Cash,Online,2024-07-26,False
+TXN_5746841,CUST_16,Butchers,Item_23_BUT,UNKNOWN,6.0,228.0,Credit Card,In-store,03/10/2024,ERROR
+TXN_2516384,CUST_16,Beverages,Item_8_BEV,15.5,7.0,108.5,Digital Wallet,Online,2024-12-26,ERROR
+TXN_4398240,CUST_23,ERROR,Item_5_EHE,  11.0  ,9.0,99.0,Digital Wallet,In-store,2023-03-04,False
+TXN_9885558,CUST_16,Patisserie,Item_7_PAT,  14.0  ,7.0,98.0,Digital Wallet,In-store,2023-03-15,True
+TXN_8842777,  CUST_23  ,Patisserie,Item_13_PAT,23.0,7.0,  161.0  ,Cash,In-store,2024-11-08,False
+TXN_2504304,CUST_16,  Beverages  ,  Item_17_BEV  ,29.0,10.0,290.0,  Cash  ,In-store,19/04/2024,True
+TXN_5936172,CUST_22,Food,Item_14_FOOD,24.5,UNKNOWN,73.5,Digital Wallet,Online,2025-01-13,False
+TXN_1385062,CUST_16,Food,Item_18_FOOD,ERROR,  10.0  ,305.0,Credit Card,Online,2022-07-02,  False  
+TXN_7127612,CUST_22,Milk Products,  Item_1_MILK  ,5.0,9.0,45.0,Cash,In-store,2022-04-25,True
+TXN_9256493,CUST_22,Milk Products,Item_13_MILK,23.0,2.0,ERROR,Cash,In-store,2024-05-17,False
+TXN_3712938,CUST_23,  Computers and electric accessories  ,  Item_19_CEA  ,32.0,4.0,128.0,Digital Wallet,In-store,11/06/2024,False
+TXN_3557485,  CUST_22  ,Electric household essentials,Item_8_EHE,15.5,1.0,15.5,Credit Card,Online,01/07/2024,False
+TXN_1788104,CUST_22,Furniture,Item_15_FUR,26.0,8.0,208.0,Digital Wallet,Online,2024-11-18,False
+TXN_8983531,CUST_16,UNKNOWN,Item_5_FUR,11.0,1.0,11.0,UNKNOWN,In-store,2023-03-09,True
+TXN_4452311,CUST_23,ERROR,Item_11_BEV,20.0,8.0,160.0,Credit Card,Online,2022-12-10,True
+TXN_9136172,ERROR,Milk Products,Item_11_MILK,20.0,7.0,140.0,  Credit Card  ,Online,  2024-05-27  ,True
+TXN_8836103,CUST_23,Electric household essentials,Item_14_EHE,24.5,5.0,122.5,Credit Card,In-store,2023-07-17,True
+TXN_9533237,  CUST_23  ,Computers and electric accessories,Item_23_CEA,38.0,1.0,38.0,Cash,In-store,2024-03-18,  False  
+TXN_7224309,ERROR,Electric household essentials,Item_18_EHE,30.5,7.0,213.5,Digital Wallet,Online,2024-05-22,True
+TXN_7797020,CUST_22,Milk Products,Item_22_MILK,UNKNOWN,6.0,  219.0  ,Cash,Online,03/09/2024,True
+TXN_7424367,CUST_22,Patisserie,Item_23_PAT,38.0,5.0,190.0,Credit Card,  In-store  ,2022-03-18,False
+TXN_2527115,ERROR,Beverages,Item_2_BEV,6.5,10.0,65.0,  Digital Wallet  ,Online,2024-06-15,False
+TXN_9342543,UNKNOWN,Patisserie,Item_24_PAT,UNKNOWN,8.0,316.0,Digital Wallet,In-store,2023-03-20,True
+TXN_1405939,CUST_22,  Beverages  ,Item_3_BEV,8.0,7.0,56.0,Digital Wallet,In-store,02/04/2022,False
+TXN_5358578,CUST_16,Milk Products,Item_13_MILK,23.0,10.0,230.0,Credit Card,In-store,16/02/2023,  False  
+TXN_2216540,CUST_16,Electric household essentials,Item_23_EHE,  38.0  ,10.0,380.0,Cash,Online,2024-06-01,False
+TXN_8932922,CUST_23,Patisserie,Item_12_PAT,21.5,ERROR,215.0,Digital Wallet,Online,02/09/2022,False
+TXN_5069841,CUST_16,Electric household essentials,UNKNOWN,15.5,7.0,108.5,Cash,Online,2022-03-12,True
+TXN_1608080,CUST_23,ERROR,Item_2_BUT,6.5,2.0,13.0,Credit Card,In-store,2023-05-01,False
+TXN_6319342,CUST_23,  Patisserie  ,Item_8_PAT,15.5,4.0,62.0,Credit Card,Online,21/10/2022,True
+TXN_3636944,CUST_22,Butchers,Item_15_BUT,26.0,4.0,104.0,Digital Wallet,Online,  2024-10-29  ,True
+TXN_8566128,CUST_22,  Patisserie  ,Item_15_PAT,  26.0  ,6.0,156.0,  Cash  ,In-store,2024-02-02,True
+TXN_4606507,CUST_22,Butchers,Item_12_BUT,21.5,3.0,UNKNOWN,Cash,In-store,UNKNOWN,True
+TXN_9493723,  CUST_22  ,Butchers,Item_22_BUT,36.5,4.0,146.0,  Credit Card  ,In-store,ERROR,True
+TXN_9701250,CUST_22,ERROR,Item_25_BUT,41.0,5.0,205.0,Credit Card,ERROR,08/04/2022,False
+TXN_6092112,CUST_23,Butchers,Item_8_BUT,15.5,UNKNOWN,77.5,Digital Wallet,Online,2024-01-09,False
+TXN_7588153,CUST_16,Electric household essentials,Item_20_EHE,33.5,10.0,335.0,Digital Wallet,Online,2022-03-24,True
+TXN_1558304,CUST_22,Milk Products,Item_11_MILK,20.0,8.0,ERROR,Credit Card,Online,2024-03-10,False
+TXN_6207746,CUST_23,Patisserie,Item_12_PAT,ERROR,7.0,150.5,Cash,In-store,2024-03-15,  True  
+TXN_2122383,CUST_23,ERROR,Item_14_PAT,24.5,8.0,196.0,Digital Wallet,In-store,07/10/2023,False
+TXN_5801836,CUST_23,Computers and electric accessories,  Item_12_CEA  ,UNKNOWN,8.0,172.0,Credit Card,In-store,2022-10-13,ERROR
+TXN_3475563,CUST_16,Beverages,Item_2_BEV,6.5,5.0,32.5,Cash,In-store,2024-08-09,False
+TXN_6615723,CUST_22,UNKNOWN,Item_6_MILK,12.5,8.0,100.0,Digital Wallet,Online,27/02/2022,  False  
+TXN_2321189,CUST_16,Butchers,Item_22_BUT,36.5,ERROR,ERROR,UNKNOWN,In-store,2023-09-21,True
+TXN_4656191,CUST_22,Food,Item_22_FOOD,  36.5  ,7.0,255.5,Cash,  Online  ,06/01/2025,False
+TXN_2070726,CUST_22,Milk Products,Item_6_MILK,12.5,5.0,  62.5  ,Digital Wallet,In-store,2022-01-01,False
+TXN_3671598,CUST_23,Food,Item_9_FOOD,17.0,  4.0  ,68.0,Digital Wallet,Online,UNKNOWN,True
+TXN_4975949,CUST_23,Patisserie,Item_16_PAT,27.5,3.0,  82.5  ,  Cash  ,Online,2022-03-10,True
+TXN_9205907,CUST_23,Milk Products,Item_23_MILK,38.0,7.0,266.0,Credit Card,In-store,11/11/2022,True
+TXN_9532162,  CUST_16  ,Beverages,Item_16_BEV,27.5,1.0,27.5,Credit Card,In-store,23/09/2023,False
+TXN_6934967,CUST_23,Computers and electric accessories,  Item_24_CEA  ,39.5,8.0,  316.0  ,Cash,In-store,2022-12-17,False
+TXN_3138109,CUST_23,Butchers,Item_6_BUT,12.5,10.0,125.0,Credit Card,Online,08/03/2024,True
+TXN_5152688,  CUST_16  ,Patisserie,Item_4_PAT,ERROR,3.0,28.5,Credit Card,In-store,2024-01-09,False
+TXN_4425516,CUST_23,Computers and electric accessories,Item_17_CEA,29.0,9.0,261.0,Digital Wallet,Online,21/06/2022,True
+TXN_6734375,  CUST_23  ,Electric household essentials,Item_11_EHE,20.0,  8.0  ,UNKNOWN,Credit Card,In-store,2023-08-18,False
+TXN_2940238,CUST_16,Electric household essentials,Item_2_EHE,UNKNOWN,2.0,13.0,Credit Card,Online,UNKNOWN,False
+TXN_9870030,  CUST_23  ,Milk Products,Item_11_MILK,20.0,  4.0  ,80.0,Digital Wallet,ERROR,2022-08-02,False
+TXN_5702698,CUST_16,Butchers,  Item_9_BUT  ,17.0,8.0,136.0,Cash,UNKNOWN,ERROR,True
+TXN_4098880,CUST_16,Food,Item_22_FOOD,36.5,UNKNOWN,146.0,Credit Card,UNKNOWN,2022-11-08,ERROR
+TXN_5526147,CUST_16,Beverages,ERROR,  33.5  ,10.0,335.0,  Digital Wallet  ,In-store,21/07/2024,True
+TXN_3294760,CUST_23,Beverages,Item_9_BEV,17.0,7.0,119.0,Cash,Online,2022-02-16,False
+TXN_7755695,CUST_22,Furniture,Item_1_FUR,5.0,7.0,35.0,UNKNOWN,In-store,2022-03-07,ERROR
+TXN_4641713,CUST_22,Beverages,UNKNOWN,36.5,1.0,36.5,Credit Card,In-store,2023-12-28,False
+TXN_3147712,CUST_23,Patisserie,UNKNOWN,24.5,ERROR,ERROR,Digital Wallet,Online,28/05/2022,False
+TXN_6661813,CUST_16,Milk Products,Item_7_MILK,14.0,9.0,126.0,UNKNOWN,  Online  ,UNKNOWN,ERROR
+TXN_8575100,CUST_16,Furniture,Item_2_FUR,ERROR,10.0,UNKNOWN,Cash,In-store,2024-04-21,False
+TXN_7936044,CUST_16,Computers and electric accessories,Item_13_CEA,23.0,5.0,115.0,ERROR,Online,2023-01-05,False
+TXN_3617341,  CUST_16  ,Furniture,Item_7_FUR,ERROR,7.0,98.0,Cash,Online,2022-05-05,False
+TXN_3206633,CUST_16,Computers and electric accessories,UNKNOWN,6.5,  2.0  ,13.0,Digital Wallet,  Online  ,2023-10-14,False
+TXN_8943264,CUST_22,ERROR,ERROR,17.0,2.0,34.0,  Digital Wallet  ,Online,2023-02-28,UNKNOWN
+TXN_7480606,CUST_23,Computers and electric accessories,Item_23_CEA,38.0,2.0,  76.0  ,  Digital Wallet  ,In-store,2022-05-09,False
+TXN_8912253,CUST_22,Computers and electric accessories,Item_21_CEA,35.0,  10.0  ,350.0,Credit Card,Online,2022-12-11,False
+TXN_2167451,CUST_23,Milk Products,Item_18_MILK,30.5,2.0,61.0,Credit Card,In-store,10/11/2023,False
+TXN_4882373,  CUST_22  ,Milk Products,Item_22_MILK,36.5,2.0,73.0,  Credit Card  ,In-store,UNKNOWN,True
+TXN_4527650,CUST_23,Computers and electric accessories,ERROR,ERROR,1.0,35.0,Credit Card,In-store,14/04/2022,False
+TXN_3228673,  CUST_16  ,Electric household essentials,Item_20_EHE,33.5,8.0,  268.0  ,Credit Card,In-store,2025-01-04,False
+TXN_3689994,CUST_23,ERROR,  Item_4_MILK  ,9.5,1.0,9.5,Digital Wallet,In-store,23/07/2022,False
+TXN_3409900,  CUST_23  ,Electric household essentials,Item_23_EHE,38.0,  1.0  ,ERROR,Digital Wallet,In-store,2023-10-08,True
+TXN_7535754,CUST_23,  Computers and electric accessories  ,Item_20_CEA,ERROR,4.0,134.0,Digital Wallet,In-store,2023-06-20,  True  
+TXN_5989344,CUST_16,Patisserie,Item_14_PAT,24.5,9.0,220.5,ERROR,In-store,2024-06-13,True
+TXN_4379015,CUST_23,Computers and electric accessories,Item_8_CEA,15.5,6.0,93.0,Credit Card,Online,  2022-10-11  ,False
+TXN_3246191,CUST_22,Milk Products,Item_1_MILK,ERROR,6.0,UNKNOWN,Credit Card,Online,19/02/2022,False
+TXN_4500615,CUST_22,Food,Item_12_FOOD,21.5,6.0,129.0,Cash,Online,2023-03-03,False
+TXN_7497608,  CUST_16  ,Butchers,Item_12_BUT,21.5,6.0,129.0,Digital Wallet,In-store,26/09/2022,False
+TXN_6492305,CUST_23,Electric household essentials,Item_22_EHE,36.5,10.0,365.0,Cash,Online,UNKNOWN,  True  
+TXN_6816540,CUST_23,Food,Item_14_FOOD,24.5,9.0,  220.5  ,Digital Wallet,Online,2024-06-22,  True  
+TXN_4677874,UNKNOWN,Milk Products,UNKNOWN,15.5,4.0,62.0,  Digital Wallet  ,In-store,2022-11-25,True
+TXN_1675317,CUST_16,Patisserie,Item_12_PAT,21.5,5.0,107.5,Credit Card,Online,2023-06-14,True
+TXN_7340887,CUST_22,Computers and electric accessories,Item_12_CEA,21.5,2.0,43.0,Cash,Online,2024-06-01,True
+TXN_1588521,CUST_23,Patisserie,  Item_12_PAT  ,21.5,3.0,  64.5  ,Cash,Online,2023-07-09,False
+TXN_3760555,CUST_16,Furniture,Item_11_FUR,20.0,2.0,40.0,Cash,In-store,2022-07-12,True
+TXN_6551677,CUST_23,Computers and electric accessories,Item_15_CEA,26.0,9.0,234.0,  Digital Wallet  ,Online,UNKNOWN,True
+TXN_4480140,ERROR,Milk Products,Item_7_MILK,  14.0  ,7.0,98.0,Credit Card,In-store,2024-03-23,False
+TXN_1453676,CUST_16,Computers and electric accessories,Item_6_CEA,12.5,8.0,100.0,Digital Wallet,In-store,2024-12-27,True
+TXN_7763038,  CUST_23  ,UNKNOWN,Item_7_CEA,14.0,4.0,56.0,  Digital Wallet  ,Online,2024-03-26,False
+TXN_5395023,ERROR,ERROR,Item_1_EHE,5.0,9.0,45.0,Cash,In-store,03/09/2024,False
+TXN_8750712,CUST_22,Computers and electric accessories,Item_21_CEA,ERROR,9.0,315.0,Credit Card,  In-store  ,10/01/2025,ERROR
+TXN_5187952,CUST_22,Beverages,Item_12_BEV,UNKNOWN,8.0,ERROR,Credit Card,UNKNOWN,2024-10-12,False
+TXN_3395055,UNKNOWN,Food,  Item_10_FOOD  ,18.5,7.0,129.5,Cash,In-store,2022-04-13,True
+TXN_5151843,CUST_16,  Furniture  ,UNKNOWN,32.0,UNKNOWN,64.0,Cash,Online,2023-02-09,True
+TXN_2006169,ERROR,Beverages,Item_1_BEV,5.0,1.0,5.0,Digital Wallet,Online,09/09/2024,True
+TXN_5268986,CUST_22,Furniture,Item_16_FUR,27.5,4.0,110.0,Digital Wallet,In-store,2023-07-16,UNKNOWN
+TXN_8628627,CUST_16,Electric household essentials,Item_19_EHE,32.0,9.0,288.0,UNKNOWN,Online,2023-01-18,False
+TXN_7654213,CUST_23,Patisserie,Item_11_PAT,20.0,10.0,200.0,Digital Wallet,Online,2024-05-29,UNKNOWN
+TXN_7808804,CUST_16,Butchers,Item_20_BUT,33.5,1.0,33.5,Cash,Online,2022-08-21,ERROR
+TXN_9479028,CUST_23,Patisserie,Item_21_PAT,35.0,5.0,175.0,Cash,In-store,20/01/2024,False
+TXN_7044302,CUST_16,Patisserie,Item_12_PAT,ERROR,ERROR,193.5,Cash,UNKNOWN,13/12/2022,True
+TXN_5941390,CUST_16,Computers and electric accessories,Item_13_CEA,23.0,8.0,184.0,Cash,Online,2024-09-07,ERROR
+TXN_1392572,CUST_23,Food,Item_11_FOOD,20.0,UNKNOWN,ERROR,UNKNOWN,  In-store  ,2024-12-10,True
+TXN_4192360,CUST_22,Milk Products,Item_14_MILK,ERROR,6.0,147.0,Digital Wallet,In-store,24/11/2022,True
+TXN_4832058,CUST_23,Computers and electric accessories,  Item_9_CEA  ,17.0,5.0,  85.0  ,Credit Card,Online,2023-07-05,False
+TXN_5409965,CUST_23,Food,Item_7_FOOD,14.0,7.0,98.0,Cash,In-store,2023-05-27,UNKNOWN
+TXN_4136457,CUST_22,Food,Item_4_FOOD,9.5,10.0,95.0,  Cash  ,Online,18/09/2022,False
+TXN_8184279,CUST_22,Food,Item_20_FOOD,33.5,  7.0  ,234.5,Credit Card,In-store,2022-10-02,ERROR
+TXN_2646671,CUST_23,Patisserie,Item_15_PAT,26.0,5.0,130.0,Credit Card,Online,UNKNOWN,True
+TXN_3379869,CUST_16,Beverages,Item_23_BEV,UNKNOWN,3.0,114.0,Cash,Online,2023-07-12,  True  
+TXN_9013941,CUST_22,Milk Products,Item_19_MILK,32.0,2.0,64.0,UNKNOWN,Online,2022-07-12,True
+TXN_8230124,CUST_23,  Electric household essentials  ,Item_2_EHE,6.5,4.0,26.0,Cash,In-store,  2023-09-26  ,False
+TXN_1673701,CUST_16,Furniture,Item_20_FUR,33.5,  2.0  ,67.0,Digital Wallet,In-store,ERROR,UNKNOWN
+TXN_9996492,CUST_22,Milk Products,Item_7_MILK,14.0,  8.0  ,112.0,Credit Card,Online,  2024-07-30  ,False
+TXN_9259125,CUST_22,Furniture,Item_24_FUR,39.5,7.0,276.5,Digital Wallet,In-store,2022-02-01,False
+TXN_1315418,CUST_16,Beverages,UNKNOWN,6.5,3.0,19.5,Cash,In-store,2022-08-29,False
+TXN_9741550,CUST_22,Butchers,Item_18_BUT,30.5,  2.0  ,61.0,Credit Card,Online,2024-09-05,True
+TXN_7548856,  CUST_23  ,ERROR,Item_12_BEV,21.5,3.0,64.5,UNKNOWN,Online,2024-06-16,False
+TXN_3620925,CUST_16,Electric household essentials,Item_25_EHE,41.0,3.0,123.0,Cash,Online,2022-04-22,False
+TXN_8746609,CUST_23,Computers and electric accessories,Item_1_CEA,5.0,  1.0  ,5.0,UNKNOWN,Online,2022-04-12,True
+TXN_7304271,CUST_16,Furniture,Item_11_FUR,20.0,8.0,160.0,Cash,In-store,02/05/2023,True
+TXN_4103847,CUST_22,Furniture,Item_2_FUR,  6.5  ,4.0,  26.0  ,ERROR,ERROR,09/03/2022,False
+TXN_3097234,ERROR,Computers and electric accessories,Item_22_CEA,36.5,6.0,219.0,UNKNOWN,Online,2023-01-14,True
+TXN_1112566,  CUST_22  ,Beverages,Item_17_BEV,29.0,2.0,58.0,UNKNOWN,ERROR,2022-07-19,False
+TXN_1701445,CUST_22,Butchers,Item_16_BUT,27.5,5.0,137.5,Credit Card,In-store,2022-05-26,ERROR
+TXN_9715411,CUST_22,Butchers,Item_24_BUT,UNKNOWN,9.0,355.5,Cash,Online,ERROR,True
+TXN_3019783,CUST_16,Electric household essentials,Item_2_EHE,6.5,  4.0  ,26.0,  Cash  ,In-store,16/02/2024,ERROR
+TXN_1705335,CUST_23,ERROR,Item_11_EHE,  20.0  ,10.0,200.0,Cash,In-store,2024-05-07,  False  
+TXN_7688189,CUST_23,Butchers,Item_1_BUT,5.0,2.0,UNKNOWN,Cash,In-store,02/01/2022,False
+TXN_1999133,CUST_23,ERROR,Item_4_MILK,UNKNOWN,8.0,76.0,Cash,ERROR,21/11/2022,False
+TXN_4601804,CUST_23,Electric household essentials,Item_7_EHE,14.0,5.0,UNKNOWN,Credit Card,Online,2023-08-11,True
+TXN_4145989,CUST_16,Food,ERROR,21.5,8.0,  172.0  ,Digital Wallet,In-store,28/12/2022,True
+TXN_3409198,CUST_16,UNKNOWN,Item_12_BEV,  21.5  ,1.0,ERROR,  Credit Card  ,In-store,20/12/2022,False
+TXN_1358906,CUST_16,Beverages,Item_15_BEV,26.0,10.0,260.0,  Digital Wallet  ,Online,2024-02-28,False
+TXN_4837535,CUST_16,Butchers,Item_21_BUT,35.0,8.0,280.0,Cash,Online,2025-01-16,UNKNOWN
+TXN_1691068,CUST_23,Patisserie,Item_2_PAT,6.5,9.0,58.5,Cash,In-store,11/08/2022,False
+TXN_3994212,CUST_16,Furniture,Item_2_FUR,  6.5  ,ERROR,32.5,Cash,In-store,2022-08-06,  True  
+TXN_4771635,CUST_22,Milk Products,Item_20_MILK,33.5,7.0,234.5,Credit Card,Online,2024-02-22,True
+TXN_3823879,CUST_22,Food,Item_9_FOOD,17.0,10.0,ERROR,UNKNOWN,Online,2022-06-03,True
+TXN_1434766,CUST_22,Furniture,UNKNOWN,11.0,ERROR,33.0,Cash,Online,2022-07-14,False
+TXN_5239775,CUST_23,  Electric household essentials  ,Item_12_EHE,21.5,2.0,ERROR,  Cash  ,UNKNOWN,2024-06-22,False
+TXN_8053327,CUST_23,Food,Item_14_FOOD,24.5,7.0,  171.5  ,Credit Card,In-store,ERROR,True
+TXN_1050160,CUST_23,Milk Products,Item_13_MILK,23.0,6.0,138.0,Credit Card,Online,2023-11-06,ERROR
+TXN_1481062,UNKNOWN,Beverages,Item_20_BEV,33.5,4.0,134.0,  Credit Card  ,Online,2023-05-22,True
+TXN_7107246,CUST_22,Patisserie,Item_7_PAT,14.0,6.0,  84.0  ,Credit Card,Online,2022-05-20,True
+TXN_7926031,UNKNOWN,Electric household essentials,Item_25_EHE,UNKNOWN,6.0,ERROR,Credit Card,Online,2024-07-16,True
+TXN_1133322,CUST_16,Beverages,Item_1_BEV,ERROR,  10.0  ,50.0,Credit Card,  Online  ,UNKNOWN,False
+TXN_3677192,CUST_23,Butchers,Item_12_BUT,21.5,7.0,150.5,Credit Card,Online,2024-02-26,False
+TXN_8905031,CUST_22,Milk Products,Item_17_MILK,29.0,ERROR,29.0,Digital Wallet,ERROR,10/09/2023,True
+TXN_9319671,CUST_22,Beverages,Item_16_BEV,27.5,4.0,110.0,Cash,In-store,2022-02-18,True
+TXN_7426761,CUST_16,Food,Item_6_FOOD,12.5,8.0,100.0,Credit Card,Online,2022-08-08,False
+TXN_7136333,CUST_16,Furniture,Item_4_FUR,9.5,ERROR,95.0,Credit Card,In-store,2024-02-25,True
+TXN_5510271,CUST_23,Furniture,Item_8_FUR,ERROR,4.0,ERROR,ERROR,  Online  ,2024-05-28,  True  
+TXN_4908056,CUST_16,  Beverages  ,Item_17_BEV,29.0,5.0,145.0,Digital Wallet,  Online  ,UNKNOWN,True
+TXN_9612339,  CUST_16  ,Butchers,Item_20_BUT,33.5,1.0,  33.5  ,UNKNOWN,In-store,08/08/2024,False
+TXN_2542482,CUST_16,Beverages,Item_19_BEV,32.0,6.0,192.0,Credit Card,  In-store  ,2022-11-04,False
+TXN_4287831,CUST_22,Computers and electric accessories,Item_9_CEA,17.0,5.0,85.0,Digital Wallet,Online,2024-08-17,False
+TXN_8295967,CUST_22,Computers and electric accessories,Item_9_CEA,UNKNOWN,7.0,119.0,Digital Wallet,Online,2024-01-24,False
+TXN_9412012,CUST_22,Computers and electric accessories,Item_12_CEA,21.5,7.0,150.5,Cash,  Online  ,12/01/2022,False
+TXN_3416162,UNKNOWN,Computers and electric accessories,Item_2_CEA,  6.5  ,5.0,32.5,Digital Wallet,In-store,15/01/2025,False
+TXN_7720299,CUST_22,Furniture,Item_24_FUR,  39.5  ,3.0,118.5,Credit Card,UNKNOWN,2024-10-29,False
+TXN_8223724,CUST_16,Beverages,Item_23_BEV,38.0,10.0,380.0,  Credit Card  ,In-store,2023-04-30,UNKNOWN
+TXN_5270554,CUST_16,Electric household essentials,Item_18_EHE,30.5,2.0,  61.0  ,Cash,In-store,2023-08-29,False
+TXN_2074223,CUST_16,Beverages,Item_1_BEV,  5.0  ,5.0,25.0,UNKNOWN,In-store,2023-09-15,False
+TXN_2328826,CUST_22,Furniture,Item_7_FUR,14.0,9.0,126.0,Digital Wallet,In-store,15/08/2024,True
+TXN_6947858,CUST_22,Beverages,UNKNOWN,UNKNOWN,10.0,65.0,Digital Wallet,Online,24/10/2023,True
+TXN_8741487,CUST_23,Patisserie,Item_14_PAT,24.5,  7.0  ,171.5,  Cash  ,  Online  ,2022-04-10,True
+TXN_2062102,CUST_23,UNKNOWN,Item_23_BUT,38.0,10.0,380.0,UNKNOWN,In-store,2024-04-09,True
+TXN_2730739,CUST_22,Furniture,Item_21_FUR,35.0,ERROR,280.0,Digital Wallet,In-store,2022-02-12,ERROR
+TXN_7180483,CUST_23,Butchers,Item_3_BUT,8.0,3.0,24.0,Cash,Online,2023-01-17,False
+TXN_1365343,CUST_16,UNKNOWN,Item_15_FOOD,26.0,10.0,260.0,Digital Wallet,Online,ERROR,True
+TXN_9601795,UNKNOWN,UNKNOWN,Item_12_BEV,21.5,4.0,86.0,Credit Card,Online,  2024-11-25  ,False
+TXN_8559920,CUST_23,  Food  ,ERROR,23.0,8.0,184.0,  Digital Wallet  ,Online,2023-07-26,True
+TXN_1058677,  CUST_22  ,UNKNOWN,Item_14_CEA,24.5,ERROR,196.0,Cash,Online,2024-04-24,True
+TXN_9572486,CUST_16,Food,Item_13_FOOD,ERROR,10.0,230.0,Cash,In-store,10/07/2022,False
+TXN_1042850,ERROR,Beverages,  Item_9_BEV  ,17.0,2.0,34.0,Cash,Online,2024-10-19,True
+TXN_3364617,CUST_22,Furniture,Item_11_FUR,20.0,2.0,40.0,Cash,  In-store  ,06/05/2024,False
+TXN_4142861,ERROR,Milk Products,Item_8_MILK,15.5,2.0,31.0,Digital Wallet,In-store,2024-01-28,True
+TXN_3410016,CUST_16,Food,Item_1_FOOD,UNKNOWN,4.0,20.0,Digital Wallet,Online,19/05/2022,ERROR
+TXN_7222682,UNKNOWN,Butchers,ERROR,27.5,6.0,165.0,Credit Card,Online,2022-03-24,  False  
+TXN_4456347,CUST_16,UNKNOWN,Item_25_EHE,  41.0  ,10.0,ERROR,Cash,  Online  ,11/09/2022,  True  
+TXN_3281468,CUST_22,Patisserie,Item_15_PAT,26.0,  1.0  ,  26.0  ,Digital Wallet,Online,23/06/2024,ERROR
+TXN_1373042,CUST_22,Electric household essentials,Item_22_EHE,  36.5  ,4.0,146.0,Cash,Online,2023-12-11,True
+TXN_8380333,CUST_23,Beverages,Item_6_BEV,12.5,ERROR,75.0,Cash,In-store,2022-02-05,False
+TXN_9109677,CUST_16,Butchers,UNKNOWN,36.5,9.0,328.5,Credit Card,In-store,2023-04-22,  True  
+TXN_2983912,CUST_23,Beverages,Item_7_BEV,14.0,5.0,70.0,Cash,In-store,2024-06-22,True
+TXN_3414846,CUST_23,Electric household essentials,UNKNOWN,23.0,  10.0  ,UNKNOWN,Cash,In-store,2022-11-24,False
+TXN_2329426,CUST_22,Electric household essentials,Item_20_EHE,33.5,UNKNOWN,301.5,ERROR,Online,2024-04-29,True
+TXN_7672104,CUST_22,UNKNOWN,UNKNOWN,6.5,3.0,19.5,Digital Wallet,In-store,2024-06-09,False
+TXN_5646436,CUST_16,Butchers,Item_15_BUT,26.0,  2.0  ,52.0,Credit Card,In-store,17/01/2023,True
+TXN_3070207,CUST_22,Beverages,Item_8_BEV,15.5,10.0,ERROR,UNKNOWN,In-store,2022-09-06,True
+TXN_8313082,CUST_22,Computers and electric accessories,Item_5_CEA,11.0,  5.0  ,55.0,ERROR,In-store,ERROR,False
+TXN_6086262,CUST_22,ERROR,Item_8_BEV,  15.5  ,3.0,46.5,Cash,Online,11/11/2022,False
+TXN_5683189,CUST_23,Beverages,Item_20_BEV,33.5,4.0,134.0,Digital Wallet,Online,2024-10-05,  True  
+TXN_9283748,CUST_16,  Patisserie  ,UNKNOWN,27.5,6.0,165.0,Cash,In-store,01/06/2023,False
+TXN_1076574,CUST_16,Computers and electric accessories,Item_5_CEA,11.0,8.0,  88.0  ,Cash,In-store,2024-09-19,False
+TXN_1744774,CUST_22,Milk Products,Item_18_MILK,30.5,8.0,244.0,Digital Wallet,Online,2022-05-19,True
+TXN_6360170,  CUST_22  ,  Furniture  ,Item_5_FUR,ERROR,2.0,22.0,Credit Card,In-store,2024-06-13,  True  
+TXN_2505439,CUST_16,Electric household essentials,Item_20_EHE,ERROR,10.0,335.0,Digital Wallet,Online,2023-12-09,UNKNOWN
+TXN_1190560,CUST_16,UNKNOWN,Item_20_FUR,33.5,8.0,268.0,Cash,In-store,31/01/2023,False
+TXN_5661146,CUST_22,Furniture,Item_6_FUR,12.5,1.0,12.5,  Credit Card  ,  Online  ,16/05/2022,False
+TXN_8520280,CUST_23,Patisserie,Item_23_PAT,  38.0  ,1.0,38.0,Digital Wallet,In-store,25/01/2023,True
+TXN_2225065,CUST_16,Food,Item_22_FOOD,UNKNOWN,7.0,255.5,Digital Wallet,In-store,2024-01-16,True
+TXN_8512354,CUST_23,Milk Products,UNKNOWN,36.5,3.0,109.5,Digital Wallet,In-store,04/12/2023,False
+TXN_5233832,CUST_23,ERROR,Item_24_BUT,39.5,6.0,237.0,Cash,Online,ERROR,False
+TXN_3476954,CUST_23,  Butchers  ,Item_5_BUT,11.0,6.0,66.0,  Credit Card  ,In-store,03/05/2024,True
+TXN_5528637,CUST_22,Patisserie,Item_20_PAT,  33.5  ,10.0,ERROR,Cash,ERROR,2023-02-22,False
+TXN_8562933,CUST_22,  Beverages  ,Item_14_BEV,24.5,8.0,196.0,UNKNOWN,Online,UNKNOWN,True
+TXN_7695762,CUST_22,Beverages,  Item_3_BEV  ,8.0,10.0,80.0,Cash,Online,2022-06-15,False
+TXN_6451411,CUST_22,Milk Products,Item_2_MILK,  6.5  ,6.0,ERROR,Credit Card,  In-store  ,2023-12-31,False
+TXN_8810408,CUST_16,Patisserie,Item_12_PAT,21.5,7.0,150.5,Credit Card,UNKNOWN,UNKNOWN,ERROR
+TXN_2881650,  CUST_22  ,Computers and electric accessories,Item_19_CEA,32.0,3.0,96.0,Credit Card,  Online  ,2022-03-27,True
+TXN_7836176,ERROR,Furniture,Item_25_FUR,41.0,5.0,205.0,ERROR,In-store,2023-09-21,  True  
+TXN_2573095,CUST_23,Computers and electric accessories,Item_19_CEA,32.0,4.0,128.0,Cash,In-store,2023-11-18,False
+TXN_2458089,CUST_16,  Butchers  ,Item_5_BUT,11.0,8.0,88.0,  Credit Card  ,In-store,2023-10-23,False
+TXN_5401881,CUST_22,Beverages,Item_10_BEV,18.5,4.0,ERROR,UNKNOWN,In-store,13/06/2022,False
+TXN_6323263,CUST_22,Milk Products,Item_13_MILK,  23.0  ,10.0,230.0,UNKNOWN,In-store,2024-09-01,False
+TXN_8015772,CUST_23,Patisserie,Item_11_PAT,20.0,2.0,40.0,Cash,In-store,2025-01-08,ERROR
+TXN_2569890,CUST_22,Electric household essentials,Item_13_EHE,23.0,8.0,184.0,Digital Wallet,Online,2024-09-19,False
+TXN_3231808,CUST_22,Butchers,Item_18_BUT,30.5,9.0,274.5,Digital Wallet,In-store,2024-02-16,True
+TXN_9621491,CUST_16,  Electric household essentials  ,Item_21_EHE,35.0,3.0,105.0,ERROR,  Online  ,2023-02-19,False
+TXN_2991837,CUST_22,Beverages,Item_8_BEV,15.5,7.0,108.5,UNKNOWN,In-store,2024-05-31,True
+TXN_2510100,CUST_22,ERROR,Item_20_FOOD,33.5,1.0,33.5,Cash,ERROR,2022-09-04,True
+TXN_4356714,CUST_23,Computers and electric accessories,UNKNOWN,12.5,UNKNOWN,100.0,Cash,Online,24/11/2023,True
+TXN_9489720,CUST_23,ERROR,Item_7_MILK,14.0,UNKNOWN,ERROR,Digital Wallet,Online,01/04/2023,True
+TXN_4299995,CUST_22,Furniture,Item_5_FUR,11.0,8.0,88.0,ERROR,In-store,ERROR,True
+TXN_7107517,CUST_16,Butchers,Item_12_BUT,  21.5  ,9.0,193.5,Digital Wallet,UNKNOWN,2024-01-19,True
+TXN_7017227,CUST_23,Butchers,  Item_19_BUT  ,32.0,10.0,320.0,Cash,In-store,ERROR,  False  
+TXN_7682765,UNKNOWN,Electric household essentials,Item_15_EHE,UNKNOWN,3.0,78.0,  Cash  ,Online,2023-07-29,True
+TXN_7382906,CUST_16,Beverages,Item_16_BEV,27.5,8.0,220.0,Cash,In-store,07/12/2024,False
+TXN_7455673,CUST_22,Butchers,Item_6_BUT,12.5,UNKNOWN,25.0,Cash,Online,2023-07-10,True
+TXN_6362597,CUST_22,Computers and electric accessories,Item_15_CEA,26.0,2.0,52.0,Credit Card,In-store,2023-02-05,True
+TXN_6886294,CUST_16,Milk Products,Item_16_MILK,27.5,3.0,82.5,Digital Wallet,Online,2023-10-30,True
+TXN_7280884,CUST_16,Furniture,UNKNOWN,33.5,10.0,UNKNOWN,Cash,Online,2024-04-09,False
+TXN_5761267,CUST_22,Computers and electric accessories,ERROR,38.0,7.0,266.0,ERROR,In-store,2022-02-28,True
+TXN_6292001,UNKNOWN,Food,Item_10_FOOD,18.5,5.0,UNKNOWN,Credit Card,In-store,2023-10-21,True
+TXN_9779183,  CUST_22  ,Furniture,Item_11_FUR,UNKNOWN,2.0,40.0,Credit Card,ERROR,2023-08-10,True
+TXN_6452259,CUST_22,UNKNOWN,Item_16_BEV,27.5,4.0,ERROR,Cash,In-store,25/04/2023,  True  
+TXN_1012276,CUST_16,Food,UNKNOWN,35.0,9.0,315.0,  Cash  ,In-store,2024-11-14,True
+TXN_8971441,CUST_23,Furniture,Item_5_FUR,11.0,2.0,22.0,UNKNOWN,In-store,2024-11-27,True
+TXN_7101949,CUST_22,Butchers,Item_14_BUT,24.5,7.0,171.5,Credit Card,  Online  ,12/05/2024,  True  
+TXN_2541183,CUST_16,  Patisserie  ,Item_12_PAT,21.5,5.0,107.5,Cash,In-store,2024-07-20,True
+TXN_3644047,CUST_22,Furniture,Item_19_FUR,32.0,3.0,96.0,Digital Wallet,  Online  ,05/07/2022,False
+TXN_6113342,CUST_23,Beverages,Item_1_BEV,5.0,9.0,45.0,  Cash  ,Online,2023-01-05,True
+TXN_1392412,CUST_23,Butchers,Item_16_BUT,27.5,7.0,192.5,  Credit Card  ,In-store,13/06/2022,True
+TXN_5217409,CUST_22,Milk Products,Item_25_MILK,41.0,1.0,41.0,Cash,In-store,2023-12-09,True
+TXN_5917033,CUST_23,Milk Products,Item_3_MILK,ERROR,1.0,8.0,ERROR,  In-store  ,2022-01-14,ERROR
+TXN_6984733,UNKNOWN,Furniture,  Item_25_FUR  ,41.0,1.0,41.0,Cash,Online,2023-06-09,False
+TXN_2622199,CUST_16,UNKNOWN,Item_7_FUR,UNKNOWN,4.0,56.0,Credit Card,In-store,UNKNOWN,False
+TXN_9508915,CUST_16,Computers and electric accessories,Item_20_CEA,33.5,6.0,201.0,Credit Card,In-store,07/06/2022,True
+TXN_1901951,CUST_23,Milk Products,Item_23_MILK,38.0,4.0,  152.0  ,Digital Wallet,In-store,2023-08-17,  True  
+TXN_2049292,CUST_23,Beverages,Item_9_BEV,17.0,9.0,153.0,Digital Wallet,  Online  ,UNKNOWN,False
+TXN_1056560,CUST_22,  Furniture  ,Item_6_FUR,12.5,6.0,  75.0  ,Cash,In-store,2024-03-06,True
+TXN_2245991,CUST_16,Electric household essentials,Item_1_EHE,5.0,7.0,  35.0  ,ERROR,In-store,2022-03-23,True
+TXN_2994824,CUST_16,Patisserie,Item_13_PAT,UNKNOWN,3.0,ERROR,Cash,In-store,13/12/2023,True
+TXN_7737340,CUST_22,Computers and electric accessories,Item_20_CEA,33.5,10.0,335.0,  Credit Card  ,Online,2024-07-31,True
+TXN_4902630,CUST_23,UNKNOWN,Item_6_EHE,12.5,8.0,100.0,Cash,In-store,2022-02-20,False
+TXN_4129849,  CUST_16  ,  Beverages  ,  Item_14_BEV  ,24.5,9.0,220.5,Cash,Online,2022-02-04,UNKNOWN
+TXN_7908356,  CUST_16  ,Butchers,ERROR,27.5,5.0,UNKNOWN,Credit Card,UNKNOWN,ERROR,False
+TXN_2179469,CUST_23,Patisserie,Item_17_PAT,29.0,5.0,145.0,Credit Card,In-store,01/12/2023,  False  
+TXN_9002809,CUST_23,UNKNOWN,Item_12_FOOD,21.5,7.0,  150.5  ,Digital Wallet,In-store,04/09/2023,True
+TXN_6279943,  CUST_23  ,Food,Item_18_FOOD,30.5,3.0,91.5,Credit Card,ERROR,10/06/2023,True
+TXN_7814324,CUST_23,ERROR,UNKNOWN,27.5,10.0,275.0,  Credit Card  ,In-store,UNKNOWN,True
+TXN_7435689,ERROR,Electric household essentials,Item_13_EHE,23.0,2.0,46.0,Cash,Online,16/11/2024,False
+TXN_7487176,CUST_23,Milk Products,Item_2_MILK,6.5,10.0,  65.0  ,  Credit Card  ,In-store,21/10/2022,  False  
+TXN_9483255,CUST_23,Electric household essentials,Item_17_EHE,29.0,9.0,  261.0  ,Credit Card,In-store,  2023-04-20  ,True
+TXN_6991067,CUST_16,Electric household essentials,  Item_19_EHE  ,32.0,  8.0  ,256.0,Cash,In-store,2023-01-23,False
+TXN_9298154,CUST_23,UNKNOWN,Item_20_PAT,ERROR,9.0,301.5,UNKNOWN,Online,2023-10-26,UNKNOWN
+TXN_3103409,CUST_16,Milk Products,Item_6_MILK,12.5,2.0,25.0,Digital Wallet,Online,28/12/2022,ERROR
+TXN_4274817,CUST_16,Beverages,Item_12_BEV,21.5,10.0,215.0,Cash,Online,2024-08-15,True
+TXN_5841884,  CUST_16  ,Milk Products,  Item_2_MILK  ,6.5,7.0,ERROR,Digital Wallet,Online,2024-04-13,True
+TXN_6742452,CUST_23,Butchers,Item_19_BUT,32.0,9.0,288.0,Credit Card,In-store,2024-09-30,False
+TXN_4580660,CUST_16,  Computers and electric accessories  ,Item_20_CEA,33.5,4.0,134.0,Cash,Online,06/07/2022,True
+TXN_8073705,CUST_16,ERROR,Item_8_PAT,UNKNOWN,9.0,139.5,Credit Card,Online,  2023-08-19  ,False
+TXN_4013276,CUST_22,Patisserie,  Item_16_PAT  ,27.5,1.0,27.5,UNKNOWN,Online,  2023-04-13  ,True
+TXN_3531848,CUST_23,Electric household essentials,ERROR,36.5,9.0,328.5,Credit Card,In-store,  2022-04-08  ,True
+TXN_3894563,CUST_23,Food,UNKNOWN,20.0,3.0,60.0,Digital Wallet,In-store,2024-12-05,True
+TXN_7595172,CUST_23,ERROR,Item_14_FOOD,24.5,4.0,98.0,Credit Card,Online,2024-06-01,True
+TXN_8642580,CUST_23,Butchers,Item_23_BUT,38.0,9.0,UNKNOWN,ERROR,In-store,2022-12-13,True
+TXN_1117354,CUST_22,Beverages,Item_2_BEV,6.5,4.0,26.0,Cash,Online,01/11/2024,True
+TXN_3178975,CUST_16,Food,  Item_3_FOOD  ,8.0,9.0,72.0,Credit Card,Online,2024-04-08,False
+TXN_2232426,CUST_22,Patisserie,Item_25_PAT,41.0,6.0,246.0,Cash,In-store,12/05/2022,  True  
+TXN_5292313,UNKNOWN,Butchers,Item_19_BUT,32.0,8.0,  256.0  ,Cash,Online,2023-11-26,True
+TXN_2767410,CUST_23,Food,Item_18_FOOD,  30.5  ,6.0,183.0,  Cash  ,Online,UNKNOWN,UNKNOWN
+TXN_3703564,CUST_22,Patisserie,Item_12_PAT,  21.5  ,10.0,215.0,Credit Card,In-store,18/02/2022,False
+TXN_3325191,CUST_22,Furniture,Item_6_FUR,12.5,  1.0  ,12.5,Digital Wallet,Online,20/09/2023,True
+TXN_4955717,CUST_16,UNKNOWN,Item_20_BEV,ERROR,5.0,167.5,Cash,In-store,2024-08-27,False
+TXN_8778726,CUST_22,Food,ERROR,24.5,3.0,73.5,ERROR,Online,2022-02-14,ERROR
+TXN_1914649,CUST_22,Furniture,Item_6_FUR,UNKNOWN,2.0,25.0,Digital Wallet,Online,  2023-11-03  ,True
+TXN_9252739,CUST_23,  Milk Products  ,Item_18_MILK,30.5,10.0,305.0,Digital Wallet,UNKNOWN,13/01/2023,ERROR
+TXN_9760364,CUST_16,Furniture,Item_5_FUR,11.0,ERROR,55.0,  Credit Card  ,Online,2022-01-26,True
+TXN_1990804,CUST_23,Food,Item_20_FOOD,33.5,9.0,301.5,ERROR,ERROR,2022-06-08,UNKNOWN
+TXN_6724745,CUST_16,Electric household essentials,Item_20_EHE,  33.5  ,9.0,301.5,Cash,ERROR,25/07/2022,False
+TXN_1102901,CUST_16,Patisserie,Item_14_PAT,24.5,10.0,245.0,Cash,Online,2022-03-17,  True  
+TXN_7437993,CUST_23,  Furniture  ,Item_24_FUR,39.5,1.0,39.5,Digital Wallet,In-store,2022-07-12,False
+TXN_1166621,CUST_23,Beverages,Item_22_BEV,  36.5  ,ERROR,219.0,Digital Wallet,  Online  ,2022-04-30,False
+TXN_5227674,CUST_23,Beverages,Item_12_BEV,21.5,10.0,215.0,Credit Card,ERROR,2022-07-27,False
+TXN_5105777,CUST_22,Butchers,Item_22_BUT,36.5,5.0,182.5,Credit Card,Online,2022-04-05,False
+TXN_3001024,CUST_16,Milk Products,Item_3_MILK,8.0,3.0,24.0,Digital Wallet,In-store,2022-07-04,True
+TXN_4031068,UNKNOWN,Electric household essentials,Item_22_EHE,UNKNOWN,9.0,328.5,Digital Wallet,ERROR,2022-01-31,False
+TXN_1483524,CUST_22,Electric household essentials,ERROR,20.0,4.0,80.0,Cash,ERROR,  2023-03-11  ,True
+TXN_1949980,  CUST_22  ,  Beverages  ,Item_17_BEV,UNKNOWN,3.0,87.0,Credit Card,UNKNOWN,2024-03-03,False
+TXN_2614296,CUST_22,Beverages,Item_24_BEV,39.5,6.0,  237.0  ,Cash,In-store,11/03/2024,ERROR
+TXN_6555696,CUST_23,Computers and electric accessories,Item_5_CEA,11.0,9.0,99.0,  Credit Card  ,In-store,  2022-05-27  ,False
+TXN_1842699,  CUST_16  ,Electric household essentials,Item_20_EHE,33.5,ERROR,100.5,  Digital Wallet  ,UNKNOWN,2022-06-04,  True  
+TXN_7997772,  CUST_16  ,Electric household essentials,Item_1_EHE,5.0,7.0,35.0,Digital Wallet,In-store,2023-03-09,False
+TXN_1731329,CUST_16,Computers and electric accessories,Item_12_CEA,ERROR,  2.0  ,43.0,Credit Card,In-store,2022-01-16,True
+TXN_8255668,CUST_22,Milk Products,Item_11_MILK,20.0,4.0,UNKNOWN,Digital Wallet,In-store,2024-09-07,True
+TXN_4444444,CUST_23,Computers and electric accessories,Item_16_CEA,27.5,1.0,27.5,Credit Card,In-store,2022-11-14,False
+TXN_9605931,CUST_16,Electric household essentials,Item_13_EHE,23.0,  9.0  ,207.0,Credit Card,Online,26/12/2022,False
+TXN_3826429,CUST_22,Electric household essentials,Item_6_EHE,12.5,9.0,112.5,Cash,ERROR,19/05/2024,False
+TXN_7575240,CUST_22,Butchers,Item_15_BUT,26.0,10.0,260.0,Digital Wallet,  In-store  ,2023-05-19,ERROR
+TXN_1794604,CUST_16,Milk Products,Item_3_MILK,8.0,1.0,8.0,UNKNOWN,In-store,03/07/2023,False
+TXN_3614090,CUST_23,Beverages,Item_21_BEV,35.0,7.0,245.0,Credit Card,UNKNOWN,2024-12-01,False
+TXN_5341621,CUST_16,Food,  Item_10_FOOD  ,18.5,4.0,UNKNOWN,ERROR,In-store,06/07/2022,False
+TXN_8510020,CUST_16,Computers and electric accessories,Item_12_CEA,21.5,7.0,150.5,Cash,In-store,2024-10-24,ERROR
+TXN_1197350,CUST_22,Butchers,Item_20_BUT,33.5,  1.0  ,ERROR,Digital Wallet,UNKNOWN,2024-06-10,True
+TXN_4400958,CUST_23,Milk Products,Item_24_MILK,ERROR,2.0,UNKNOWN,Digital Wallet,  Online  ,2022-07-08,  True  
+TXN_4492291,CUST_16,Food,Item_21_FOOD,35.0,5.0,175.0,Digital Wallet,  In-store  ,  2024-03-18  ,True
+TXN_6036315,CUST_23,Milk Products,Item_17_MILK,29.0,5.0,145.0,Credit Card,In-store,2022-06-10,False
+TXN_5536792,CUST_16,Computers and electric accessories,Item_18_CEA,30.5,10.0,305.0,Cash,In-store,2022-01-18,True
+TXN_1720595,CUST_23,Patisserie,Item_17_PAT,29.0,4.0,116.0,Digital Wallet,Online,ERROR,False
+TXN_1179909,  CUST_22  ,Beverages,  Item_12_BEV  ,21.5,7.0,150.5,Digital Wallet,Online,2023-05-21,False
+TXN_8351579,CUST_22,  Electric household essentials  ,Item_19_EHE,32.0,3.0,96.0,Digital Wallet,In-store,2024-01-11,False
+TXN_8171664,CUST_16,Butchers,  Item_13_BUT  ,  23.0  ,ERROR,138.0,Credit Card,Online,2022-12-03,False
+TXN_9943125,CUST_16,Computers and electric accessories,Item_23_CEA,38.0,9.0,342.0,Credit Card,In-store,2023-01-20,True
+TXN_7238799,CUST_23,Electric household essentials,Item_20_EHE,33.5,3.0,100.5,  Cash  ,In-store,2023-03-08,False
+TXN_8724290,CUST_23,  Food  ,Item_1_FOOD,5.0,  8.0  ,40.0,Cash,Online,2023-03-29,False
+TXN_1400912,CUST_16,Milk Products,Item_11_MILK,20.0,8.0,160.0,Digital Wallet,Online,2022-01-23,ERROR
+TXN_1736098,CUST_23,ERROR,Item_1_PAT,ERROR,ERROR,UNKNOWN,ERROR,  Online  ,2022-10-18,False
+TXN_8774399,CUST_23,Furniture,Item_25_FUR,ERROR,1.0,41.0,Credit Card,In-store,2022-01-24,False
+TXN_6685805,CUST_23,Beverages,Item_18_BEV,30.5,1.0,30.5,Digital Wallet,  Online  ,06/10/2023,UNKNOWN
+TXN_7689571,CUST_23,Food,Item_20_FOOD,33.5,ERROR,167.5,Digital Wallet,Online,2023-10-28,True
+TXN_3674047,CUST_23,ERROR,Item_1_FUR,5.0,  7.0  ,35.0,Cash,Online,2024-07-10,False
+TXN_2128173,CUST_22,Electric household essentials,Item_9_EHE,17.0,5.0,85.0,Credit Card,Online,  2022-09-17  ,False
+TXN_5197744,  CUST_16  ,Patisserie,  Item_12_PAT  ,21.5,1.0,21.5,Credit Card,In-store,2024-05-27,False
+TXN_7234463,CUST_23,Food,Item_17_FOOD,29.0,2.0,58.0,  Digital Wallet  ,Online,UNKNOWN,False
+TXN_5747087,CUST_23,Milk Products,Item_6_MILK,12.5,6.0,75.0,Cash,Online,2022-12-07,False
+TXN_7020380,UNKNOWN,Patisserie,Item_11_PAT,20.0,3.0,60.0,Credit Card,Online,ERROR,True
+TXN_4062533,CUST_22,Computers and electric accessories,  Item_19_CEA  ,32.0,6.0,192.0,Credit Card,In-store,2024-05-01,True
+TXN_9536103,CUST_23,Furniture,Item_2_FUR,6.5,10.0,65.0,UNKNOWN,In-store,2023-01-02,True
+TXN_7591250,  CUST_16  ,Milk Products,Item_8_MILK,  15.5  ,ERROR,62.0,Credit Card,In-store,2024-10-23,True
+TXN_3503821,CUST_23,Food,Item_12_FOOD,21.5,4.0,86.0,  Cash  ,In-store,10/08/2023,True
+TXN_3653878,CUST_23,Butchers,Item_14_BUT,24.5,6.0,147.0,Cash,In-store,12/11/2022,True
+TXN_8737799,CUST_16,  Food  ,Item_6_FOOD,12.5,ERROR,25.0,ERROR,In-store,ERROR,False
+TXN_9538128,CUST_23,Computers and electric accessories,  Item_14_CEA  ,24.5,  8.0  ,196.0,Digital Wallet,Online,2024-02-22,True
+TXN_5009902,CUST_23,  Computers and electric accessories  ,Item_20_CEA,33.5,7.0,UNKNOWN,Credit Card,  In-store  ,16/08/2023,False
+TXN_2685384,UNKNOWN,Beverages,Item_8_BEV,ERROR,3.0,46.5,Credit Card,In-store,2022-08-30,True
+TXN_5247770,CUST_23,Computers and electric accessories,Item_7_CEA,14.0,5.0,70.0,Digital Wallet,Online,19/12/2023,False
+TXN_6476117,CUST_16,Patisserie,Item_9_PAT,17.0,  3.0  ,51.0,Digital Wallet,In-store,2025-01-16,False
+TXN_2095657,CUST_16,ERROR,Item_25_FUR,41.0,ERROR,246.0,Credit Card,Online,2023-09-26,  True  
+TXN_4347202,CUST_16,Milk Products,Item_11_MILK,20.0,1.0,20.0,Credit Card,Online,UNKNOWN,True
+TXN_5311558,UNKNOWN,Electric household essentials,Item_13_EHE,23.0,10.0,ERROR,Cash,In-store,2024-12-06,  False  
+TXN_5527798,CUST_16,Electric household essentials,Item_2_EHE,6.5,6.0,39.0,Digital Wallet,In-store,2023-05-16,  False  
+TXN_4108031,CUST_22,Computers and electric accessories,Item_21_CEA,35.0,8.0,280.0,Digital Wallet,In-store,  2024-07-01  ,  False  
+TXN_4231938,CUST_16,  Beverages  ,Item_16_BEV,27.5,2.0,55.0,Digital Wallet,Online,2024-06-04,True
+TXN_3858239,CUST_23,Food,Item_25_FOOD,41.0,10.0,410.0,  Cash  ,In-store,08/09/2022,True
+TXN_9514388,CUST_22,Food,Item_22_FOOD,36.5,5.0,UNKNOWN,UNKNOWN,Online,31/01/2023,True
+TXN_2328560,CUST_16,Milk Products,Item_16_MILK,27.5,6.0,165.0,Digital Wallet,Online,  2024-12-28  ,False
+TXN_4357861,CUST_22,Food,ERROR,33.5,  3.0  ,100.5,Cash,In-store,2025-01-15,False
+TXN_5156632,CUST_23,Milk Products,Item_11_MILK,20.0,7.0,  140.0  ,Digital Wallet,In-store,2024-07-04,False
+TXN_8824211,UNKNOWN,Patisserie,Item_9_PAT,17.0,8.0,136.0,Credit Card,In-store,2024-03-19,False
+TXN_3625744,CUST_23,  Food  ,Item_11_FOOD,20.0,6.0,120.0,Credit Card,Online,UNKNOWN,True
+TXN_9150818,CUST_22,Beverages,Item_25_BEV,  41.0  ,9.0,ERROR,Cash,In-store,2022-04-13,  True  
+TXN_4359913,CUST_23,Milk Products,Item_19_MILK,32.0,4.0,128.0,  Cash  ,Online,2022-06-17,False
+TXN_6718947,CUST_16,Patisserie,Item_8_PAT,  15.5  ,8.0,124.0,Credit Card,In-store,2024-04-07,False
+TXN_4747660,UNKNOWN,Food,Item_15_FOOD,  26.0  ,9.0,UNKNOWN,Credit Card,  In-store  ,2022-07-07,True
+TXN_5442881,CUST_16,Patisserie,Item_17_PAT,29.0,6.0,  174.0  ,Credit Card,Online,2022-01-16,True
+TXN_7729843,CUST_23,Patisserie,Item_8_PAT,15.5,4.0,62.0,Cash,Online,2022-07-07,True
+TXN_5115378,CUST_16,Butchers,Item_3_BUT,  8.0  ,ERROR,56.0,Cash,  In-store  ,ERROR,True
+TXN_8481601,CUST_23,Furniture,Item_2_FUR,6.5,2.0,13.0,Digital Wallet,Online,2022-06-29,True
+TXN_7144545,CUST_23,Food,  Item_9_FOOD  ,17.0,4.0,  68.0  ,  Credit Card  ,Online,UNKNOWN,True
+TXN_3037819,CUST_23,Electric household essentials,ERROR,ERROR,2.0,28.0,Cash,Online,2024-09-29,False
+TXN_9565718,  CUST_22  ,Computers and electric accessories,Item_22_CEA,  36.5  ,4.0,146.0,Digital Wallet,In-store,20/01/2022,True
+TXN_1091806,  CUST_23  ,Computers and electric accessories,Item_9_CEA,17.0,7.0,119.0,Cash,ERROR,ERROR,True
+TXN_1474758,CUST_16,Furniture,Item_24_FUR,39.5,4.0,158.0,Credit Card,In-store,2023-04-08,True
+TXN_6005962,CUST_22,Electric household essentials,  Item_8_EHE  ,15.5,2.0,31.0,  Cash  ,Online,2022-11-23,False
+TXN_2528404,CUST_16,Beverages,Item_23_BEV,38.0,3.0,114.0,Cash,In-store,2024-06-22,False
+TXN_5518783,CUST_16,Computers and electric accessories,Item_15_CEA,26.0,6.0,156.0,Credit Card,In-store,2023-06-10,False
+TXN_9885625,CUST_22,Beverages,Item_10_BEV,18.5,3.0,55.5,UNKNOWN,In-store,2024-03-23,False
+TXN_8363775,CUST_22,Computers and electric accessories,  Item_4_CEA  ,9.5,9.0,UNKNOWN,Cash,Online,2023-08-17,False
+TXN_5139260,CUST_16,Beverages,Item_16_BEV,27.5,2.0,55.0,Credit Card,In-store,19/07/2023,True
+TXN_2647450,UNKNOWN,Computers and electric accessories,Item_10_CEA,18.5,4.0,74.0,Credit Card,ERROR,2023-02-04,True
+TXN_1920349,CUST_22,Computers and electric accessories,Item_17_CEA,29.0,10.0,290.0,Digital Wallet,Online,2024-01-06,False
+TXN_3854878,CUST_22,ERROR,Item_17_BUT,29.0,10.0,290.0,Digital Wallet,Online,2023-04-14,False
+TXN_6782085,CUST_16,Electric household essentials,Item_23_EHE,38.0,10.0,380.0,Digital Wallet,In-store,UNKNOWN,True
+TXN_6162123,CUST_22,Food,ERROR,24.5,3.0,73.5,Cash,In-store,2024-07-06,True
+TXN_8982011,CUST_23,Beverages,Item_23_BEV,38.0,10.0,380.0,Cash,  In-store  ,2022-01-14,False
+TXN_6272697,UNKNOWN,UNKNOWN,Item_6_FUR,12.5,4.0,50.0,Cash,Online,21/06/2022,False
+TXN_7007814,ERROR,Computers and electric accessories,Item_5_CEA,11.0,8.0,88.0,Digital Wallet,In-store,2023-03-25,True
+TXN_5903404,CUST_16,Furniture,Item_19_FUR,32.0,1.0,32.0,Digital Wallet,In-store,2024-08-08,False
+TXN_6730670,ERROR,Milk Products,  Item_17_MILK  ,29.0,3.0,87.0,Digital Wallet,Online,2022-09-28,False
+TXN_8295200,CUST_23,Computers and electric accessories,Item_10_CEA,18.5,  10.0  ,185.0,ERROR,Online,06/04/2023,False
+TXN_8267402,CUST_16,Furniture,Item_20_FUR,33.5,5.0,ERROR,Cash,Online,  2023-01-24  ,True
+TXN_2864845,  CUST_16  ,ERROR,ERROR,11.0,1.0,11.0,Digital Wallet,Online,01/07/2024,True
+TXN_3460199,CUST_23,Food,Item_14_FOOD,24.5,2.0,49.0,Digital Wallet,Online,2024-07-25,  True  
+TXN_9248541,CUST_16,Furniture,Item_25_FUR,41.0,1.0,41.0,Credit Card,Online,2024-10-17,True
+TXN_6514016,UNKNOWN,UNKNOWN,  Item_15_EHE  ,26.0,  6.0  ,156.0,  Cash  ,UNKNOWN,16/12/2023,True
+TXN_9171710,CUST_23,Butchers,  Item_4_BUT  ,9.5,10.0,95.0,Cash,Online,02/07/2024,  False  
+TXN_4327164,UNKNOWN,Computers and electric accessories,Item_13_CEA,23.0,9.0,  207.0  ,Cash,In-store,04/09/2024,True
+TXN_4559771,CUST_16,Electric household essentials,Item_23_EHE,UNKNOWN,5.0,190.0,Cash,In-store,ERROR,True
+TXN_7804471,CUST_22,Furniture,Item_2_FUR,6.5,6.0,39.0,Credit Card,In-store,  2022-07-16  ,  False  
+TXN_1541024,  CUST_22  ,Beverages,Item_11_BEV,20.0,5.0,100.0,Credit Card,In-store,13/05/2024,True
+TXN_8197313,CUST_22,Computers and electric accessories,Item_14_CEA,24.5,4.0,98.0,Digital Wallet,UNKNOWN,2022-11-20,False
+TXN_4473345,UNKNOWN,  Milk Products  ,Item_19_MILK,32.0,9.0,UNKNOWN,Credit Card,Online,UNKNOWN,False
+TXN_8648358,CUST_16,Milk Products,Item_8_MILK,15.5,ERROR,124.0,Digital Wallet,Online,2022-01-09,False
+TXN_3409638,ERROR,Computers and electric accessories,Item_7_CEA,ERROR,1.0,14.0,Credit Card,In-store,2022-09-29,False
+TXN_9479679,CUST_22,Milk Products,Item_22_MILK,36.5,ERROR,219.0,Cash,Online,31/12/2022,False
+TXN_6666623,CUST_22,Milk Products,Item_11_MILK,20.0,ERROR,  160.0  ,Digital Wallet,Online,  2022-09-28  ,False
+TXN_9787092,CUST_16,Computers and electric accessories,Item_19_CEA,32.0,10.0,320.0,Credit Card,Online,2024-03-11,False
+TXN_6308905,CUST_22,Furniture,Item_11_FUR,20.0,10.0,  200.0  ,Cash,Online,2024-04-21,True
+TXN_5866486,CUST_16,UNKNOWN,Item_1_PAT,5.0,4.0,20.0,Credit Card,In-store,ERROR,True
+TXN_4208189,UNKNOWN,  Butchers  ,Item_25_BUT,41.0,UNKNOWN,410.0,  Cash  ,In-store,2022-06-07,False
+TXN_2035015,CUST_23,Butchers,Item_25_BUT,41.0,9.0,369.0,Cash,In-store,2022-12-08,False
+TXN_7575263,ERROR,Electric household essentials,Item_2_EHE,6.5,1.0,6.5,Digital Wallet,In-store,2024-02-25,True
+TXN_2957368,UNKNOWN,Butchers,Item_23_BUT,38.0,2.0,76.0,Digital Wallet,UNKNOWN,2022-01-16,  True  
+TXN_3834203,CUST_22,Computers and electric accessories,Item_22_CEA,36.5,6.0,219.0,Digital Wallet,Online,2023-06-22,False
+TXN_1630509,CUST_22,Beverages,Item_17_BEV,UNKNOWN,8.0,232.0,Credit Card,In-store,2023-07-08,True
+TXN_5571853,CUST_22,Milk Products,Item_16_MILK,27.5,4.0,110.0,  Cash  ,Online,2024-04-02,  True  
+TXN_2796296,CUST_23,Furniture,UNKNOWN,6.5,  3.0  ,19.5,Digital Wallet,Online,2023-01-25,True
+TXN_6553626,CUST_23,  Computers and electric accessories  ,Item_1_CEA,  5.0  ,3.0,UNKNOWN,Credit Card,  Online  ,2022-05-19,True
+TXN_2387294,  CUST_16  ,Beverages,Item_15_BEV,26.0,3.0,78.0,Digital Wallet,  Online  ,2023-05-01,True
+TXN_7928803,CUST_22,ERROR,  Item_11_PAT  ,20.0,10.0,UNKNOWN,Cash,ERROR,2024-01-23,False
+TXN_7667326,UNKNOWN,Milk Products,Item_17_MILK,29.0,2.0,58.0,Credit Card,In-store,2022-07-22,False
+TXN_7313687,ERROR,Beverages,Item_14_BEV,24.5,7.0,ERROR,Digital Wallet,Online,2022-05-30,False
+TXN_4694065,CUST_16,Furniture,Item_3_FUR,8.0,5.0,  40.0  ,Digital Wallet,Online,ERROR,False
+TXN_9087734,CUST_23,Beverages,  Item_2_BEV  ,6.5,7.0,45.5,Cash,Online,2023-03-20,  False  
+TXN_7355536,CUST_22,Patisserie,Item_7_PAT,14.0,6.0,84.0,Digital Wallet,Online,2023-01-04,True
+TXN_3206472,CUST_23,Milk Products,Item_17_MILK,29.0,7.0,203.0,Digital Wallet,ERROR,26/08/2022,  False  
+TXN_7774282,CUST_22,Milk Products,Item_11_MILK,20.0,7.0,  140.0  ,Credit Card,In-store,26/04/2023,UNKNOWN
+TXN_8015744,  CUST_23  ,Furniture,Item_10_FUR,18.5,7.0,129.5,Credit Card,In-store,07/03/2024,True
+TXN_5714071,CUST_23,UNKNOWN,Item_6_FUR,12.5,6.0,75.0,Cash,Online,  2023-02-12  ,True
+TXN_9026226,CUST_23,Electric household essentials,Item_11_EHE,20.0,9.0,180.0,Digital Wallet,ERROR,UNKNOWN,True
+TXN_2961597,CUST_23,Beverages,Item_23_BEV,38.0,10.0,  380.0  ,Credit Card,Online,02/04/2024,True
+TXN_7569671,CUST_23,Beverages,Item_16_BEV,27.5,10.0,275.0,Digital Wallet,Online,17/11/2022,False
+TXN_3413079,CUST_23,  Beverages  ,ERROR,32.0,  2.0  ,  64.0  ,Cash,Online,2023-05-02,ERROR
+TXN_7570716,  CUST_22  ,Food,ERROR,12.5,10.0,125.0,Cash,In-store,UNKNOWN,True
+TXN_8852168,UNKNOWN,Food,ERROR,29.0,6.0,174.0,Credit Card,  Online  ,2024-07-12,True
+TXN_2654084,CUST_23,Computers and electric accessories,UNKNOWN,14.0,10.0,140.0,Digital Wallet,Online,2023-03-04,False
+TXN_8528791,  CUST_22  ,Butchers,Item_15_BUT,26.0,7.0,182.0,Cash,In-store,2022-10-28,False
+TXN_2436348,CUST_23,UNKNOWN,UNKNOWN,35.0,3.0,105.0,Digital Wallet,In-store,27/11/2024,True
+TXN_8881867,CUST_23,Computers and electric accessories,Item_2_CEA,6.5,7.0,45.5,Cash,ERROR,2024-01-08,False
+TXN_1326495,CUST_16,Furniture,Item_21_FUR,35.0,2.0,  70.0  ,Cash,In-store,2024-06-26,True
+TXN_2374522,  CUST_16  ,Electric household essentials,  Item_20_EHE  ,33.5,UNKNOWN,134.0,Digital Wallet,Online,01/07/2022,True
+TXN_7840048,CUST_16,Beverages,UNKNOWN,30.5,9.0,274.5,Cash,Online,2024-08-08,False
+TXN_2303813,CUST_16,Milk Products,Item_11_MILK,20.0,9.0,180.0,Cash,In-store,2022-12-08,False
+TXN_1821104,ERROR,ERROR,ERROR,8.0,  1.0  ,  8.0  ,Credit Card,In-store,2024-06-08,True
+TXN_3311484,CUST_16,Beverages,Item_8_BEV,15.5,3.0,46.5,Cash,  Online  ,2022-08-13,False
+TXN_8199043,CUST_22,Beverages,Item_4_BEV,UNKNOWN,3.0,ERROR,Credit Card,In-store,2024-02-11,UNKNOWN
+TXN_6474195,CUST_16,Electric household essentials,Item_4_EHE,9.5,1.0,  9.5  ,Digital Wallet,Online,2024-07-16,UNKNOWN
+TXN_8883302,CUST_23,Food,Item_23_FOOD,38.0,2.0,76.0,  Cash  ,  In-store  ,2023-08-06,False
+TXN_8463040,CUST_16,Milk Products,Item_19_MILK,32.0,8.0,UNKNOWN,Digital Wallet,In-store,2022-12-11,True
+TXN_4492875,CUST_16,UNKNOWN,Item_19_MILK,32.0,10.0,ERROR,Credit Card,In-store,2024-12-03,True
+TXN_9008414,CUST_23,Electric household essentials,Item_19_EHE,32.0,2.0,64.0,Cash,UNKNOWN,2022-06-05,True
+TXN_8215023,UNKNOWN,UNKNOWN,Item_16_MILK,27.5,1.0,UNKNOWN,Credit Card,Online,25/12/2022,UNKNOWN
+TXN_6876092,CUST_23,Patisserie,Item_10_PAT,18.5,8.0,148.0,Cash,Online,ERROR,True
+TXN_1917119,CUST_23,Computers and electric accessories,Item_12_CEA,21.5,  9.0  ,  193.5  ,Digital Wallet,In-store,12/06/2023,  True  
+TXN_2243532,CUST_23,Food,Item_4_FOOD,  9.5  ,3.0,  28.5  ,Credit Card,In-store,2023-05-11,False
+TXN_8477564,CUST_23,Electric household essentials,Item_17_EHE,29.0,  7.0  ,  203.0  ,Cash,Online,2024-07-18,False
+TXN_1858867,CUST_16,Food,Item_4_FOOD,9.5,  10.0  ,95.0,Digital Wallet,Online,2022-07-20,False
+TXN_5217730,CUST_16,Computers and electric accessories,Item_19_CEA,32.0,7.0,224.0,Credit Card,Online,2024-10-30,False
+TXN_9958872,CUST_22,Patisserie,Item_2_PAT,6.5,7.0,45.5,UNKNOWN,In-store,UNKNOWN,False
+TXN_3811380,CUST_23,Milk Products,Item_19_MILK,32.0,9.0,  288.0  ,Digital Wallet,  Online  ,2024-04-24,True
+TXN_8328068,  CUST_16  ,Milk Products,Item_6_MILK,12.5,1.0,12.5,  Digital Wallet  ,In-store,2023-04-26,False
+TXN_4523627,CUST_23,Patisserie,Item_9_PAT,  17.0  ,  8.0  ,136.0,Credit Card,Online,2022-12-27,True
+TXN_8403668,CUST_22,Furniture,  Item_23_FUR  ,UNKNOWN,  3.0  ,114.0,Credit Card,In-store,2024-04-27,False
+TXN_3445828,CUST_23,Milk Products,Item_16_MILK,27.5,ERROR,247.5,Credit Card,In-store,2024-12-17,False
+TXN_5806795,ERROR,Milk Products,Item_1_MILK,5.0,5.0,ERROR,Cash,Online,2022-03-14,True
+TXN_5231180,CUST_22,Beverages,Item_7_BEV,14.0,9.0,126.0,Cash,Online,2024-05-10,False
+TXN_1291675,CUST_22,Computers and electric accessories,ERROR,35.0,UNKNOWN,280.0,Credit Card,Online,2022-04-12,False
+TXN_5584015,CUST_23,Computers and electric accessories,ERROR,  5.0  ,6.0,30.0,Credit Card,In-store,2022-02-08,True
+TXN_2412802,CUST_23,Milk Products,Item_16_MILK,27.5,3.0,  82.5  ,Digital Wallet,ERROR,20/05/2023,True
+TXN_5675587,CUST_23,Food,Item_18_FOOD,30.5,ERROR,305.0,Credit Card,Online,2022-12-13,False
+TXN_2908355,CUST_16,Milk Products,ERROR,23.0,7.0,ERROR,ERROR,Online,ERROR,False
+TXN_9759459,CUST_22,Patisserie,Item_13_PAT,23.0,2.0,46.0,Credit Card,In-store,2022-01-07,True
+TXN_1310419,CUST_23,Food,Item_22_FOOD,36.5,1.0,  36.5  ,  Digital Wallet  ,Online,2024-10-09,False
+TXN_7515623,CUST_22,UNKNOWN,Item_1_FOOD,5.0,7.0,35.0,ERROR,In-store,2024-07-13,False
+TXN_1657303,CUST_16,Beverages,  Item_16_BEV  ,27.5,5.0,  137.5  ,Cash,In-store,2022-11-25,True
+TXN_1712389,CUST_16,Beverages,Item_21_BEV,35.0,8.0,  280.0  ,  Credit Card  ,Online,2022-10-27,True
+TXN_7586036,ERROR,Furniture,UNKNOWN,15.5,1.0,15.5,UNKNOWN,In-store,2024-05-23,False
+TXN_1374547,CUST_22,Furniture,Item_1_FUR,5.0,6.0,30.0,  Credit Card  ,Online,ERROR,True
+TXN_1411456,CUST_23,Computers and electric accessories,Item_18_CEA,30.5,1.0,30.5,Cash,In-store,2022-11-30,True
+TXN_7697701,CUST_16,Food,UNKNOWN,24.5,  2.0  ,ERROR,Credit Card,Online,2022-03-04,False
+TXN_4111338,CUST_22,Butchers,ERROR,ERROR,7.0,287.0,Cash,UNKNOWN,2024-09-04,False
+TXN_7684251,ERROR,Food,Item_5_FOOD,11.0,8.0,88.0,  Digital Wallet  ,In-store,2023-09-21,True
+TXN_9892104,CUST_22,Butchers,Item_12_BUT,  21.5  ,10.0,215.0,Credit Card,Online,2022-10-21,ERROR
+TXN_1688534,CUST_22,Beverages,Item_12_BEV,21.5,9.0,ERROR,Digital Wallet,Online,20/03/2022,False
+TXN_1199362,CUST_23,Beverages,Item_2_BEV,UNKNOWN,3.0,19.5,Credit Card,In-store,26/09/2022,  False  
+TXN_6360517,CUST_16,Furniture,Item_17_FUR,29.0,8.0,232.0,Credit Card,Online,11/08/2023,True
+TXN_6787087,CUST_22,Beverages,Item_14_BEV,24.5,10.0,245.0,Credit Card,Online,06/10/2022,False
+TXN_4148681,CUST_23,Furniture,Item_11_FUR,UNKNOWN,UNKNOWN,60.0,Cash,In-store,27/04/2024,False
+TXN_8044366,CUST_22,Food,Item_9_FOOD,17.0,5.0,85.0,Digital Wallet,Online,2023-02-02,UNKNOWN
+TXN_3851282,ERROR,Milk Products,Item_16_MILK,27.5,3.0,82.5,Cash,Online,2023-08-13,True
+TXN_3465412,CUST_16,Patisserie,Item_22_PAT,36.5,7.0,255.5,ERROR,Online,2023-06-11,UNKNOWN
+TXN_4859949,CUST_16,ERROR,Item_16_BUT,27.5,3.0,82.5,Credit Card,  In-store  ,2024-09-06,  True  
+TXN_1107138,CUST_16,Beverages,Item_10_BEV,18.5,2.0,  37.0  ,Cash,Online,08/07/2023,True
+TXN_5569617,CUST_16,ERROR,Item_5_MILK,11.0,7.0,77.0,Digital Wallet,In-store,2022-07-03,False
+TXN_2696370,CUST_22,Furniture,Item_5_FUR,UNKNOWN,3.0,ERROR,  Credit Card  ,In-store,03/08/2024,False
+TXN_1916761,CUST_16,Electric household essentials,  Item_8_EHE  ,15.5,3.0,46.5,Credit Card,Online,UNKNOWN,False
+TXN_1806496,CUST_23,Furniture,Item_15_FUR,26.0,8.0,208.0,Digital Wallet,Online,UNKNOWN,False
+TXN_1181808,CUST_23,Furniture,Item_7_FUR,14.0,4.0,56.0,Cash,  Online  ,21/09/2023,  True  
+TXN_4886619,CUST_16,Patisserie,Item_14_PAT,24.5,8.0,196.0,Credit Card,UNKNOWN,2023-05-23,True
+TXN_1178538,CUST_22,Milk Products,Item_6_MILK,UNKNOWN,8.0,100.0,Digital Wallet,Online,2022-06-08,False
+TXN_4636705,  CUST_16  ,Milk Products,Item_4_MILK,9.5,5.0,47.5,Cash,Online,2023-03-13,UNKNOWN
+TXN_8242300,CUST_16,Furniture,UNKNOWN,9.5,7.0,66.5,Cash,ERROR,10/01/2022,False
+TXN_4976644,CUST_16,Beverages,Item_1_BEV,5.0,UNKNOWN,25.0,Digital Wallet,In-store,2023-02-17,True
+TXN_4923784,CUST_16,Patisserie,Item_11_PAT,20.0,9.0,180.0,Credit Card,In-store,  2022-09-20  ,True
+TXN_5639217,CUST_16,Computers and electric accessories,Item_23_CEA,38.0,  2.0  ,76.0,Credit Card,In-store,05/07/2022,ERROR
+TXN_3515984,UNKNOWN,Milk Products,Item_2_MILK,6.5,8.0,52.0,Credit Card,UNKNOWN,2022-10-02,False
+TXN_3841423,CUST_22,  Food  ,ERROR,18.5,4.0,74.0,Cash,ERROR,2023-07-03,True
+TXN_9504371,  CUST_22  ,Butchers,Item_1_BUT,5.0,3.0,ERROR,Credit Card,Online,2024-06-14,False
+TXN_6798539,CUST_23,Beverages,Item_24_BEV,39.5,9.0,355.5,  Cash  ,Online,  2024-06-01  ,  True  
+TXN_5958952,ERROR,Milk Products,Item_22_MILK,  36.5  ,10.0,UNKNOWN,Credit Card,In-store,2022-07-07,False
+TXN_8036462,CUST_23,Computers and electric accessories,Item_11_CEA,20.0,7.0,140.0,ERROR,ERROR,17/11/2022,False
+TXN_8928987,CUST_16,UNKNOWN,Item_6_CEA,12.5,6.0,75.0,Cash,Online,2022-03-01,True
+TXN_7283902,CUST_23,Beverages,  Item_21_BEV  ,UNKNOWN,5.0,175.0,Cash,In-store,2024-06-28,False
+TXN_2578245,CUST_22,  Electric household essentials  ,Item_22_EHE,36.5,  6.0  ,219.0,Cash,In-store,2022-09-05,  True  
+TXN_9261462,CUST_16,Patisserie,Item_24_PAT,39.5,6.0,237.0,Credit Card,In-store,  2022-02-01  ,False
+TXN_3845008,CUST_16,Electric household essentials,Item_20_EHE,33.5,3.0,100.5,Cash,Online,05/06/2024,ERROR
+TXN_4721081,CUST_22,Beverages,Item_12_BEV,21.5,6.0,129.0,Cash,  In-store  ,08/01/2024,False
+TXN_1738985,CUST_22,Food,Item_5_FOOD,11.0,  5.0  ,55.0,Cash,UNKNOWN,2022-01-14,True
+TXN_8738852,CUST_22,Beverages,Item_8_BEV,15.5,8.0,124.0,Digital Wallet,  In-store  ,30/03/2022,True
+TXN_8501609,ERROR,Milk Products,Item_22_MILK,36.5,9.0,328.5,Credit Card,Online,2022-11-29,True
+TXN_9964258,UNKNOWN,Electric household essentials,Item_6_EHE,12.5,7.0,87.5,Digital Wallet,Online,2022-09-17,False
+TXN_5728893,CUST_23,Patisserie,Item_23_PAT,38.0,10.0,  380.0  ,Cash,Online,2023-09-01,True
+TXN_3088457,CUST_16,Patisserie,UNKNOWN,20.0,8.0,160.0,Digital Wallet,In-store,  2023-04-27  ,False
+TXN_2298172,CUST_23,Computers and electric accessories,Item_2_CEA,6.5,9.0,58.5,  Credit Card  ,Online,10/11/2023,False
+TXN_8921373,CUST_23,  Butchers  ,Item_21_BUT,35.0,UNKNOWN,315.0,Digital Wallet,Online,UNKNOWN,True
+TXN_4786065,CUST_16,Patisserie,  Item_12_PAT  ,21.5,5.0,107.5,Credit Card,In-store,2023-10-24,False
+TXN_8839212,CUST_22,Beverages,ERROR,  38.0  ,3.0,114.0,Cash,Online,2023-01-10,ERROR
+TXN_4781872,CUST_22,Food,Item_6_FOOD,12.5,  8.0  ,100.0,Digital Wallet,ERROR,16/12/2023,True
+TXN_8315216,CUST_16,Milk Products,Item_22_MILK,36.5,3.0,UNKNOWN,Digital Wallet,In-store,ERROR,UNKNOWN
+TXN_2182761,CUST_16,Electric household essentials,Item_25_EHE,41.0,2.0,82.0,Cash,Online,  2023-08-05  ,True
+TXN_2997969,CUST_22,Computers and electric accessories,Item_17_CEA,UNKNOWN,2.0,58.0,Digital Wallet,  Online  ,UNKNOWN,False
+TXN_5731969,CUST_16,Electric household essentials,Item_6_EHE,12.5,  4.0  ,50.0,  Cash  ,In-store,2022-04-22,True
+TXN_3251996,CUST_16,Computers and electric accessories,Item_17_CEA,29.0,4.0,116.0,Digital Wallet,Online,2023-01-26,False
+TXN_2124243,CUST_23,  Computers and electric accessories  ,Item_5_CEA,11.0,7.0,77.0,Credit Card,In-store,2022-06-10,False
+TXN_3206331,CUST_22,Beverages,Item_15_BEV,26.0,9.0,234.0,Digital Wallet,In-store,2023-01-04,True
+TXN_7603643,CUST_22,Milk Products,  Item_18_MILK  ,30.5,  1.0  ,ERROR,ERROR,Online,2023-09-28,True
+TXN_7719299,ERROR,Computers and electric accessories,Item_2_CEA,ERROR,7.0,45.5,Credit Card,In-store,2022-08-07,False
+TXN_1632854,CUST_22,Milk Products,Item_23_MILK,38.0,9.0,  342.0  ,Cash,Online,25/04/2023,  True  
+TXN_2459307,CUST_22,UNKNOWN,Item_16_MILK,27.5,4.0,110.0,Cash,Online,05/04/2023,True
+TXN_1565839,ERROR,Milk Products,ERROR,  36.5  ,  2.0  ,73.0,Credit Card,Online,2022-01-12,ERROR
+TXN_2207487,CUST_16,Milk Products,Item_18_MILK,30.5,9.0,274.5,Cash,In-store,2023-06-01,UNKNOWN
+TXN_6883886,CUST_23,Food,ERROR,24.5,2.0,49.0,Digital Wallet,In-store,2024-02-17,ERROR
+TXN_8645893,CUST_23,Beverages,Item_14_BEV,24.5,3.0,73.5,Credit Card,Online,ERROR,False
+TXN_9581850,CUST_16,Beverages,Item_12_BEV,21.5,4.0,86.0,Cash,Online,2022-08-27,False
+TXN_6135201,CUST_22,Beverages,Item_12_BEV,21.5,ERROR,21.5,Cash,ERROR,2023-09-07,False
+TXN_9832770,CUST_23,Computers and electric accessories,  Item_22_CEA  ,36.5,  9.0  ,328.5,Cash,Online,22/02/2024,False
+TXN_6690069,CUST_22,Patisserie,Item_12_PAT,21.5,1.0,21.5,Credit Card,In-store,03/08/2022,False
+TXN_7449467,CUST_22,Computers and electric accessories,Item_19_CEA,  32.0  ,6.0,192.0,Credit Card,In-store,  2023-03-07  ,False
+TXN_3025023,CUST_23,Butchers,Item_1_BUT,5.0,6.0,30.0,Digital Wallet,ERROR,13/04/2023,UNKNOWN
+TXN_4655797,CUST_16,  Patisserie  ,Item_20_PAT,33.5,  2.0  ,67.0,Digital Wallet,  In-store  ,2024-05-01,False
+TXN_2716104,CUST_22,Patisserie,Item_17_PAT,29.0,UNKNOWN,116.0,Cash,In-store,2022-01-13,True
+TXN_9650087,CUST_16,Beverages,Item_17_BEV,  29.0  ,10.0,290.0,Credit Card,In-store,2022-08-22,UNKNOWN
+TXN_9724017,CUST_16,  Computers and electric accessories  ,Item_9_CEA,17.0,2.0,34.0,ERROR,Online,2023-12-03,UNKNOWN
+TXN_9323213,CUST_22,Computers and electric accessories,Item_2_CEA,6.5,3.0,19.5,ERROR,Online,2024-12-02,False
+TXN_6612014,  CUST_22  ,Furniture,Item_1_FUR,5.0,4.0,ERROR,Credit Card,Online,ERROR,False
+TXN_7972987,CUST_23,Food,  Item_5_FOOD  ,11.0,UNKNOWN,22.0,Digital Wallet,Online,2022-05-30,False
+TXN_3941354,CUST_22,Electric household essentials,Item_25_EHE,  41.0  ,2.0,82.0,Digital Wallet,Online,2023-04-09,False
+TXN_1684657,CUST_22,Milk Products,Item_6_MILK,12.5,7.0,87.5,UNKNOWN,Online,10/07/2024,False
+TXN_3387043,CUST_16,ERROR,Item_6_CEA,UNKNOWN,  5.0  ,62.5,Credit Card,Online,2023-08-05,False
+TXN_7529592,CUST_23,ERROR,Item_15_CEA,26.0,6.0,156.0,Credit Card,In-store,UNKNOWN,False
+TXN_9604839,CUST_16,Food,Item_13_FOOD,23.0,6.0,138.0,Digital Wallet,Online,2022-07-16,True
+TXN_7404296,  CUST_16  ,Butchers,Item_22_BUT,36.5,1.0,36.5,  Digital Wallet  ,In-store,ERROR,False
+TXN_5286547,CUST_16,Food,Item_25_FOOD,41.0,10.0,410.0,Digital Wallet,Online,16/02/2023,False
+TXN_5254886,CUST_22,  Beverages  ,Item_20_BEV,  33.5  ,10.0,335.0,Digital Wallet,Online,UNKNOWN,True
+TXN_2973718,CUST_16,Computers and electric accessories,Item_14_CEA,24.5,9.0,220.5,Credit Card,In-store,2023-05-28,True
+TXN_3552188,CUST_23,Food,Item_10_FOOD,18.5,1.0,  18.5  ,Cash,Online,03/08/2022,  True  
+TXN_4589320,CUST_23,Milk Products,Item_3_MILK,8.0,7.0,56.0,Cash,Online,2024-09-25,False
+TXN_3314885,CUST_23,Electric household essentials,Item_25_EHE,41.0,ERROR,82.0,  Credit Card  ,ERROR,2024-01-17,True
+TXN_7795859,CUST_22,Furniture,Item_25_FUR,41.0,9.0,369.0,Credit Card,UNKNOWN,ERROR,False
+TXN_9240994,  CUST_16  ,UNKNOWN,Item_19_FUR,32.0,8.0,256.0,Digital Wallet,  Online  ,ERROR,False
+TXN_9988833,CUST_22,Furniture,Item_14_FUR,24.5,10.0,  245.0  ,Cash,In-store,2022-12-12,True
+TXN_7428897,  CUST_16  ,Furniture,Item_25_FUR,41.0,8.0,328.0,Credit Card,UNKNOWN,UNKNOWN,True
+TXN_8886498,CUST_16,Electric household essentials,UNKNOWN,  20.0  ,5.0,100.0,Digital Wallet,Online,2023-08-15,False
+TXN_5328299,CUST_23,Patisserie,Item_17_PAT,29.0,2.0,58.0,Cash,In-store,2022-01-17,False
+TXN_1551643,CUST_23,Computers and electric accessories,Item_12_CEA,21.5,3.0,64.5,Credit Card,In-store,2023-11-09,True
+TXN_9800440,CUST_16,Furniture,Item_17_FUR,29.0,ERROR,UNKNOWN,Digital Wallet,Online,2023-12-19,  False  
+TXN_7510710,CUST_16,ERROR,Item_23_EHE,38.0,4.0,152.0,UNKNOWN,Online,26/06/2023,False
+TXN_7964647,CUST_16,Computers and electric accessories,ERROR,14.0,9.0,UNKNOWN,Digital Wallet,Online,2022-03-27,UNKNOWN
+TXN_6486541,CUST_22,Butchers,Item_25_BUT,41.0,7.0,287.0,Digital Wallet,Online,2023-09-29,False
+TXN_2333490,CUST_16,Butchers,Item_3_BUT,8.0,6.0,UNKNOWN,Digital Wallet,In-store,2024-02-13,  False  
+TXN_9315342,CUST_23,Computers and electric accessories,Item_15_CEA,26.0,ERROR,208.0,  Digital Wallet  ,Online,18/07/2024,False
+TXN_6563779,CUST_22,Food,Item_21_FOOD,ERROR,1.0,35.0,Credit Card,In-store,27/07/2023,True
+TXN_6673236,CUST_22,ERROR,  Item_16_MILK  ,27.5,5.0,137.5,Digital Wallet,In-store,2022-10-05,True
+TXN_5214483,CUST_22,Computers and electric accessories,Item_18_CEA,30.5,2.0,61.0,Credit Card,In-store,03/07/2022,True
+TXN_9213019,CUST_22,Patisserie,Item_12_PAT,21.5,7.0,150.5,Digital Wallet,Online,2023-03-29,False
+TXN_2396087,CUST_16,Computers and electric accessories,  Item_12_CEA  ,21.5,10.0,215.0,Credit Card,ERROR,12/03/2022,False
+TXN_6809427,CUST_16,Furniture,Item_5_FUR,11.0,2.0,22.0,Digital Wallet,Online,UNKNOWN,True
+TXN_6392061,CUST_16,Beverages,Item_24_BEV,39.5,5.0,  197.5  ,Digital Wallet,Online,2023-01-30,True
+TXN_6811437,CUST_23,Furniture,Item_3_FUR,8.0,4.0,32.0,Digital Wallet,  In-store  ,2024-01-28,False
+TXN_4425679,CUST_16,  Electric household essentials  ,Item_8_EHE,15.5,2.0,31.0,Credit Card,In-store,2022-11-09,False
+TXN_9365217,  CUST_23  ,Butchers,Item_20_BUT,33.5,8.0,268.0,Cash,In-store,11/05/2024,False
+TXN_6921763,CUST_23,Butchers,UNKNOWN,ERROR,UNKNOWN,134.0,Cash,In-store,2023-06-15,False
+TXN_8568204,CUST_23,Food,Item_18_FOOD,30.5,10.0,305.0,Digital Wallet,In-store,2022-12-08,False
+TXN_3056004,ERROR,  Butchers  ,Item_17_BUT,29.0,  5.0  ,  145.0  ,Credit Card,Online,2022-11-30,True
+TXN_9313276,CUST_22,ERROR,Item_25_EHE,41.0,6.0,246.0,Digital Wallet,In-store,02/02/2023,ERROR
+TXN_9038879,CUST_16,Butchers,UNKNOWN,26.0,1.0,  26.0  ,Digital Wallet,  Online  ,UNKNOWN,True
+TXN_9364068,CUST_16,Butchers,Item_18_BUT,  30.5  ,8.0,UNKNOWN,UNKNOWN,Online,2024-10-08,  False  
+TXN_1382113,CUST_23,  Beverages  ,Item_20_BEV,UNKNOWN,1.0,33.5,Digital Wallet,Online,28/03/2022,False
+TXN_8658665,  CUST_22  ,Patisserie,Item_4_PAT,9.5,5.0,  47.5  ,UNKNOWN,  In-store  ,UNKNOWN,False
+TXN_7304233,  CUST_22  ,Food,Item_25_FOOD,41.0,6.0,246.0,Digital Wallet,In-store,2023-03-02,False
+TXN_7720273,CUST_23,Beverages,Item_7_BEV,14.0,2.0,28.0,Credit Card,In-store,2024-07-26,True
+TXN_2121764,CUST_16,Computers and electric accessories,Item_5_CEA,ERROR,9.0,ERROR,Cash,Online,ERROR,False
+TXN_9550618,ERROR,Beverages,  Item_24_BEV  ,39.5,7.0,  276.5  ,Cash,Online,2022-11-07,True
+TXN_7842114,CUST_23,Food,Item_14_FOOD,24.5,6.0,  147.0  ,Cash,Online,2023-03-11,False
+TXN_2808540,CUST_23,Computers and electric accessories,Item_18_CEA,30.5,6.0,183.0,ERROR,Online,2023-02-25,True
+TXN_4909656,  CUST_23  ,Milk Products,Item_24_MILK,39.5,7.0,276.5,Credit Card,In-store,09/07/2023,True
+TXN_4721128,ERROR,  Electric household essentials  ,Item_15_EHE,26.0,3.0,78.0,Cash,In-store,2023-07-08,False
+TXN_3081988,CUST_16,Beverages,Item_4_BEV,UNKNOWN,2.0,ERROR,Credit Card,Online,UNKNOWN,False
+TXN_2080604,UNKNOWN,ERROR,Item_11_CEA,20.0,ERROR,60.0,Digital Wallet,ERROR,18/06/2024,False
+TXN_8487424,  CUST_23  ,Milk Products,Item_17_MILK,29.0,6.0,174.0,Cash,Online,18/10/2023,True
+TXN_4838066,CUST_22,Electric household essentials,UNKNOWN,15.5,10.0,155.0,Credit Card,Online,2022-08-26,True
+TXN_7277962,CUST_16,Computers and electric accessories,Item_10_CEA,18.5,  1.0  ,18.5,UNKNOWN,In-store,2022-02-08,True
+TXN_4700436,  CUST_23  ,Butchers,Item_7_BUT,14.0,ERROR,42.0,Digital Wallet,In-store,2022-11-11,False
+TXN_5219250,CUST_23,Electric household essentials,Item_13_EHE,23.0,3.0,69.0,Cash,In-store,2023-02-08,True
+TXN_8911952,CUST_23,Electric household essentials,Item_9_EHE,17.0,7.0,119.0,Cash,In-store,07/06/2024,False
+TXN_9776378,CUST_16,Beverages,Item_24_BEV,39.5,1.0,  39.5  ,UNKNOWN,In-store,27/04/2023,False
+TXN_8405843,CUST_23,Butchers,Item_5_BUT,  11.0  ,6.0,66.0,Credit Card,Online,2022-01-06,ERROR
+TXN_1520722,CUST_16,Patisserie,Item_13_PAT,23.0,4.0,92.0,Cash,Online,2024-01-29,True
+TXN_8637678,CUST_16,Patisserie,ERROR,12.5,2.0,25.0,Cash,Online,2023-12-08,True
+TXN_3091025,CUST_23,Electric household essentials,ERROR,29.0,  6.0  ,174.0,Cash,UNKNOWN,2024-05-07,True
+TXN_9993395,CUST_22,UNKNOWN,Item_2_BUT,6.5,2.0,13.0,Credit Card,In-store,  2023-02-09  ,True
+TXN_4473481,CUST_16,Beverages,Item_19_BEV,32.0,4.0,128.0,ERROR,Online,2023-11-20,False
+TXN_9161684,CUST_16,Computers and electric accessories,Item_23_CEA,38.0,ERROR,ERROR,Credit Card,Online,2024-07-29,UNKNOWN
+TXN_2476664,CUST_23,Food,Item_10_FOOD,18.5,5.0,92.5,Cash,In-store,2023-02-07,True
+TXN_5407015,CUST_22,UNKNOWN,ERROR,9.5,  5.0  ,ERROR,Digital Wallet,In-store,2023-07-10,False
+TXN_1424166,CUST_22,Food,UNKNOWN,33.5,7.0,234.5,Credit Card,In-store,2022-05-16,True
+TXN_1193062,CUST_22,Furniture,Item_20_FUR,33.5,  5.0  ,167.5,Credit Card,In-store,ERROR,True
+TXN_3462357,CUST_16,Food,Item_14_FOOD,UNKNOWN,8.0,196.0,  Cash  ,In-store,2023-08-27,True
+TXN_3969448,ERROR,Computers and electric accessories,Item_15_CEA,26.0,9.0,234.0,Digital Wallet,In-store,2023-07-30,ERROR
+TXN_1780281,  CUST_16  ,Food,Item_23_FOOD,38.0,2.0,76.0,Cash,Online,2024-12-07,False
+TXN_6481590,CUST_22,Beverages,Item_12_BEV,21.5,7.0,150.5,Credit Card,In-store,2022-08-24,True
+TXN_8832056,CUST_22,Butchers,Item_16_BUT,27.5,1.0,27.5,Cash,UNKNOWN,  2022-10-31  ,False
+TXN_9946792,CUST_23,Furniture,UNKNOWN,41.0,6.0,246.0,Credit Card,Online,2022-09-07,True
+TXN_2210332,ERROR,Food,Item_8_FOOD,15.5,ERROR,ERROR,Digital Wallet,In-store,2024-11-08,True
+TXN_9558666,CUST_22,Food,Item_14_FOOD,24.5,4.0,98.0,UNKNOWN,ERROR,2024-07-01,  True  
+TXN_2256249,CUST_22,Computers and electric accessories,Item_12_CEA,21.5,10.0,215.0,ERROR,ERROR,24/04/2023,False
+TXN_4848427,CUST_16,Food,Item_10_FOOD,18.5,3.0,55.5,Credit Card,In-store,2022-02-12,False
+TXN_3424321,UNKNOWN,Beverages,Item_8_BEV,ERROR,5.0,77.5,Credit Card,UNKNOWN,2022-03-08,True
+TXN_6604135,CUST_22,Electric household essentials,Item_14_EHE,24.5,8.0,  196.0  ,ERROR,Online,UNKNOWN,UNKNOWN
+TXN_5374493,CUST_23,  Computers and electric accessories  ,Item_22_CEA,36.5,4.0,  146.0  ,Cash,Online,2023-03-05,False
+TXN_3204284,UNKNOWN,Computers and electric accessories,Item_14_CEA,24.5,7.0,171.5,Credit Card,In-store,2024-01-07,True
+TXN_4778282,CUST_16,  Milk Products  ,  Item_1_MILK  ,5.0,3.0,15.0,Digital Wallet,In-store,09/04/2023,False
+TXN_9067738,CUST_16,Electric household essentials,Item_13_EHE,23.0,5.0,115.0,Cash,Online,  2024-01-28  ,False
+TXN_5921082,UNKNOWN,  Food  ,Item_4_FOOD,9.5,  5.0  ,47.5,Cash,In-store,2022-08-26,False
+TXN_1810111,CUST_16,Milk Products,Item_11_MILK,20.0,5.0,100.0,Digital Wallet,ERROR,  2022-03-06  ,False
+TXN_9649833,CUST_22,Furniture,ERROR,14.0,5.0,70.0,Credit Card,Online,07/02/2024,True
+TXN_6910028,CUST_23,  Food  ,Item_7_FOOD,14.0,2.0,28.0,Cash,Online,  2022-04-03  ,False
+TXN_2394864,CUST_23,Milk Products,Item_16_MILK,  27.5  ,6.0,165.0,Digital Wallet,In-store,2024-11-03,True
+TXN_3831310,CUST_22,Patisserie,Item_8_PAT,15.5,4.0,  62.0  ,UNKNOWN,Online,ERROR,False
+TXN_7833453,CUST_22,Furniture,Item_11_FUR,20.0,6.0,120.0,Cash,In-store,06/02/2024,False
+TXN_1407563,CUST_23,Electric household essentials,Item_15_EHE,26.0,1.0,26.0,ERROR,In-store,2024-09-12,True
+TXN_1056184,UNKNOWN,Beverages,Item_14_BEV,24.5,5.0,122.5,Credit Card,In-store,2024-11-30,False
+TXN_2159886,CUST_23,Butchers,Item_16_BUT,ERROR,3.0,82.5,  Cash  ,In-store,2024-04-19,  True  
+TXN_1751349,CUST_22,Furniture,Item_2_FUR,6.5,3.0,19.5,  Credit Card  ,Online,2024-02-26,True
+TXN_9560804,  CUST_23  ,Butchers,Item_11_BUT,20.0,ERROR,80.0,Digital Wallet,Online,ERROR,False
+TXN_8739336,UNKNOWN,Furniture,Item_16_FUR,27.5,2.0,  55.0  ,Digital Wallet,Online,21/10/2023,UNKNOWN
+TXN_4703372,CUST_23,Patisserie,Item_13_PAT,23.0,9.0,  207.0  ,Digital Wallet,Online,2023-08-29,False
+TXN_8694108,CUST_16,Electric household essentials,ERROR,UNKNOWN,4.0,146.0,Credit Card,In-store,2022-11-20,  True  
+TXN_2279408,CUST_22,Computers and electric accessories,Item_12_CEA,  21.5  ,  9.0  ,193.5,ERROR,Online,2024-08-25,  False  
+TXN_3119913,CUST_16,  Butchers  ,Item_25_BUT,41.0,5.0,ERROR,Digital Wallet,Online,16/08/2024,True
+TXN_4098785,CUST_16,Patisserie,Item_9_PAT,17.0,6.0,102.0,  Digital Wallet  ,In-store,2024-10-09,False
+TXN_4611823,CUST_16,UNKNOWN,Item_2_CEA,6.5,9.0,58.5,Credit Card,In-store,2023-04-08,False
+TXN_3422017,CUST_22,Milk Products,Item_2_MILK,6.5,3.0,19.5,Cash,In-store,28/03/2022,UNKNOWN
+TXN_4743910,CUST_16,Patisserie,Item_9_PAT,17.0,7.0,119.0,  Cash  ,Online,28/06/2023,True
+TXN_1748782,CUST_22,Food,Item_18_FOOD,UNKNOWN,4.0,  122.0  ,Digital Wallet,In-store,2022-11-23,False
+TXN_3245407,CUST_16,Milk Products,Item_3_MILK,8.0,8.0,64.0,Digital Wallet,In-store,ERROR,True
+TXN_6544317,CUST_22,Milk Products,ERROR,20.0,ERROR,  200.0  ,Cash,Online,2022-07-20,False
+TXN_9273608,CUST_22,Butchers,Item_8_BUT,15.5,8.0,124.0,Cash,Online,19/03/2023,False
+TXN_9632054,CUST_16,Patisserie,Item_15_PAT,26.0,9.0,234.0,ERROR,Online,2023-12-14,UNKNOWN
+TXN_9897293,CUST_23,Patisserie,Item_24_PAT,39.5,ERROR,395.0,Cash,UNKNOWN,2023-05-26,ERROR
+TXN_5942806,  CUST_16  ,Patisserie,Item_15_PAT,26.0,10.0,260.0,Cash,In-store,2022-11-13,False
+TXN_4900137,CUST_22,Beverages,Item_15_BEV,26.0,5.0,130.0,Cash,In-store,2022-03-10,ERROR
+TXN_8987762,  CUST_22  ,UNKNOWN,Item_17_CEA,29.0,ERROR,261.0,  Credit Card  ,In-store,2024-11-18,False
+TXN_9717609,  CUST_16  ,Computers and electric accessories,Item_8_CEA,15.5,2.0,31.0,Cash,In-store,2022-12-09,UNKNOWN
+TXN_5993328,CUST_16,Furniture,Item_25_FUR,41.0,1.0,41.0,UNKNOWN,In-store,2022-09-02,True
+TXN_2479039,CUST_16,Food,Item_13_FOOD,23.0,4.0,92.0,Credit Card,In-store,2024-01-29,True
+TXN_8543296,CUST_16,  Beverages  ,  Item_2_BEV  ,6.5,8.0,52.0,Cash,Online,2022-01-11,True
+TXN_1606266,CUST_23,Food,Item_5_FOOD,  11.0  ,ERROR,11.0,Cash,In-store,16/10/2023,True
+TXN_1043899,CUST_16,Patisserie,Item_16_PAT,27.5,  2.0  ,55.0,Cash,ERROR,2024-09-02,True
+TXN_9394458,CUST_22,Patisserie,Item_24_PAT,UNKNOWN,1.0,39.5,ERROR,Online,2022-08-18,True
+TXN_8796772,CUST_22,Computers and electric accessories,Item_12_CEA,21.5,10.0,215.0,Cash,In-store,2024-06-14,False
+TXN_3598923,CUST_16,Computers and electric accessories,Item_5_CEA,  11.0  ,8.0,UNKNOWN,Cash,UNKNOWN,ERROR,False
+TXN_9901111,CUST_23,Milk Products,Item_7_MILK,14.0,3.0,42.0,Cash,Online,2022-11-06,False
+TXN_5449031,CUST_23,  Furniture  ,Item_25_FUR,41.0,4.0,164.0,Digital Wallet,Online,2024-11-22,False
+TXN_1851428,  CUST_22  ,ERROR,Item_23_EHE,38.0,5.0,190.0,Cash,In-store,2024-05-18,True
+TXN_8285743,  CUST_16  ,ERROR,Item_20_PAT,  33.5  ,8.0,268.0,ERROR,Online,  2023-02-17  ,True
+TXN_9210011,ERROR,Furniture,Item_11_FUR,20.0,2.0,40.0,Digital Wallet,Online,05/08/2024,False
+TXN_2919179,CUST_23,Patisserie,Item_1_PAT,  5.0  ,7.0,35.0,Digital Wallet,Online,2022-11-22,True
