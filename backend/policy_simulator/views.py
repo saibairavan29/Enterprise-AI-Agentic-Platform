@@ -1,11 +1,27 @@
+import os
 import json
 import logging
+import threading
 from rest_framework import status, permissions
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from policy_simulator.simulator import WorkforcePolicyImpactSimulator
 
 logger = logging.getLogger('enterprise')
+
+_simulator_lock = threading.Lock()
+_simulation_exec_lock = threading.Lock()
+_simulator_instance = None
+
+
+def _get_simulator():
+    """Return a process-wide thread-safe WorkforcePolicyImpactSimulator singleton."""
+    global _simulator_instance
+    if _simulator_instance is None:
+        with _simulator_lock:
+            if _simulator_instance is None:
+                from policy_simulator.simulator import WorkforcePolicyImpactSimulator
+                _simulator_instance = WorkforcePolicyImpactSimulator()
+    return _simulator_instance
 
 class PolicySimulationEndpoint(APIView):
     """
@@ -25,8 +41,9 @@ class PolicySimulationEndpoint(APIView):
                 # Fallback if payload passes parameters directly
                 policy_changes = {k: v for k, v in data.items() if k not in ['target_filters', 'scenario_name']}
 
-            simulator = WorkforcePolicyImpactSimulator()
-            result = simulator.simulate_scenario(policy_changes, target_filters)
+            simulator = _get_simulator()
+            with _simulation_exec_lock:
+                result = simulator.simulate_scenario(policy_changes, target_filters)
 
             if not result.get('success', True):
                 return Response(result, status=status.HTTP_400_BAD_REQUEST)
@@ -54,10 +71,15 @@ class PolicyConfigEndpoint(APIView):
 
     def get(self, request):
         try:
-            simulator = WorkforcePolicyImpactSimulator()
+            config_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "config"))
+            with open(os.path.join(config_dir, "policy_features.json"), "r", encoding="utf-8") as f:
+                raw_policy_cfg = json.load(f)
+            approved_policies = raw_policy_cfg.get("approved_policy_variables", raw_policy_cfg)
+            with open(os.path.join(config_dir, "model_metadata.json"), "r", encoding="utf-8") as f:
+                model_metadata = json.load(f)
             return Response({
-                "approved_policy_variables": simulator.approved_policies,
-                "model_metadata": simulator.model_metadata
+                "approved_policy_variables": approved_policies,
+                "model_metadata": model_metadata
             }, status=status.HTTP_200_OK)
         except Exception as e:
             logger.error(f"Error retrieving policy config: {str(e)}", exc_info=True)

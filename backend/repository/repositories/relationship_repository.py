@@ -12,4 +12,19 @@ class RelationshipRepository:
         )
 
     def create(self, **fields):
-        return KnowledgeRelationship.objects.create(**fields)
+        rel = KnowledgeRelationship.objects.create(**fields)
+        try:
+            from ekcd.graph_service import UniversalKnowledgeGraphService
+            from knowledge_assistant.orchestrator import DynamicKnowledgeOrchestrator
+
+            kg = UniversalKnowledgeGraphService()
+            for doc in (getattr(rel, "source_document", None), getattr(rel, "target_document", None)):
+                if doc is not None:
+                    meta = doc.metadata or {}
+                    rtype = meta.get("repository_type") or (doc.folder.repository_type if doc.folder else "team")
+                    uid = doc.owner_id or meta.get("owner_id")
+                    kg.invalidate_scope(repository_type=rtype, user_id=uid)
+            DynamicKnowledgeOrchestrator.invalidate_response_cache()
+        except Exception:
+            pass
+        return rel

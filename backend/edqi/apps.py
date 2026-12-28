@@ -11,16 +11,25 @@ class EdqiConfig(AppConfig):
         # Auto-register pre-existing model artifacts from project folder
         try:
             import os
+            from pathlib import Path
+            from django.conf import settings
             from edqi.ml_engine.models import TrainedModel
-            base_dir = r'E:\project final year\Enterprise-AI-Agentic-Platform\trained_models'
-            pipeline_path = os.path.join(base_dir, 'pipelines', 'feature_pipeline.joblib')
-            
+
+            repo_root = Path(settings.BASE_DIR).parent
+            env_models_dir = os.getenv('TRAINED_MODELS_DIR', '').strip()
+            if env_models_dir:
+                base_dir = Path(env_models_dir) if os.path.isabs(env_models_dir) else (repo_root / env_models_dir)
+            else:
+                base_dir = repo_root / 'trained_models'
+
+            pipeline_path = str(Path(settings.BASE_DIR) / 'edqi' / 'ml_engine' / 'artifacts' / 'common' / 'feature_pipeline.joblib')
+
             artifacts = [
-                ("XGB_v1.0.0_20260922_102725", "XGBoost", "v1.0.0", os.path.join(base_dir, 'xgboost', 'XGB_v1.0.0_20260922_102725', 'classifier.joblib')),
-                ("RF_v1.0.0_20260922_102725", "Random Forest", "v1.0.0", os.path.join(base_dir, 'random_forest', 'RF_v1.0.0_20260922_102725', 'classifier.joblib')),
-                ("ISO_v1.0.0_20260922_102725", "Isolation Forest", "v1.0.0", os.path.join(base_dir, 'isolation_forest', 'ISO_v1.0.0_20260922_102725', 'detector.joblib')),
+                ("XGB_v2.0.0_20261004_080209", "XGBoost", "2.0.0", str(base_dir / 'xgboost' / 'XGB_v2.0.0_20261004_080209' / 'classifier.joblib')),
+                ("RF_v2.0.0_20261004_080209", "Random Forest", "2.0.0", str(base_dir / 'random_forest' / 'RF_v2.0.0_20261004_080209' / 'classifier.joblib')),
+                ("ISO_v1.0.0_20260922_102725", "Isolation Forest", "1.0.0", str(base_dir / 'isolation_forest' / 'ISO_v1.0.0_20260922_102725' / 'detector.joblib')),
             ]
-            
+
             for model_name, algo, ver, m_path in artifacts:
                 if os.path.exists(m_path):
                     TrainedModel.objects.update_or_create(
@@ -28,7 +37,7 @@ class EdqiConfig(AppConfig):
                         defaults={
                             "algorithm": algo,
                             "version": ver,
-                            "dataset_version": "v2.0.0",
+                            "dataset_version": "AB_NYC_2019_v2",
                             "model_path": m_path,
                             "pipeline_path": pipeline_path,
                             "feature_count": 10,

@@ -7,7 +7,6 @@ from rest_framework.response import Response
 from rest_framework.parsers import MultiPartParser, FormParser
 
 from .serializers import DocumentUploadSerializer
-from .services.upload_service import DocumentUploadService
 
 logger = logging.getLogger('enterprise')
 
@@ -30,6 +29,7 @@ class DocumentUploadView(APIView):
         
         try:
             # Instantiate the upload service with retry resilience for transient SQLite locks
+            from .services.upload_service import DocumentUploadService
             upload_service = DocumentUploadService()
             doc = None
             max_retries = 3

@@ -73,3 +73,6 @@ datasets/
 *.csv
 sample_dirty_*.json
 backend/reports/
+
+# Offline transfer bundle (duplicates HF cache & oversized >100 MB weights)
+MISSING_ASSETS_TRANSFER_PACKAGE/

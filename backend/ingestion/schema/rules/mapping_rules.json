@@ -34,12 +34,19 @@
         "joining date",
         "join date",
         "date joined",
-        "doj"
+        "doj",
+        "hire date",
+        "hire_date",
+        "start date"
     ],
     "salary": [
         "salary",
         "basic salary",
         "gross salary",
-        "monthly salary"
+        "monthly salary",
+        "monthlyincome",
+        "monthly income",
+        "annual salary",
+        "compensation"
     ]
 }

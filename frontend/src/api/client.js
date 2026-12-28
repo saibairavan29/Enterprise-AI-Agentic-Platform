@@ -23,43 +23,77 @@ client.interceptors.request.use(
   }
 );
 
+let refreshPromise = null;
+
+const clearAuthAndNotify = () => {
+  localStorage.removeItem('access_token');
+  localStorage.removeItem('refresh_token');
+  window.dispatchEvent(new Event('auth-logout'));
+};
+
+const isJwtLike = (token) => {
+  if (typeof token !== 'string') return false;
+  const trimmed = token.trim();
+  if (!trimmed) return false;
+  const parts = trimmed.split('.');
+  return parts.length === 3 && parts.every((p) => p.length > 0);
+};
+
 // Response Interceptor: Handle token refresh on 401 Unauthorized
 client.interceptors.response.use(
   (response) => response,
   async (error) => {
-    const originalRequest = error.config;
-    
+    const originalRequest = error.config || {};
+    const reqUrl = String(originalRequest.url || '');
+
+    // Never attempt token refresh on login or refresh endpoint failures
+    if (reqUrl.includes('auth/login')) {
+      return Promise.reject(error);
+    }
+
     // Check if error status is 401 and not already retried
     if (error.response && error.response.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
       const refreshToken = localStorage.getItem('refresh_token');
-      
-      if (refreshToken) {
-        try {
-          // Attempt token refresh
-          // Note: we use direct axios here to prevent infinite loop
-          const response = await axios.post(`${API_URL}auth/login/refresh/`, {
-            refresh: refreshToken,
-          });
-          
-          if (response.status === 200) {
-            const { access } = response.data.data;
-            localStorage.setItem('access_token', access);
-            
-            // Retry the original request with new token
-            originalRequest.headers.Authorization = `Bearer ${access}`;
-            return client(originalRequest);
-          }
-        } catch (refreshError) {
-          // Token refresh failed, user session is invalid. Trigger logout event.
-          console.error('Refresh token expired or invalid:', refreshError);
-          localStorage.removeItem('access_token');
-          localStorage.removeItem('refresh_token');
-          window.dispatchEvent(new Event('auth-logout'));
+
+      if (!isJwtLike(refreshToken)) {
+        clearAuthAndNotify();
+        return Promise.reject(error);
+      }
+
+      try {
+        // Reuse a single in-flight refresh promise across concurrent 401 responses
+        if (!refreshPromise) {
+          refreshPromise = axios
+            .post(`${API_URL}auth/login/refresh/`, { refresh: refreshToken })
+            .then((res) => {
+              const payload = res.data?.data || {};
+              const access = payload.access;
+              const rotatedRefresh = payload.refresh;
+              if (!access) {
+                throw new Error('Missing access token in refresh response');
+              }
+              localStorage.setItem('access_token', access);
+              if (rotatedRefresh) {
+                localStorage.setItem('refresh_token', rotatedRefresh);
+              }
+              return access;
+            })
+            .finally(() => {
+              refreshPromise = null;
+            });
         }
+
+        const newAccess = await refreshPromise;
+        originalRequest.headers = originalRequest.headers || {};
+        originalRequest.headers.Authorization = `Bearer ${newAccess}`;
+        return client(originalRequest);
+      } catch (refreshError) {
+        console.error('Refresh token expired or invalid:', refreshError);
+        clearAuthAndNotify();
       }
     }
-    
+
     return Promise.reject(error);
   }
 );

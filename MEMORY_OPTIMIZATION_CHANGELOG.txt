@@ -1,0 +1,50 @@
+================================================================================
+MEMORY OPTIMIZATION CHANGELOG
+================================================================================
+Backup Directory:
+C:\Users\saib4\.gemini\antigravity\brain\55422b77-3727-4b21-85b0-7d723e1d08eb\scratch\backups_memopt_20261220_1815
+
+Modified Files:
+1. frontend/src/pages/DataQualityExplainability.jsx
+   Reason: Prevent automatic POST /api/v1/edqi/assess/ execution when opening
+   EDQI or switching repository tabs; keep manual Run Assessment intact.
+
+2. backend/edqi/explainability/views.py
+   Reason: Use openpyxl read_only=True + wb.close() for Excel assessment, stream
+   CSV rows via io.TextIOWrapper without splitlines()/list() copies, and release
+   file_bytes immediately after parsing.
+
+3. backend/edqi/explainability/cache/explanation_cache.py
+   Reason: Replace unbounded MemoryCache._store dict with thread-safe OrderedDict
+   (max_entries=128) and monotonic TTL expiration.
+
+4. backend/edqi/ml_engine/repositories/model_repository.py
+   Reason: Add threading.Lock() and bounded OrderedDict (max_cached_models=8)
+   to prevent concurrent duplicate loading and unbounded model retention.
+
+5. backend/edqi/explainability/explanation_service.py
+   Reason: Cache SHAPTreeExplainer per (model_path, classifier) in a bounded
+   thread-safe OrderedDict (maxsize=4) instead of recreating it per cache miss.
+
+6. backend/edqi/explainability/engines/shap_engine.py
+   Reason: Cache underlying shap.TreeExplainer(model) inside SHAPTreeExplainer
+   (bounded maxsize=4, thread-safe) so explainer reuse avoids rebuilding trees.
+
+7. backend/edqi/explainability/repositories/explainability_repository.py
+   Reason: Add select_related('prediction__knowledge_record__knowledge_document__source_document')
+   to list_reports() to eliminate N+1 ORM queries on explanation history.
+
+8. backend/policy_simulator/views.py
+   Reason: Read static JSON config directly in PolicyConfigEndpoint.get() and
+   lazy-import WorkforcePolicyImpactSimulator inside _get_simulator() so opening
+   Policy Simulator does not deserialize random_forest_pipeline.joblib or TreeSHAP.
+
+9. backend/policy_simulator/simulator.py
+   Reason: Reduce _max_baseline_cache_entries from 16 to 4 to bound cached
+   baseline TreeSHAP matrices in memory.
+
+10. backend/ingestion/tasks.py
+    Reason: Move EmailCollectorService, DocumentUploadService, and
+    IngestionOrchestrationService imports inside task functions so Celery Beat
+    autodiscovery does not eagerly import the ingestion orchestration stack.
+================================================================================

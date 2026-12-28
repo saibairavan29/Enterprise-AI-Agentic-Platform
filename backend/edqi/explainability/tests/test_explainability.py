@@ -185,3 +185,98 @@ class ExplainabilityTestCase(TestCase):
         res_stats = self.client.get(url_stats)
         self.assertEqual(res_stats.status_code, status.HTTP_200_OK)
         self.assertIn("total_explanations", res_stats.data)
+
+    def test_history_pagination_and_validation(self):
+        from datetime import timedelta
+        from django.utils import timezone
+        # Create 30 reports so we span 2 default pages (25 + 5)
+        now = timezone.now()
+        reports = [
+            ExplainabilityReport.objects.create(
+                prediction=self.prediction,
+                trained_model=self.active_model,
+                overall_prediction="Excellent",
+                confidence_score=0.95,
+                base_value=0.5,
+                predicted_probability={"Excellent": 0.95},
+                top_positive_features=[],
+                top_negative_features=[],
+                feature_importance={},
+                raw_shap_values={"quality_score": 0.1},
+                normalized_shap_values={"quality_score": 100.0},
+                recommendations=[],
+                summary=f"Summary {i}",
+                explainer_name="EDQI Engine",
+                explainer_version="1.0",
+                model_algorithm="Random Forest",
+                model_version="1.0.0",
+                dataset_version="1.0",
+                feature_version="1.0",
+            )
+            for i in range(30)
+        ]
+        for idx, r in enumerate(reports):
+            ExplainabilityReport.objects.filter(pk=r.pk).update(created_at=now + timedelta(seconds=idx))
+
+        url = reverse('explain-history')
+        r1 = self.client.get(url)
+        self.assertEqual(r1.status_code, status.HTTP_200_OK)
+        self.assertEqual(r1.data["count"], 30)
+        self.assertEqual(r1.data["page"], 1)
+        self.assertEqual(r1.data["page_size"], 25)
+        self.assertTrue(r1.data["next"])
+        self.assertFalse(r1.data["previous"])
+        self.assertEqual(len(r1.data["results"]), 25)
+        # Newest-first ordering
+        self.assertEqual(r1.data["results"][0]["report_id"], str(reports[-1].report_id))
+
+        r2 = self.client.get(url, {"page": 2, "page_size": 25})
+        self.assertEqual(r2.status_code, status.HTTP_200_OK)
+        self.assertFalse(r2.data["next"])
+        self.assertTrue(r2.data["previous"])
+        self.assertEqual(len(r2.data["results"]), 5)
+        ids1 = {x["report_id"] for x in r1.data["results"]}
+        ids2 = {x["report_id"] for x in r2.data["results"]}
+        self.assertEqual(len(ids1.intersection(ids2)), 0)
+
+        # Max page_size enforced at 100
+        r_max = self.client.get(url, {"page": 1, "page_size": 500})
+        self.assertEqual(r_max.status_code, status.HTTP_200_OK)
+        self.assertEqual(r_max.data["page_size"], 100)
+
+        # Invalid page / page_size return 400
+        self.assertEqual(self.client.get(url, {"page": 0}).status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(self.client.get(url, {"page": "abc"}).status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(self.client.get(url, {"page_size": -5}).status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_detail_uses_persisted_without_recomputing(self):
+        from unittest.mock import patch
+        rep = ExplainabilityReport.objects.create(
+            prediction=self.prediction,
+            trained_model=self.active_model,
+            overall_prediction="Excellent",
+            confidence_score=0.99,
+            base_value=0.5,
+            predicted_probability={"Excellent": 0.99},
+            top_positive_features=[{"feature": "quality_score", "shap_value": 0.4}],
+            top_negative_features=[],
+            feature_importance={"quality_score": 100.0},
+            raw_shap_values={"quality_score": 0.4},
+            normalized_shap_values={"quality_score": 100.0},
+            recommendations=[{"recommendation_type": "NONE"}],
+            summary="Persisted explanation summary.",
+            explainer_name="EDQI Engine",
+            explainer_version="1.0",
+            model_algorithm="Random Forest",
+            model_version="1.0.0",
+            dataset_version="1.0",
+            feature_version="1.0",
+        )
+        url = reverse('explain-detail', kwargs={'pk': rep.report_id})
+        with patch('edqi.explainability.explanation_service.ExplanationService.get_explanation_for_prediction') as mock_gen:
+            res = self.client.get(url)
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        mock_gen.assert_not_called()
+        self.assertEqual(res.data["summary"], "Persisted explanation summary.")
+        self.assertEqual(res.data["raw_shap_values"], {"quality_score": 0.4})
+        self.assertIn("source_provenance", res.data)

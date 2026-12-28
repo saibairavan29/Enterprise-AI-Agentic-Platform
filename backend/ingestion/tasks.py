@@ -8,9 +8,6 @@ from celery import shared_task
 
 from common.path_utils import get_file_type_folder
 from .models import ProcessedEmail, Document
-from .services.email_collector_service import EmailCollectorService
-from .services.upload_service import DocumentUploadService
-from .orchestration.services.orchestration_service import IngestionOrchestrationService
 
 logger = logging.getLogger('enterprise')
 User = get_user_model()
@@ -39,6 +36,7 @@ def poll_gmail_inbox_task():
     """
     logger.info("Celery Beat: Polling Gmail IMAP enterprise mailbox...")
     try:
+        from .services.email_collector_service import EmailCollectorService
         collector = EmailCollectorService()
         new_emails = collector.fetch_new_emails()
         dispatched_count = 0
@@ -86,6 +84,7 @@ def process_email_message_task(email_data: Dict[str, Any]):
 
     logger.info(f"Celery Worker: Processing email '{subject}' from {sender} (Message-ID: {msg_id})")
 
+    from .services.email_collector_service import EmailCollectorService
     collector = EmailCollectorService()
     if not collector.is_authorized_sender(sender):
         logger.warning(f"Rejecting email processing for unauthorized sender '{sender}' (Message-ID: {msg_id})")
@@ -99,15 +98,15 @@ def process_email_message_task(email_data: Dict[str, Any]):
                 'has_attachments': len(attachments) > 0,
                 'attachment_count': len(attachments),
                 'attachment_names': [att.get('filename') for att in attachments if att.get('filename')],
-                'status': 'REJECTED_UNAUTHORIZED',
+                'status': 'REJECTED',
                 'error_message': f"Unauthorized sender: {sender}"
             }
         )
-        if processed_record.status != 'REJECTED_UNAUTHORIZED':
-            processed_record.status = 'REJECTED_UNAUTHORIZED'
+        if processed_record.status != 'REJECTED':
+            processed_record.status = 'REJECTED'
             processed_record.error_message = f"Unauthorized sender: {sender}"
             processed_record.save()
-        return {"status": "REJECTED_UNAUTHORIZED", "message_id": msg_id, "reason": f"Unauthorized sender: {sender}"}
+        return {"status": "REJECTED", "message_id": msg_id, "reason": f"Unauthorized sender: {sender}"}
 
     # 1. Idempotency Check
     existing_proc = ProcessedEmail.objects.filter(message_id=msg_id).first()
@@ -135,6 +134,8 @@ def process_email_message_task(email_data: Dict[str, Any]):
     created_documents = []
 
     try:
+        from .services.upload_service import DocumentUploadService
+        from .orchestration.services.orchestration_service import IngestionOrchestrationService
         upload_service = DocumentUploadService()
         orchestrator = IngestionOrchestrationService()
 

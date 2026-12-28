@@ -76,17 +76,21 @@ class FieldResolver:
                         "resolved_field": canonical,
                         "resolution_confidence": "LOW"
                     }
-                # Shares first 4 characters with canonical
+                # Shares first 4 characters with canonical (require >= 0.5 length similarity to reject unrelated long fields)
                 if len(clean_canonical) >= 4 and clean_raw[:4] == clean_canonical[:4]:
+                    if (min(len(clean_raw), len(clean_canonical)) / float(max(len(clean_raw), len(clean_canonical)))) < 0.5:
+                        continue
                     if canonical == "employee_id" and any(x in clean_raw for x in ["name", "desc", "status", "state", "type", "count"]):
                         continue
                     return {
                         "resolved_field": canonical,
                         "resolution_confidence": "LOW"
                     }
-                # Shares first 4 characters with any alias
+                # Shares first 4 characters with any alias (require >= 0.5 length similarity)
                 for alias in clean_aliases:
                     if len(alias) >= 4 and clean_raw[:4] == alias[:4]:
+                        if (min(len(clean_raw), len(alias)) / float(max(len(clean_raw), len(alias)))) < 0.5:
+                            continue
                         if canonical == "employee_id" and any(x in clean_raw for x in ["name", "desc", "status", "state", "type", "count"]):
                             continue
                         return {

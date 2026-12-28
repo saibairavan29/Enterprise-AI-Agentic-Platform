@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'drf_yasg',
     
     # Modular Enterprise Apps
-    'core',
+    'core.apps.CoreConfig',
     'authentication',
     'ingestion',
     'edqi',
@@ -81,58 +81,29 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'enterprise_platform.wsgi.application'
 
-# Database Configuration
-# Default to local SQLite3 database for single-machine deployment, or PostgreSQL if USE_POSTGRES=True
-USE_POSTGRES = os.getenv('USE_POSTGRES', 'False').lower() in ('true', '1', 'yes')
+# Database Configuration (PostgreSQL primary with controlled SQLite fallback at startup)
+from enterprise_platform.db_config import build_initial_database_config
+DATABASES, _DB_STATE = build_initial_database_config(BASE_DIR)
+PRIMARY_DB_ENGINE = _DB_STATE['PRIMARY_DB_ENGINE']
+ALLOW_SQLITE_FALLBACK = _DB_STATE['ALLOW_SQLITE_FALLBACK']
+SQLITE_DB_PATH = _DB_STATE['SQLITE_DB_PATH']
+DB_FALLBACK_ACTIVE = _DB_STATE['DB_FALLBACK_ACTIVE']
+DB_DIAGNOSTIC_ERROR = _DB_STATE['DB_DIAGNOSTIC_ERROR']
+DB_INITIALIZED = _DB_STATE['DB_INITIALIZED']
 
-if USE_POSTGRES:
-    try:
-        import psycopg2
-        conn = psycopg2.connect(
-            dbname=os.getenv('DB_NAME', 'enterprise_db'),
-            user=os.getenv('DB_USER', 'postgres'),
-            password=os.getenv('DB_PASSWORD', 'postgres'),
-            host=os.getenv('DB_HOST', 'localhost'),
-            port=os.getenv('DB_PORT', '5432'),
-            connect_timeout=1
-        )
-        conn.close()
-        DATABASES = {
-            'default': {
-                'ENGINE': 'django.db.backends.postgresql',
-                'NAME': os.getenv('DB_NAME', 'enterprise_db'),
-                'USER': os.getenv('DB_USER', 'postgres'),
-                'PASSWORD': os.getenv('DB_PASSWORD', 'postgres'),
-                'HOST': os.getenv('DB_HOST', 'localhost'),
-                'PORT': os.getenv('DB_PORT', '5432'),
-            }
-        }
-    except Exception:
-        USE_POSTGRES = False
+from django.db.backends.signals import connection_created
+from django.dispatch import receiver
 
-if not USE_POSTGRES:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
-            'OPTIONS': {
-                'timeout': 60,
-            },
-        }
-    }
-    from django.db.backends.signals import connection_created
-    from django.dispatch import receiver
-
-    @receiver(connection_created)
-    def configure_sqlite_pragmas(sender, connection, **kwargs):
-        if connection.vendor == 'sqlite':
-            try:
-                cursor = connection.cursor()
-                cursor.execute('PRAGMA busy_timeout = 60000;')
-                cursor.execute('PRAGMA temp_store = MEMORY;')
-                cursor.execute('PRAGMA synchronous = NORMAL;')
-            except Exception:
-                pass
+@receiver(connection_created)
+def configure_sqlite_pragmas(sender, connection, **kwargs):
+    if connection.vendor == 'sqlite':
+        try:
+            cursor = connection.cursor()
+            cursor.execute('PRAGMA busy_timeout = 60000;')
+            cursor.execute('PRAGMA temp_store = MEMORY;')
+            cursor.execute('PRAGMA synchronous = NORMAL;')
+        except Exception:
+            pass
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -172,7 +143,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOWED_ORIGINS = [
     origin.strip() for origin in os.getenv('CORS_ALLOWED_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000').split(',') if origin
 ]
-CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_ALL_ORIGINS = os.getenv('CORS_ALLOW_ALL_ORIGINS', 'False').lower() in ('true', '1', 'yes')
 CORS_ALLOW_CREDENTIALS = True
 
 # REST Framework Configuration
@@ -272,8 +243,8 @@ CELERY_BEAT_SCHEDULE = {
 # Enterprise Gmail IMAP Ingestion Configuration
 EMAIL_HOST = os.getenv('EMAIL_HOST', 'imap.gmail.com')
 EMAIL_PORT = int(os.getenv('EMAIL_PORT', '993'))
-EMAIL_USERNAME = os.getenv('EMAIL_USERNAME', 'erpsystementerprises@gmail.com')
-EMAIL_APP_PASSWORD = os.getenv('EMAIL_APP_PASSWORD', 'ayau xtmx xpkv ebal')
+EMAIL_USERNAME = os.getenv('EMAIL_USERNAME', '')
+EMAIL_APP_PASSWORD = os.getenv('EMAIL_APP_PASSWORD', '')
 
 # Authorized Enterprise Email Senders (Read from environment variable AUTHORIZED_EMAIL_SENDERS)
 _default_authorized_senders = [

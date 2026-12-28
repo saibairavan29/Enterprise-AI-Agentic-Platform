@@ -6,7 +6,8 @@ import json
 import joblib
 import numpy as np
 import pandas as pd
-from django.test import TestCase, Client
+from unittest.mock import patch
+from django.test import TestCase, Client, tag
 from django.urls import reverse
 from rest_framework import status
 from policy_simulator.simulator import WorkforcePolicyImpactSimulator
@@ -20,12 +21,29 @@ class PolicySimulatorTestCase(TestCase):
     reproducibility, and non-retraining constraints.
     """
 
-    def setUp(self):
-        self.client = Client()
-        self.simulator = WorkforcePolicyImpactSimulator()
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        from policy_simulator.views import _get_simulator
+        cls.simulator = _get_simulator()
         p1 = os.path.abspath("config/random_forest_pipeline.joblib")
         p2 = os.path.abspath("backend/config/random_forest_pipeline.joblib")
-        self.artifact_path = p1 if os.path.exists(p1) else p2
+        cls.artifact_path = p1 if os.path.exists(p1) else p2
+        cls._ollama_patcher = patch.object(
+            WorkforcePolicyImpactSimulator,
+            "_synthesize_ai_insight",
+            return_value="Deterministic test insight: policy simulation completed.",
+        )
+        cls._ollama_patcher.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        if hasattr(cls, "_ollama_patcher"):
+            cls._ollama_patcher.stop()
+        super().tearDownClass()
+
+    def setUp(self):
+        self.client = Client()
 
     def test_01_model_and_preprocessor_loading(self):
         """Test 1: Verify model pipeline artifact and preprocessor load successfully."""
@@ -248,5 +266,17 @@ class PolicySimulatorTestCase(TestCase):
         self.assertEqual(len_after, scen_count)
         self.assertEqual(len_reduced + len_still, base_count)
         self.assertEqual(len_still + len_newly, scen_count)
+
+
+class PolicySimulatorLiveLLMTestCase(TestCase):
+    """Explicit live Ollama integration test for Policy Simulator executive synthesis."""
+
+    @tag('live_llm')
+    def test_live_ollama_policy_insight(self):
+        from policy_simulator.views import _get_simulator
+        sim = _get_simulator()
+        res = sim.simulate_scenario({"OverTime": "No"})
+        self.assertTrue(res["success"])
+        self.assertTrue(len(res.get("ai_decision_insight", "")) > 0)
 
 

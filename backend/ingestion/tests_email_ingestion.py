@@ -295,10 +295,10 @@ class EnterpriseEmailIngestionTestCase(TestCase):
         )
         parsed_unauth = self.collector.parse_raw_email(raw_unauth_email)
         res_unauth = process_email_message_task(parsed_unauth)
-        self.assertEqual(res_unauth["status"], "REJECTED_UNAUTHORIZED")
+        self.assertEqual(res_unauth["status"], "REJECTED")
 
         proc_unauth = ProcessedEmail.objects.get(message_id="TEST_MSG_UNAUTH_001@mail.gmail.com")
-        self.assertEqual(proc_unauth.status, "REJECTED_UNAUTHORIZED")
+        self.assertEqual(proc_unauth.status, "REJECTED")
         self.assertIn("Unauthorized sender", proc_unauth.error_message)
 
     def test_08_verify_repository_destination_paths(self):
@@ -321,7 +321,7 @@ class EnterpriseEmailIngestionTestCase(TestCase):
         Image.new('RGB', (20, 20), color='blue').save(buf, format='PNG')
         png_bytes = buf.getvalue()
         from pathlib import Path
-        excel_path = Path(r"C:\Users\yogeshwaran\Downloads\training_development_dataset_50_programs.xlsx")
+        excel_path = Path(__file__).resolve().parents[2] / "Testing" / "TestFiles" / "employee_data.xlsx"
         excel_bytes = excel_path.read_bytes()
         json_bytes = b'{"status": "ok", "items": [1, 2, 3]}'
 

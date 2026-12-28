@@ -1788,7 +1788,7 @@ const Dashboard = () => {
               </div>
             </div>
             <div className="glass-panel p-2 bg-white rounded-3 border">
-              <PolicyImpactSimulator />
+              <PolicyImpactSimulator onBack={() => setActiveTab('dashboard')} />
             </div>
           </>
         )}

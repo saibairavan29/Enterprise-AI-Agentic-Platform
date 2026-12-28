@@ -87,7 +87,7 @@ const EmployeeDirectory = () => {
 
     if (records && records.length > 0) {
       records.forEach(r => {
-        const data = r.canonical_data || r.employee_details || r;
+        const data = r.employee_details || r.canonical_data || r;
         if (data && typeof data === 'object') {
           Object.keys(data).forEach(k => {
             const kClean = String(k).trim();
@@ -193,7 +193,7 @@ const EmployeeDirectory = () => {
       .then(res => {
         const records = Array.isArray(res.data) ? res.data : (res.data.results || res.data.data || []);
         if (records.length > 0) {
-          const rows = records.slice(0, 8).map(r => r.canonical_data || {});
+          const rows = records.slice(0, 8).map(r => r.employee_details || r.canonical_data || {});
           const headers = Array.from(new Set(rows.flatMap(r => Object.keys(r))));
           setStackPreviewHeaders(headers);
           setStackPreviewRows(rows);
@@ -366,7 +366,7 @@ const EmployeeDirectory = () => {
 
   const getEmpDataVal = (emp, fieldName) => {
     if (!emp) return 'N/A';
-    const details = emp.canonical_data || emp.employee_details || emp;
+    const details = emp.employee_details || emp.canonical_data || emp;
     if (!details || typeof details !== 'object') return 'N/A';
 
     let val = details[fieldName] !== undefined ? details[fieldName] : emp[fieldName];
@@ -424,7 +424,7 @@ const EmployeeDirectory = () => {
 
   const filteredEmployees = safeEmployees.filter(emp => {
     if (!emp) return false;
-    const details = emp.canonical_data || emp.employee_details || emp;
+    const details = emp.employee_details || emp.canonical_data || emp;
 
     if (searchQuery.trim()) {
       const searchLower = searchQuery.toLowerCase();
@@ -567,7 +567,7 @@ const EmployeeDirectory = () => {
   const openEditModal = (emp, e) => {
     if (e) e.stopPropagation();
     setEditingEmp(emp);
-    const details = emp.canonical_data || emp.employee_details || emp;
+    const details = emp.employee_details || emp.canonical_data || emp;
     const initialForm = {};
     activeSchema.forEach(col => {
       initialForm[col.key] = details[col.key] !== undefined ? details[col.key] : '';
@@ -890,7 +890,7 @@ const EmployeeDirectory = () => {
                   </button>
                 </div>
 
-                {Object.entries(selectedEmp.canonical_data || selectedEmp.employee_details || selectedEmp).map(([key, val]) => {
+                {Object.entries(selectedEmp.employee_details || selectedEmp.canonical_data || selectedEmp).map(([key, val]) => {
                   if (['id', 'knowledge_document', 'created_at', 'updated_at', 'canonical_data', 'employee_details'].includes(key)) return null;
                   const label = formatLabel(key);
                   const isSalary = key.toLowerCase().includes('salary') || key.toLowerCase().includes('pay');

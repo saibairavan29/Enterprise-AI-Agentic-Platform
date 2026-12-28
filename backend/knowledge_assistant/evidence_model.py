@@ -65,6 +65,6 @@ class EvidenceItem:
         elif self.content_type == "KG_FACT":
             return f"Enterprise Connection ({self.filename}): {self.content}"
         elif isinstance(self.content, dict):
-            return f"Structured Item ({self.filename}):\n" + json.dumps(self.content, indent=2)
+            return f"Structured Item ({self.filename}):\n" + json.dumps(self.content, indent=2, default=str)
         else:
             return f"Source Content ({self.filename} - {self.page_or_section or 'Main'}):\n{str(self.content).strip()}"

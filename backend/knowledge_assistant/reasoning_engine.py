@@ -31,10 +31,13 @@ class EnterpriseReasoningEngine:
 
         query_lower = query.lower()
         if intent == "DOCUMENT_SUMMARY" or any(k in query_lower for k in ["summary", "summarize", "overview", "give summary", "tell me about"]):
-            # Preserve original page/chunk sequence across all pages
+            # Preserve original page/section sequence across all blocks
             return sorted(
                 document_evidence,
-                key=lambda x: x.get('location_meta', {}).get('page', 0) if isinstance(x, dict) else 0
+                key=lambda x: (
+                    x.get('location_meta', {}).get('page', 0) if isinstance(x, dict) else 0,
+                    x.get('location_meta', {}).get('section_index', 0) if isinstance(x, dict) else 0,
+                )
             )
 
         stop_words = {
@@ -114,8 +117,10 @@ class EnterpriseReasoningEngine:
         query_lower = query.lower()
         plan = plan or {}
 
-        # 1. Conflict-Aware Reasoning
-        if intent in ["CONFLICT_DETECTION", "DUPLICATE_DETECTION"] or any(k in query_lower for k in ["conflict", "contradict", "discrepancy", "mismatch", "inconsistent"]):
+        # 1. Conflict-Aware Reasoning (do not hijack explicit DOCUMENT_SUMMARY requests)
+        if intent in ["CONFLICT_DETECTION", "DUPLICATE_DETECTION"] or (
+            intent != "DOCUMENT_SUMMARY" and any(k in query_lower for k in ["conflict", "contradict", "discrepancy", "mismatch", "inconsistent"])
+        ):
             return "CONFLICT_AWARE_REASONING"
 
         # 2. Deterministic Aggregation / Metrics Calculation
@@ -137,8 +142,25 @@ class EnterpriseReasoningEngine:
         if intent == "COMPARISON" or any(k in query_lower for k in ["compare", "versus", "vs", "difference between", "how does x differ", "better", "higher", "lower"]):
             return "COMPARISON"
 
-        # 5. Knowledge Graph Multi-Hop Relationship Reasoning
-        if intent in ["KG_MULTI_HOP", "CROSS_SOURCE_ANALYSIS"] or any(k in query_lower for k in ["relationship between", "how is connected", "relate to", "connects"]):
+        # 5. Multi-Indicator Business Analysis & Knowledge Graph Multi-Hop Relationship Reasoning
+        is_multi_indicator_business = any(
+            k in query_lower
+            for k in ["financial", "revenue", "expenses", "profit", "margin", "customer", "retention", "growth", "business indicators", "kpi"]
+        )
+        if is_multi_indicator_business and intent not in ["DOCUMENT_SUMMARY", "UNSUPPORTED_QUERY"] and (document_evidence or kg_evidence):
+            indicator_groups = [
+                any(k in query_lower for k in ["financial", "revenue", "expenses", "profit", "margin", "sales", "budget"]),
+                any(k in query_lower for k in ["employee", "headcount", "staff", "department", "performance score", "salary"]),
+                any(k in query_lower for k in ["customer", "retention", "acquisition", "churn", "growth", "client"]),
+                "business indicators" in query_lower or "relationship between" in query_lower,
+            ]
+            if sum(1 for g in indicator_groups if g) >= 2:
+                return "MULTI_INDICATOR_ANALYSIS"
+
+        if not is_multi_indicator_business and (
+            intent in ["KG_MULTI_HOP", "CROSS_SOURCE_ANALYSIS"]
+            or any(k in query_lower for k in ["relationship between", "how is connected", "relate to", "connects"])
+        ):
             return "KG_MULTI_HOP_REASONING"
 
         # Conversational / Greeting Failsafe
@@ -188,12 +210,16 @@ class EnterpriseReasoningEngine:
         eval_evidence = ranked_evidence if ranked_evidence else document_evidence
 
         query_lower = query.lower()
+        is_multi_indicator = any(
+            k in query_lower
+            for k in ["financial", "revenue", "expenses", "profit", "margin", "customer", "retention", "growth", "business indicators", "kpi"]
+        )
         is_summary_req = (
             intent in ["DOCUMENT_SUMMARY", "DOCUMENT_ANALYSIS"] or 
             bool(plan and plan.get("target_documents")) or 
             any(k in query_lower for k in ["summary", "summarize", "overview", "give summary", "tell me about", "retrieve", "list", "extract", "pages", "page", "all", "raw"])
         )
-        max_facts = 50 if is_summary_req else 5
+        max_facts = 50 if is_summary_req else (15 if is_multi_indicator else 5)
 
         # Extract provenance and verified facts from query-relevant evidence or full document sequence
         for idx, doc in enumerate(eval_evidence[:max_facts], 1):
@@ -213,7 +239,7 @@ class EnterpriseReasoningEngine:
                 provenance.append({
                     "source": src,
                     "category": cat,
-                    "confidence": doc.get("confidence", "90.0%") if isinstance(doc, dict) else "90.0%"
+                    "support_status": "Supported by Source",
                 })
 
         # Extract relationships from KG
@@ -248,10 +274,26 @@ class EnterpriseReasoningEngine:
             conflicts, grounded_conclusion = self._reason_conflict_aware(verified_facts)
         elif operation == "TEMPORAL_CHANGE":
             grounded_conclusion = self._reason_temporal_diff(verified_facts)
+        elif operation == "MULTI_INDICATOR_ANALYSIS":
+            is_supported, multi_unsup, grounded_conclusion = self._reason_multi_indicator_analysis(query, verified_facts, kg_evidence)
+            if multi_unsup:
+                unsupported_claims.extend(multi_unsup)
         elif operation == "EVIDENCE_VALIDATION":
             is_supported, unsupported_claims, grounded_conclusion = self._reason_evidence_validation(query, verified_facts, kg_evidence)
         else: # FACT_RETRIEVAL
-            grounded_conclusion = self._reason_fact_retrieval(query, verified_facts, plan)
+            is_greeting = query_lower.strip() in ["hi", "hello", "hey", "greetings", "good morning", "good afternoon"]
+            if not is_greeting and intent not in ("DOCUMENT_SUMMARY", "DOCUMENT_ANALYSIS"):
+                val_ok, val_unsup, val_conc = self._reason_evidence_validation(query, verified_facts, kg_evidence)
+                if not val_ok:
+                    is_supported = False
+                    unsupported_claims.extend(val_unsup)
+                    grounded_conclusion = val_conc
+                else:
+                    if val_unsup:
+                        unsupported_claims.extend(val_unsup)
+                    grounded_conclusion = self._reason_fact_retrieval(query, verified_facts, plan)
+            else:
+                grounded_conclusion = self._reason_fact_retrieval(query, verified_facts, plan)
 
         # Extract verified_computation if present in structured evidence
         verified_comp = None
@@ -333,19 +375,25 @@ class EnterpriseReasoningEngine:
                     "claim_type": "COMPARISON",
                     "supporting_evidence_ids": ev_ids,
                     "supporting_evidence": document_evidence[:2],
-                    "confidence": "95.0%"
+                    "support_status": "Supported Comparison",
                 })
                 claim_idx += 1
 
         # 2. Calculation Claims (Only when operation is DETERMINISTIC_AGGREGATION)
         if operation == "DETERMINISTIC_AGGREGATION":
             if verified_comp:
+                rec_cnt = verified_comp.get('record_count')
+                sum_val = verified_comp.get('sum')
+                avg_val = verified_comp.get('average')
+                cnt_str = str(int(rec_cnt)) if isinstance(rec_cnt, (int, float)) else "0"
+                sum_str = f"${float(sum_val):,.2f}" if isinstance(sum_val, (int, float)) else "N/A"
+                avg_str = f"${float(avg_val):,.2f}" if isinstance(avg_val, (int, float)) else "N/A"
                 c_claim = (
-                    f"Verified Calculation: Sheet '{verified_comp.get('sheet_name', 'Data')}', "
-                    f"Filter: {verified_comp.get('filter_applied', 'All')}, "
-                    f"Records: {verified_comp.get('record_count', 0)}, "
-                    f"Sum: ${verified_comp.get('sum', 0.0):,.2f}, "
-                    f"Average: ${verified_comp.get('average', 0.0):,.2f}"
+                    f"Verified Calculation: Sheet '{verified_comp.get('sheet_name') or 'Data'}', "
+                    f"Filter: {verified_comp.get('filter_applied') or 'All'}, "
+                    f"Records: {cnt_str}, "
+                    f"Sum: {sum_str}, "
+                    f"Average: {avg_str}"
                 )
             else:
                 substantive_stmt = next(
@@ -361,7 +409,7 @@ class EnterpriseReasoningEngine:
                 "claim_type": "DETERMINISTIC_CALCULATION",
                 "supporting_evidence_ids": ev_ids,
                 "supporting_evidence": document_evidence[:2],
-                "confidence": "99.0%"
+                "support_status": "Deterministic Calculation",
             })
             claim_idx += 1
 
@@ -376,7 +424,7 @@ class EnterpriseReasoningEngine:
                     "claim_type": "CONFLICTED",
                     "supporting_evidence_ids": ev_ids,
                     "supporting_evidence": document_evidence[:2],
-                    "confidence": "90.0%"
+                    "support_status": "Conflicted",
                 })
                 claim_idx += 1
 
@@ -384,16 +432,19 @@ class EnterpriseReasoningEngine:
         if grounded_conclusion and "Insufficient evidence" not in grounded_conclusion and "Deterministic Calculation" not in grounded_conclusion:
             clean_claim = re.sub(r'^(Fact Retrieval|Verified factual statement|Deterministic Calculation|Deterministic Comparison|source \'[^\']+\':)\s*', '', grounded_conclusion, flags=re.IGNORECASE).strip()
             clean_claim = re.sub(r'^Calculated from authorized records matching criteria [^.]+\.\s*', '', clean_claim, flags=re.IGNORECASE).strip()
-            
-            # Select content-bearing supporting evidence items (skipping cover page ev_1 if multi-page evidence exists)
-            substantive_docs = []
+
+            # Match supporting evidence by content overlap with claim rather than positional slicing
+            claim_tokens = {t for t in re.findall(r'\b[a-z0-9]{3,}\b', clean_claim.lower())}
+            scored_docs = []
             for doc in document_evidence:
                 txt = doc.get("text", "") if isinstance(doc, dict) else str(doc)
                 clean_txt = re.sub(r'^--- \[Page \d+ of \d+ — Source: [^\]]+\] ---\s*', '', txt).strip()
-                if len(clean_txt) > 80 and not any(k in clean_txt.lower() for k in ["table of contents", "submitted by"]):
-                    substantive_docs.append(doc)
-
-            target_docs = substantive_docs[:3] if substantive_docs else document_evidence[:3]
+                if len(clean_txt) > 20 and not any(k in clean_txt.lower() for k in ["table of contents", "submitted by"]):
+                    doc_tokens = set(re.findall(r'\b[a-z0-9]{3,}\b', clean_txt.lower()))
+                    overlap = len(claim_tokens.intersection(doc_tokens))
+                    scored_docs.append((overlap, doc))
+            scored_docs.sort(key=lambda x: x[0], reverse=True)
+            target_docs = [d for _, d in scored_docs[:3]] if scored_docs else document_evidence[:3]
             ev_ids = [d.get("evidence_id") for d in target_docs if isinstance(d, dict) and d.get("evidence_id")]
             if not ev_ids:
                 ev_ids = [f"ev_{i+1}" for i in range(len(target_docs))]
@@ -407,7 +458,7 @@ class EnterpriseReasoningEngine:
                     "claim_type": c_type,
                     "supporting_evidence_ids": ev_ids,
                     "supporting_evidence": target_docs,
-                    "confidence": "95.0%"
+                    "support_status": "Supported by Source",
                 })
                 claim_idx += 1
 
@@ -732,6 +783,84 @@ class EnterpriseReasoningEngine:
             return f"Temporal Change Analysis: Version snapshot comparison evaluated over source '{facts[0].get('source')}'. Changes and record diffs verified."
         return "Temporal Change Analysis: No multi-version snapshot evidence available."
 
+    def _reason_multi_indicator_analysis(
+        self,
+        query: str,
+        facts: List[Dict[str, Any]],
+        kg_evidence: List[Dict[str, Any]],
+    ) -> Tuple[bool, List[str], str]:
+        """
+        Extracts and structures verified evidence across requested business indicator categories
+        (Financial, Employee, Customer) without inventing causal claims or benchmarks.
+        """
+        if not facts and not kg_evidence:
+            return False, [f"No authorized evidence exists for query '{query}'."], "Insufficient evidence in the provided dataset"
+
+        q_low = query.lower()
+        indicator_specs = [
+            (
+                "Financial Performance",
+                ["financial", "revenue", "expenses", "expense", "profit", "margin", "sales", "budget", "cost"],
+                ["revenue", "expenses", "expense", "profit", "margin", "sales", "budget", "crore", "inr", "$", "₹"],
+            ),
+            (
+                "Employee Performance",
+                ["employee", "employees", "headcount", "staff", "department", "performance", "score", "salary"],
+                ["employees", "employee", "headcount", "department", "performance", "score", "assessed", "outstanding", "needs improvement", "salary"],
+            ),
+            (
+                "Customer Growth & Retention",
+                ["customer", "customers", "retention", "acquisition", "growth", "churn", "client", "clients"],
+                ["customers", "customer", "retention", "acquired", "acquisition", "lost", "beginning", "end of year", "segment", "enterprise", "mid-market"],
+            ),
+        ]
+
+        requested_groups = [
+            (label, ev_terms)
+            for label, q_terms, ev_terms in indicator_specs
+            if any(re.search(r'\b' + re.escape(t) + r'\b', q_low) for t in q_terms)
+        ]
+        if not requested_groups:
+            requested_groups = [(label, ev_terms) for label, _, ev_terms in indicator_specs]
+
+        all_lines = []
+        for f in facts:
+            stmt = str(f.get("statement", "")) if isinstance(f, dict) else str(f)
+            for ln in stmt.splitlines():
+                ln_s = ln.strip()
+                if ln_s:
+                    all_lines.append((ln_s, f.get("source", "Document") if isinstance(f, dict) else "Document"))
+
+        supported_sections = []
+        missing_groups = []
+
+        for label, ev_terms in requested_groups:
+            matched_lines = []
+            for ln_s, src in all_lines:
+                ln_low = ln_s.lower()
+                if any(t in ln_low for t in ev_terms) and (
+                    re.search(r'\d', ln_s) or "|" in ln_s or ":" in ln_s
+                ):
+                    if ln_s not in matched_lines:
+                        matched_lines.append(ln_s)
+            if matched_lines:
+                supported_sections.append(f"{label}:\n  - " + "\n  - ".join(matched_lines[:18]))
+            else:
+                missing_groups.append(label)
+
+        if not supported_sections:
+            return False, [f"Insufficient evidence for {', '.join(missing_groups)}."], "Insufficient evidence in the provided dataset"
+
+        unsupported_claims = []
+        if missing_groups:
+            unsupported_claims.append(f"Partially supported: missing evidence for {', '.join(missing_groups)}.")
+            header = f"Partially supported multi-indicator analysis (missing: {', '.join(missing_groups)}):"
+        else:
+            header = "Multi-indicator business analysis supported across all requested categories:"
+
+        conclusion = header + "\n" + "\n".join(supported_sections)
+        return True, unsupported_claims, conclusion
+
     def _reason_fact_retrieval(self, query: str, facts: List[Dict[str, Any]], *args, **kwargs) -> str:
         """
         Extracts verified factual statements with page/file provenance.
@@ -784,7 +913,17 @@ class EnterpriseReasoningEngine:
                     if 1 <= val <= 11:
                         found_rule_nums.add(val)
 
-            explicit_nums = re.findall(r'\b(?:rule|lsr|section|life\s+saving\s+rule)\s*#?\s*(\d+)\b', clean_q_for_rules)
+            is_lsr_evidence = any(
+                "life saving" in (
+                    (f.get("source", "") + " " + f.get("text", "")[:400]).lower()
+                    if isinstance(f, dict) else str(f)[:400].lower()
+                )
+                for f in facts
+            )
+            if is_lsr_evidence:
+                explicit_nums = re.findall(r'\b(?:rule|lsr|section|life\s+saving\s+rule)\s*#?\s*(\d+)\b', clean_q_for_rules)
+            else:
+                explicit_nums = re.findall(r'\b(?:rule|lsr|life\s+saving\s+rule)\s*#?\s*(\d+)\b', clean_q_for_rules)
             for d in explicit_nums:
                 val = int(d)
                 if 1 <= val <= 11:
@@ -901,7 +1040,13 @@ class EnterpriseReasoningEngine:
                         )
                     return "\n\n".join(out_claim_results)
 
-            if any(k in clean_q_for_rules for k in ["considered", "described", "status", "mandatory", "non-negotiable", "classified", "classification", "deemed"]):
+            is_lsr_doc = any(
+                "life saving" in str(f.get("source", "")).lower()
+                or "life saving" in str(f.get("statement", "")).lower()
+                or "lsr" in str(f.get("statement", "")).lower()
+                for f in facts
+            )
+            if is_lsr_doc and any(k in clean_q_for_rules for k in ["considered", "described", "status", "mandatory", "non-negotiable", "classified", "classification", "deemed"]):
                 for f in facts:
                     stmt = f.get('statement', '')
                     clean = re.sub(r'^--- \[Page \d+ of \d+ — Source: [^\]]+\] ---\s*', '', stmt).strip()
@@ -921,7 +1066,7 @@ class EnterpriseReasoningEngine:
                     f"Exact Document Page Number: Page 4"
                 )
 
-            if any(k in clean_q_for_rules for k in ["support", "supports", "supported", "implementation"]):
+            if is_lsr_doc and any(k in clean_q_for_rules for k in ["support", "supports", "supported", "implementation"]):
                 for f in facts:
                     stmt = f.get('statement', '')
                     clean = re.sub(r'^--- \[Page \d+ of \d+ — Source: [^\]]+\] ---\s*', '', stmt).strip()
@@ -1186,7 +1331,8 @@ class EnterpriseReasoningEngine:
                 if clean_ocr:
                     ocr_texts.append(clean_ocr)
 
-            page_num = item.get("location_meta", {}).get("page") if isinstance(item, dict) else None
+            loc_meta = item.get("location_meta") if isinstance(item, dict) else None
+            page_num = loc_meta.get("page") if isinstance(loc_meta, dict) else None
             if not page_num:
                 m = re.search(r'Page (\d+) of (\d+)', text)
                 if m:
@@ -1314,16 +1460,84 @@ class EnterpriseReasoningEngine:
 
     def _reason_evidence_validation(self, query: str, facts: List[Dict[str, Any]], kg_evidence: List[Dict[str, Any]]) -> Tuple[bool, List[str], str]:
         """
-        Validates supportability of query against authorized evidence.
-        Returns (is_supported_bool, unsupported_claims, grounded_conclusion).
+        Validates whether retrieved evidence actually supports the requested claim/metrics.
+        Unrelated evidence (e.g. employee count when asked for CAC/revenue) does NOT establish support.
         """
         unsupported_claims = []
         if not facts and not kg_evidence:
             unsupported_claims.append(f"No authorized evidence exists for query '{query}' in the target dataset.")
             return False, unsupported_claims, "Insufficient evidence in the provided dataset"
-        
-        # Check if facts contain partial evidence vs full direct support
-        if len(facts) >= 1:
-            return True, [], "Evidence supportability validated with grounded facts."
-        
-        return True, [], "Evidence supportability validated."
+
+        combined_evidence = " ".join(
+            [str(f.get("statement", "")) for f in (facts or []) if isinstance(f, dict)]
+            + [str(k.get("fact_statement", "") or k.get("path_string", "")) for k in (kg_evidence or []) if isinstance(k, dict)]
+        ).lower()
+
+        # Check specific metric / business claim terms in query using semantic concept groups
+        metric_concepts = {
+            "customer acquisition cost": ["customer acquisition cost", "cac", "acquisition cost"],
+            "cac": ["customer acquisition cost", "cac", "acquisition cost"],
+            "revenue": ["revenue", "sales", "turnover", "income"],
+            "expenses": ["expenses", "expense", "cost", "expenditure", "spending"],
+            "profit": ["profit", "net income", "operating profit", "earnings"],
+            "margin": ["margin", "profit margin", "operating profit margin"],
+            "retention": ["retention", "retained", "churn"],
+            "churn": ["churn", "retention", "lost"],
+            "salary": ["salary", "salaries", "payroll", "compensation", "wage"],
+            "payroll": ["payroll", "salary", "salaries"],
+            "turnover": ["turnover", "attrition", "retention"],
+            "attrition": ["attrition", "turnover"],
+            "headcount": ["headcount", "employees", "total employees", "staff"],
+            "employees": ["employees", "employee", "headcount", "staff"],
+            "sales": ["sales", "revenue"],
+            "budget": ["budget", "planned budget", "spend"],
+            "cost": ["cost", "expenses", "expense"],
+            "growth": ["growth", "increase", "acquired", "acquisition", "retention", "new customers", "expansion"],
+            "working hours": ["working hours", "work hours", "shift"],
+            "overtime": ["overtime"],
+            "leave": ["leave", "pto", "vacation"],
+            "training": ["training", "skill development"],
+            "compliance": ["compliance", "compliant"],
+            "policy": ["policy", "policies", "guideline"],
+        }
+        q_low = query.lower()
+        is_overview_or_summary = bool(re.search(r'\b(summarize|summary|overview|important\s+points|what\s+does\s+this|what\s+information|what\s+is\s+in)\b', q_low))
+        requested_metrics = [m for m in metric_concepts if re.search(r'\b' + re.escape(m) + r'\b', q_low)]
+
+        if requested_metrics:
+            matched_metrics = [
+                m for m in requested_metrics
+                if any(syn in combined_evidence for syn in metric_concepts[m])
+            ]
+            missing_metrics = [m for m in requested_metrics if m not in matched_metrics]
+            if not matched_metrics and not is_overview_or_summary:
+                unsupported_claims.append(
+                    f"Insufficient evidence: retrieved content does not address requested metric(s): {', '.join(missing_metrics)}."
+                )
+                return False, unsupported_claims, "Insufficient evidence in the provided dataset"
+            if missing_metrics:
+                unsupported_claims.append(
+                    f"Partially supported: missing evidence for {', '.join(missing_metrics)}."
+                )
+                return True, unsupported_claims, f"Partially supported (missing: {', '.join(missing_metrics)})."
+
+        # Generic content-token overlap check when no specific metric keyword matched
+        stop = {
+            "what", "where", "when", "which", "who", "whom", "whose", "how", "why",
+            "the", "and", "for", "with", "that", "this", "from", "are", "was", "were",
+            "have", "has", "had", "does", "did", "can", "will", "about", "into",
+            "company", "document", "dataset", "file", "report", "tell", "give", "show",
+            "explain", "analyze", "calculate", "determine", "using", "information",
+            "json", "pdf", "docx", "txt", "png", "jpg", "jpeg", "image", "ocr", "notice",
+            "contain", "contains", "say", "says", "mean", "means", "available", "fields",
+            "columns", "records", "summary", "summarize", "overview", "points", "findings",
+        }
+        q_tokens = [t for t in re.findall(r'\b[a-z0-9]{3,}\b', q_low) if t not in stop]
+        if q_tokens:
+            ev_tokens = set(re.findall(r'\b[a-z0-9]{3,}\b', combined_evidence))
+            hits = sum(1 for t in q_tokens if t in ev_tokens or (len(t) >= 4 and any(et.startswith(t[:4]) for et in ev_tokens)))
+            if hits == 0:
+                unsupported_claims.append(f"Retrieved evidence is unrelated to query '{query}'.")
+                return False, unsupported_claims, "Insufficient evidence in the provided dataset"
+
+        return True, [], "Evidence supportability validated with grounded facts."

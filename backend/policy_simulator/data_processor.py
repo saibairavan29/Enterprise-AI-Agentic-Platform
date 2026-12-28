@@ -8,8 +8,32 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 
-PRIMARY_DATASET_PATH = r"E:\project final year\Dataset Final\Datasets\HR\IBM_HR_Analytics\IBM HR.csv"
-ADDITIONAL_DATASET_PATH = r"E:\project final year\Dataset Final\Datasets\HR\Human_Resources_Data_Set\HR Dataset rheubner.csv"
+def _resolve_dataset_path(env_var: str, relative_subpath: str, legacy_path: str) -> str:
+    env_val = os.getenv(env_var, "").strip()
+    if env_val and os.path.exists(env_val):
+        return env_val
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    dataset_root = os.getenv("DATASET_ROOT", "").strip()
+    candidates = [
+        os.path.join(dataset_root, relative_subpath) if dataset_root else "",
+        os.path.join(repo_root, "Dataset Final", "Datasets", relative_subpath),
+        os.path.join(os.path.dirname(repo_root), "Dataset Final", "Datasets", relative_subpath),
+        os.path.join(repo_root, "Testing", "TestFiles", os.path.basename(relative_subpath)),
+        legacy_path,
+    ]
+    return next((p for p in candidates if p and os.path.exists(p)), env_val or legacy_path)
+
+
+PRIMARY_DATASET_PATH = _resolve_dataset_path(
+    "IBM_HR_DATASET_PATH",
+    os.path.join("HR", "IBM_HR_Analytics", "IBM HR.csv"),
+    r"E:\project final year\Dataset Final\Datasets\HR\IBM_HR_Analytics\IBM HR.csv",
+)
+ADDITIONAL_DATASET_PATH = _resolve_dataset_path(
+    "HR_ADDITIONAL_DATASET_PATH",
+    os.path.join("HR", "Human_Resources_Data_Set", "HR Dataset rheubner.csv"),
+    r"E:\project final year\Dataset Final\Datasets\HR\Human_Resources_Data_Set\HR Dataset rheubner.csv",
+)
 
 DROP_COLS = ["Attrition", "EmployeeCount", "Over18", "StandardHours"]
 

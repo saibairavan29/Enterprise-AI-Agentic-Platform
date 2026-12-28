@@ -1,5 +1,7 @@
 import time
 import uuid
+import threading
+from collections import OrderedDict
 import numpy as np
 import pandas as pd
 from datetime import datetime
@@ -7,8 +9,6 @@ from django.utils import timezone
 from edqi.ml_engine.models import PredictionHistory, TrainedModel
 from edqi.ml_engine.repositories.training_repository import TrainingRepository
 from edqi.ml_engine.repositories.prediction_repository import PredictionRepository
-from edqi.ml_engine.repositories.model_repository import ModelRepository
-from edqi.ml_engine.feature_pipeline import FeaturePipeline
 from edqi.explainability.models import ExplainabilityReport, RecommendationHistory
 from edqi.explainability.logging.explainability_logger import ExplainabilityLogger
 from edqi.explainability.cache.explanation_cache import MemoryCache
@@ -33,6 +33,21 @@ class ExplanationService:
         self.rec_repo = RecommendationRepository()
         self.recommendation_engine = RecommendationEngine()
         self.cache = MemoryCache()
+        self._explainer_lock = threading.Lock()
+        self._explainer_cache = OrderedDict()
+        self._max_explainer_cache = 4
+
+    def _get_shap_explainer(self, model_key: str, classifier):
+        with self._explainer_lock:
+            entry = self._explainer_cache.get(model_key)
+            if entry is not None and entry[0] is classifier:
+                self._explainer_cache.move_to_end(model_key)
+                return entry[1]
+            explainer = SHAPTreeExplainer()
+            self._explainer_cache[model_key] = (classifier, explainer)
+            while len(self._explainer_cache) > self._max_explainer_cache:
+                self._explainer_cache.popitem(last=False)
+            return explainer
 
     def get_explanation_for_prediction(self, prediction_id: str) -> dict:
         """
@@ -76,6 +91,8 @@ class ExplanationService:
 
         if active_model and active_model.model_path and active_model.status == "ACTIVE":
             try:
+                from edqi.ml_engine.feature_pipeline import FeaturePipeline
+                from edqi.ml_engine.repositories.model_repository import ModelRepository
                 # Load preprocessing feature pipeline and scale inputs
                 pipeline = FeaturePipeline.load_pipeline(active_model.pipeline_path)
                 input_df = pd.DataFrame([clean_features])[EXPECTED_FEATURES]
@@ -94,9 +111,9 @@ class ExplanationService:
                 if target_grade in classes_list:
                     target_idx = classes_list.index(target_grade)
 
-                # 5. Instantiate Explainer using Strategy Pattern
+                # 5. Instantiate/reuse Explainer using Strategy Pattern
                 if SHAP_AVAILABLE and active_model.supports_explainability:
-                    explainer = SHAPTreeExplainer()
+                    explainer = self._get_shap_explainer(str(active_model.model_path), classifier)
                     res = explainer.explain(classifier, scaled_inputs, EXPECTED_FEATURES, target_idx)
                 else:
                     fallback_used = True
@@ -164,8 +181,25 @@ class ExplanationService:
         overall_duration = (time.time() - start_time) * 1000.0
 
         # 9. Database Persistence
-        # Resolve associated model record
+        # Resolve associated model record (ensure non-null FK for ExplainabilityReport)
         model_obj = active_model if active_model else TrainedModel.objects.filter(status='ACTIVE').first()
+        if model_obj is None:
+            model_obj, _ = TrainedModel.objects.get_or_create(
+                model_name="Rule_Engine_Fallback",
+                defaults={
+                    "version": "1.0.0",
+                    "algorithm": "Rule-Based Fallback",
+                    "dataset_version": prediction_record.dataset_version or "1.0",
+                    "status": "RETIRED",
+                    "model_health": "HEALTHY",
+                    "model_path": "",
+                    "pipeline_path": "",
+                    "supports_explainability": False,
+                },
+            )
+        model_algorithm = model_obj.algorithm
+        model_version = model_obj.version
+        model_name = model_obj.model_name
 
         report = ExplainabilityReport(
             prediction=prediction_record,
@@ -183,8 +217,8 @@ class ExplanationService:
             summary=summary,
             explainer_name=explainer_name,
             explainer_version=explainer_version,
-            model_algorithm=model_obj.algorithm,
-            model_version=model_obj.version,
+            model_algorithm=model_algorithm,
+            model_version=model_version,
             dataset_version=prediction_record.dataset_version,
             feature_version=prediction_record.feature_version,
             processing_trace={
@@ -192,7 +226,7 @@ class ExplanationService:
                 "explanation_time_ms": round(explanation_duration, 2),
                 "recommendation_time_ms": round(recommendation_duration, 2),
                 "total_time_ms": round(overall_duration, 2),
-                "model_used": model_obj.model_name,
+                "model_used": model_name,
                 "explainer_used": explainer_name,
                 "fallback_used": fallback_used,
                 "library_versions": {

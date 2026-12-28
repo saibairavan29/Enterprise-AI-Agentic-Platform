@@ -41,7 +41,17 @@ class CustomTokenRefreshView(TokenRefreshView):
     Token refresh view returning new access token wrapped in standard response payload.
     """
     def post(self, request, *args, **kwargs):
-        response = super().post(request, *args, **kwargs)
+        try:
+            response = super().post(request, *args, **kwargs)
+        except User.DoesNotExist:
+            return Response({
+                "success": False,
+                "status_code": status.HTTP_401_UNAUTHORIZED,
+                "message": "Token is invalid or user no longer exists.",
+                "data": {},
+                "errors": {"code": "user_not_found"},
+                "timestamp": timezone.now().isoformat(),
+            }, status=status.HTTP_401_UNAUTHORIZED)
         if response.status_code == 200:
             response.data = {
                 "success": True,

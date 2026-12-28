@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import client from '../api/client';
 
@@ -468,7 +468,7 @@ const EmployeeRiskListSection = ({ riskList }) => {
 // ----------------------------------------------------------------------
 // MAIN CONTAINER PAGE COMPONENT
 // ----------------------------------------------------------------------
-const PolicyImpactSimulator = () => {
+const PolicyImpactSimulator = ({ onBack }) => {
   const navigate = useNavigate();
   const [config, setConfig] = useState(null);
   const [loadingConfig, setLoadingConfig] = useState(true);
@@ -538,7 +538,13 @@ const PolicyImpactSimulator = () => {
     }));
   };
 
+  const inFlightRef = useRef(false);
+
   const runSimulation = async () => {
+    if (inFlightRef.current || loading || loadingConfig) {
+      return;
+    }
+    inFlightRef.current = true;
     setLoading(true);
     setError(null);
 
@@ -557,15 +563,10 @@ const PolicyImpactSimulator = () => {
       const msg = err.response?.data?.message || err.response?.data?.errors?.[0] || err.message || 'Simulation execution failed.';
       setError(msg);
     } finally {
+      inFlightRef.current = false;
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    if (!loadingConfig) {
-      runSimulation();
-    }
-  }, [loadingConfig]);
 
   // Handle Policy Assistant Message Submission
   const handleSendAssistantMessage = async (e) => {
@@ -626,7 +627,7 @@ const PolicyImpactSimulator = () => {
           </p>
         </div>
         <div className="d-flex gap-2">
-          <button className="btn btn-sm btn-outline-secondary fw-semibold" onClick={() => navigate('/')}>
+          <button className="btn btn-sm btn-outline-secondary fw-semibold" onClick={() => (onBack ? onBack() : navigate('/'))}>
             ← Back to Dashboard
           </button>
           <button 
@@ -825,7 +826,7 @@ const PolicyImpactSimulator = () => {
               <button
                 className="btn btn-success w-100 fw-bold py-2 mt-3 text-white shadow-sm d-flex align-items-center justify-content-center gap-2"
                 onClick={runSimulation}
-                disabled={loading}
+                disabled={loading || loadingConfig}
               >
                 {loading ? (
                   <>

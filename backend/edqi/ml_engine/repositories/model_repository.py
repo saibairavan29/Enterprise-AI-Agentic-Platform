@@ -1,4 +1,6 @@
 import os
+import threading
+from collections import OrderedDict
 import joblib
 from edqi.ml_engine.exceptions import ModelRepositoryException
 from edqi.ml_engine.logging.ml_logger import MLLogger
@@ -39,21 +41,31 @@ class ModelRepository:
             MLLogger.error(msg)
             raise ModelRepositoryException(msg)
 
-    _model_cache = {}
+    _model_cache = OrderedDict()
+    _model_cache_lock = threading.Lock()
+    _max_cached_models = 8
 
     @classmethod
     def load_estimator(cls, file_path: str) -> object:
         """
-        Loads a saved model estimator using joblib, cached in memory after first load.
+        Loads a saved model estimator using joblib, cached in a thread-safe bounded LRU.
         """
-        if file_path in cls._model_cache:
-            return cls._model_cache[file_path]
-            
+        with cls._model_cache_lock:
+            if file_path in cls._model_cache:
+                cls._model_cache.move_to_end(file_path)
+                return cls._model_cache[file_path]
+
         if not os.path.exists(file_path):
             raise ModelRepositoryException(f"Estimator file not found at path: {file_path}")
         try:
             estimator = joblib.load(file_path)
-            cls._model_cache[file_path] = estimator
+            with cls._model_cache_lock:
+                if file_path in cls._model_cache:
+                    cls._model_cache.move_to_end(file_path)
+                    return cls._model_cache[file_path]
+                cls._model_cache[file_path] = estimator
+                while len(cls._model_cache) > cls._max_cached_models:
+                    cls._model_cache.popitem(last=False)
             MLLogger.info(f"Estimator successfully loaded from {file_path} (cached in memory)")
             return estimator
         except Exception as e:

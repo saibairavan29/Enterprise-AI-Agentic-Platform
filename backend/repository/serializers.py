@@ -68,10 +68,14 @@ class DynamicRecordSerializer(serializers.ModelSerializer):
 
     def get_employee_details(self, obj):
         data = {}
-        if obj.canonical_data:
-            data.update(obj.canonical_data)
         if obj.additional_fields:
             data.update(obj.additional_fields)
+        if obj.canonical_data:
+            for k, v in obj.canonical_data.items():
+                if v is not None and v != '':
+                    data[k] = v
+                elif k not in data:
+                    data[k] = v
         return data
 
 

@@ -98,7 +98,9 @@ class QualityScoreCalculator:
         total_weight = 0.0
         weighted_sum = 0.0
 
-        KNOWN_DIMS = {"completeness", "validity", "consistency", "uniqueness", "timeliness"}
+        KNOWN_DIMS = set(cls.DEFAULT_DIMENSION_WEIGHTS.keys())
+        if cat_weights:
+            KNOWN_DIMS = KNOWN_DIMS | set(cat_weights.keys())
         for dim_key, score_val in dimension_scores.items():
             clean_key = cls._normalize_key(dim_key)
             if clean_key not in KNOWN_DIMS:

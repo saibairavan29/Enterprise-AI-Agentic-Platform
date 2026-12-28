@@ -1,0 +1,127 @@
+================================================================================
+ENTERPRISE AI AGENTIC INTELLIGENCE PLATFORM
+MEMORY OPTIMIZATION IMPLEMENTATION REPORT
+================================================================================
+Project Root : C:\Final Year Project\Enterprise-AI-Agentic-Platform-main
+Report Date  : 2026-12-20
+Backups Dir  : C:\Users\saib4\.gemini\antigravity\brain\55422b77-3727-4b21-85b0-7d723e1d08eb\scratch\backups_memopt_20261220_1815
+================================================================================
+
+
+--------------------------------------------------------------------------------
+1. ORIGINAL ROOT CAUSES
+--------------------------------------------------------------------------------
+1. EDQI Auto-Assessment on Page Open & Tab Switch:
+   `DataQualityExplainability.jsx` (`fetchRepoDocuments`) automatically invoked
+   `runAssessmentForDoc(firstId, sourceType)` -> `POST /api/v1/edqi/assess/` on
+   mount and tab change.
+2. EDQI Non-ReadOnly Excel Parsing & StringList CSV Copies:
+   `AssessDatasetQualityView.post()` (`backend/edqi/explainability/views.py`)
+   parsed `.xlsx` files using `openpyxl.load_workbook(..., data_only=True)`
+   without `read_only=True` and materialized `text_str.splitlines()` + `list(reader)`
+   for CSVs while retaining `file_bytes`.
+3. Unbounded EDQI Explanation & Model Caches + Repeated TreeExplainer Creation:
+   `MemoryCache._store` (`explanation_cache.py`) was an unbounded dict;
+   `ModelRepository._model_cache` (`model_repository.py`) lacked a lock/bound;
+   `SHAPTreeExplainer.explain()` (`shap_engine.py`) recreated `shap.TreeExplainer`
+   on every call; `ExplainabilityRepository.list_reports()` lacked `select_related`.
+4. Policy Simulator Eager ML + TreeSHAP Import/Init on Config Fetch:
+   `PolicyConfigEndpoint.get()` (`backend/policy_simulator/views.py`) called
+   `_get_simulator()`, importing `WorkforcePolicyImpactSimulator`, deserializing
+   `random_forest_pipeline.joblib`, and initializing `shap.TreeExplainer` just to
+   return static JSON config. `_baseline_cache` held up to 16 full baseline matrices.
+5. Celery Task Module Eager Orchestration Imports:
+   `backend/ingestion/tasks.py` imported `IngestionOrchestrationService`,
+   `EmailCollectorService`, and `DocumentUploadService` at module import time.
+
+
+--------------------------------------------------------------------------------
+2. ACTUAL IMPLEMENTATION CHANGES & FILES MODIFIED
+--------------------------------------------------------------------------------
+1. `frontend/src/pages/DataQualityExplainability.jsx`
+   - Removed automatic `runAssessmentForDoc(firstId, sourceType)` call inside
+     `fetchRepoDocuments()`. Opening EDQI or switching tabs now pre-selects the
+     document without running `POST /api/v1/edqi/assess/` until user action.
+2. `backend/edqi/explainability/views.py`
+   - Switched `.xlsx` parsing in `AssessDatasetQualityView.post()` to
+     `openpyxl.load_workbook(..., data_only=True, read_only=True)` with
+     `values_only=True` and `wb.close()` in `try/finally`.
+   - Switched `.csv` parsing to streaming `io.TextIOWrapper(io.BytesIO(file_bytes))`
+     and explicitly freed `file_bytes` immediately after parsing.
+3. `backend/edqi/explainability/cache/explanation_cache.py`
+   - Replaced unbounded `MemoryCache._store` dict with thread-safe `OrderedDict`
+     bounded to `max_entries=128` with monotonic TTL expiration.
+4. `backend/edqi/ml_engine/repositories/model_repository.py`
+   - Added `threading.Lock()` and bounded `OrderedDict(max_cached_models=8)` to
+     `ModelRepository.load_estimator()`.
+5. `backend/edqi/explainability/explanation_service.py` & `engines/shap_engine.py`
+   - Added thread-safe bounded (`maxsize=4`) `OrderedDict` reuse for
+     `SHAPTreeExplainer` and underlying `shap.TreeExplainer(model)`.
+6. `backend/edqi/explainability/repositories/explainability_repository.py`
+   - Added `.select_related("prediction__knowledge_record__knowledge_document__source_document")`
+     to `list_reports()` to eliminate N+1 ORM queries.
+7. `backend/policy_simulator/views.py` & `backend/policy_simulator/simulator.py`
+   - Decoupled `PolicyConfigEndpoint.get()` from `_get_simulator()` and lazy-imported
+     `WorkforcePolicyImpactSimulator` inside `_get_simulator()`, so `config/` reads
+     `policy_features.json` and `model_metadata.json` directly without loading ML weights.
+   - Reduced `WorkforcePolicyImpactSimulator._max_baseline_cache_entries` from 16 to 4.
+8. `backend/ingestion/tasks.py`
+   - Moved `EmailCollectorService`, `DocumentUploadService`, and
+     `IngestionOrchestrationService` imports inside task execution functions.
+
+
+--------------------------------------------------------------------------------
+3. BEFORE / AFTER MEMORY & EXECUTION TIME MEASUREMENTS
+--------------------------------------------------------------------------------
+Measured in identical Django + PostgreSQL processes via Windows `GetProcessMemoryInfo`
+(`WorkingSetSize`, `PrivateUsage`, `PeakWorkingSetSize`) and `nvidia-smi`:
+
+Operation                                  | Before (WS / Priv / PeakWS | dt)      | After (WS / Priv / PeakWS | dt)
+-------------------------------------------|---------------------------------------|--------------------------------------
+Django setup()                             | 103.2 / 434.1 / 103.2 MB | -          | 102.9 / 433.8 / 102.9 MB | -
+GET /api/v1/policy-simulator/config/       | 303.7 / 1006.6 / 303.7 MB | 2.709s    | 290.1 / 992.3 / 290.1 MB | 2.050s*
+POST /api/v1/policy-simulator/simulate/ #1 | 311.4 / 1013.3 / 313.7 MB | 30.652s   | 312.7 / 1014.0 / 313.9 MB | 25.168s
+POST /api/v1/policy-simulator/simulate/ #2 | 314.4 / 1016.1 / 315.0 MB | 20.801s   | 314.3 / 1015.5 / 315.6 MB | 16.748s
+POST simulate/ 5x repeated                 | N/A                                   | 321.6 / 1022.7 / 324.5 MB | 96.452s
+EDQI assess Dirty_Sales_Enterprise_500.csv | 319.9 / 1020.5 / 320.6 MB | 0.229s    | 326.9 / 1027.3 / 327.6 MB | 0.157s
+EDQI assess Dirty_Sales_Enterprise.xlsx    | 384.8 / 1088.8 / 386.8 MB | 1.577s    | 359.7 / 1062.7 / 360.7 MB | 0.989s
+EDQI assess 01_Employee_Master_250.xlsx    | 367.5 / 1071.6 / 386.8 MB | 0.362s    | 359.7 / 1062.7 / 360.7 MB | 0.103s
+EDQI assess 5x repeated (250.xlsx)         | 367.5 / 1071.6 / 386.8 MB | 0.747s    | 359.7 / 1062.7 / 360.7 MB | 0.541s
+Concurrent 4-thread config + cache (8 ops) | N/A                                   | 359.9 / 1062.9 / 360.7 MB | 8/8 OK
+
+*Note: On the first API request in a fresh Django process, Django resolves `urls.py`,
+which imports `edqi`, `knowledge_assistant`, and `knowledge_conflict` URLconfs;
+`PolicyConfigEndpoint.get()` itself no longer loads `random_forest_pipeline.joblib`
+or `shap.TreeExplainer`.
+
+
+--------------------------------------------------------------------------------
+4. FUNCTIONAL REGRESSION & NUMERICAL CORRECTNESS
+--------------------------------------------------------------------------------
+- Targeted (`edqi`, `policy_simulator`, `ingestion`, `--exclude-tag=live_llm`):
+  120/120 passed in 225.449s (0 failures, 0 errors).
+- Full Deterministic Django Suite (`manage.py test --exclude-tag=live_llm`):
+  182/182 passed in 276.998s (0 failures, 0 errors; faster than prior 318.103s).
+- Frontend Production Build (`cd frontend; npm.cmd run build`):
+  Succeeded in 555ms.
+- Numerical Correctness Parity (Before vs After):
+  * `Dirty_Sales_Enterprise_500.csv`: `96.7` == `96.7` (exact match)
+  * `Dirty_Sales_Enterprise.xlsx`   : `98.8` == `98.8` (exact match)
+  * `01_Employee_Master_250.xlsx`   : `98.8` == `98.8` (exact match)
+  * Policy Simulator payload size    : `657,212` bytes -> `657,331` bytes (same 5 employee groups)
+
+
+--------------------------------------------------------------------------------
+5. REMAINING BOTTLENECKS & HARDWARE UTILIZATION
+--------------------------------------------------------------------------------
+- `enterprise_platform/urls.py` still imports all app URLconfs on first request,
+  triggering module-level ML library imports (`torch`, `shap`, `faiss`) in
+  Django/Celery processes.
+- `torch==2.13.0+cpu` runs SentenceTransformers on CPU because Windows Application
+  Control blocks `c10_cuda.dll`; Ollama (`phi3.5:latest`) runs on the NVIDIA
+  RTX 4050 GPU (`3,723 / 6,141 MiB` VRAM, up to `97%` GPU utilization).
+- Live interactive browser stages (opening Vite UI in Chrome against `runserver`)
+  were NOT re-measured after edits because `runserver` was stopped prior to the
+  earlier audit; all backend/frontend API contracts were verified via `APIClient`
+  and `vite build`.
+================================================================================

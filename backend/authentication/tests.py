@@ -94,3 +94,61 @@ class AuthenticationTests(APITestCase):
         self.assertEqual(update_response.status_code, status.HTTP_200_OK)
         self.assertEqual(update_response.data['data']['first_name'], "UpdatedName")
         self.assertEqual(update_response.data['data']['phone_number'], "0987654321")
+
+    def test_refresh_token_valid_rotation_and_expired_access_restoration(self):
+        from datetime import timedelta
+        from rest_framework_simplejwt.tokens import RefreshToken
+        refresh_url = reverse('token_refresh')
+        self.client.post(self.register_url, self.user_data, format='json')
+        user = User.objects.get(username="testanalyst")
+
+        # Expired access token fails profile with 401
+        refresh = RefreshToken.for_user(user)
+        expired_access = refresh.access_token
+        expired_access.set_exp(lifetime=timedelta(seconds=-10))
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {str(expired_access)}')
+        self.assertEqual(self.client.get(self.profile_url).status_code, status.HTTP_401_UNAUTHORIZED)
+
+        # Valid refresh rotates tokens and restores authenticated profile access
+        self.client.credentials()
+        ref_resp = self.client.post(refresh_url, {"refresh": str(refresh)}, format='json')
+        self.assertEqual(ref_resp.status_code, status.HTTP_200_OK)
+        self.assertTrue(ref_resp.data['success'])
+        self.assertIn('access', ref_resp.data['data'])
+        self.assertIn('refresh', ref_resp.data['data'])
+
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {ref_resp.data['data']['access']}")
+        prof_resp = self.client.get(self.profile_url)
+        self.assertEqual(prof_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(prof_resp.data['data']['username'], "testanalyst")
+
+    def test_refresh_token_missing_malformed_expired_and_deleted_user(self):
+        from datetime import timedelta
+        from rest_framework_simplejwt.tokens import RefreshToken
+        refresh_url = reverse('token_refresh')
+        self.client.post(self.register_url, self.user_data, format='json')
+        user = User.objects.get(username="testanalyst")
+
+        # Missing refresh token -> 400
+        r_missing = self.client.post(refresh_url, {}, format='json')
+        self.assertEqual(r_missing.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Malformed refresh token -> 401
+        r_malformed = self.client.post(refresh_url, {"refresh": "not.a.jwt"}, format='json')
+        self.assertEqual(r_malformed.status_code, status.HTTP_401_UNAUTHORIZED)
+
+        # Expired refresh token -> 401
+        exp_refresh = RefreshToken.for_user(user)
+        exp_refresh.set_exp(lifetime=timedelta(seconds=-10))
+        r_expired = self.client.post(refresh_url, {"refresh": str(exp_refresh)}, format='json')
+        self.assertEqual(r_expired.status_code, status.HTTP_401_UNAUTHORIZED)
+
+        # Deleted user refresh token -> 401 (never 500, no internal exception leaked)
+        deleted_user_refresh = str(RefreshToken.for_user(user))
+        user.delete()
+        r_deleted = self.client.post(refresh_url, {"refresh": deleted_user_refresh}, format='json')
+        self.assertEqual(r_deleted.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertFalse(r_deleted.data['success'])
+        self.assertEqual(r_deleted.data['errors'].get('code'), 'user_not_found')
+        self.assertNotIn('DoesNotExist', str(r_deleted.data))
+        self.assertNotIn('Traceback', str(r_deleted.data))

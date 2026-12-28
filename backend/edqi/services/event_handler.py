@@ -1,7 +1,6 @@
 import logging
 from django.dispatch import receiver
 from repository.signals import repository_sync_completed
-from edqi.services.batch_service import BatchAssessmentService
 
 logger = logging.getLogger(__name__)
 
@@ -51,10 +50,12 @@ def handle_repository_sync_completed(sender, **kwargs):
 
         import threading
         
-        def _run_async_assessment(doc_id, p_id, u_id):
+        def _run_async_assessment(doc_id, p_id, u_id, manage_connections=True):
             from django import db
-            db.connections.close_all()
+            if manage_connections:
+                db.close_old_connections()
             try:
+                from edqi.services.batch_service import BatchAssessmentService
                 batch_service = BatchAssessmentService()
                 batch_service.assess_document_records(
                     document_id=doc_id,
@@ -65,15 +66,21 @@ def handle_repository_sync_completed(sender, **kwargs):
             except Exception as ex:
                 logger.error(f"Error executing asynchronous EDQI quality assessment: {str(ex)}", exc_info=True)
             finally:
-                db.connections.close_all()
+                if manage_connections:
+                    db.connections.close_all()
 
         import sys
         from django.conf import settings
         is_testing = getattr(settings, 'TESTING', False) or 'test' in sys.argv
         if is_testing:
-            _run_async_assessment(doc.id, pipeline_id, user_id)
+            # Running synchronously on the test thread: preserve TestCase atomic transaction connection
+            _run_async_assessment(doc.id, pipeline_id, user_id, manage_connections=False)
         else:
-            threading.Thread(target=_run_async_assessment, args=(doc.id, pipeline_id, user_id), daemon=True).start()
+            threading.Thread(
+                target=_run_async_assessment,
+                args=(doc.id, pipeline_id, user_id, True),
+                daemon=True,
+            ).start()
         logger.info(f"Dispatched EDQI quality assessment for Document: {doc.id}")
     except Exception as e:
         logger.error(f"Error initializing EDQI quality assessment signal: {str(e)}", exc_info=True)

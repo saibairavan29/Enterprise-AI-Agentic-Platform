@@ -92,15 +92,26 @@ class UnifiedFileExtractor:
 
         return file_path
 
-    _file_extracted_cache = {}
+    from collections import OrderedDict
+    _file_extracted_cache = OrderedDict()
+    _MAX_CACHE_ENTRIES = 16
+    _MAX_CACHE_BYTES = 32 * 1024 * 1024
+    _cache_bytes_used = 0
+
+    @classmethod
+    def _estimate_size(cls, res: Dict[str, Any]) -> int:
+        content_len = len(res.get("content") or "")
+        sdata = res.get("structured_data")
+        return content_len + (len(str(sdata)) if sdata else 0)
 
     @classmethod
     def extract(cls, document_or_path) -> Dict[str, Any]:
         """
-        Executes physical file content parsing with memory caching.
+        Executes physical file content parsing with bounded LRU memory caching.
         """
         file_path = cls.resolve_physical_file_path(document_or_path)
         if file_path and file_path in cls._file_extracted_cache:
+            cls._file_extracted_cache.move_to_end(file_path)
             return cls._file_extracted_cache[file_path]
             
         title = getattr(document_or_path, 'title', str(document_or_path)) if not isinstance(document_or_path, str) else os.path.basename(document_or_path)
@@ -212,5 +223,12 @@ class UnifiedFileExtractor:
             logger.error(f"UnifiedFileExtractor failed for {file_path}: {e}", exc_info=True)
 
         if file_path:
-            cls._file_extracted_cache[file_path] = res
+            est_size = cls._estimate_size(res)
+            if est_size <= cls._MAX_CACHE_BYTES:
+                while (len(cls._file_extracted_cache) >= cls._MAX_CACHE_ENTRIES or
+                       (cls._cache_bytes_used + est_size) > cls._MAX_CACHE_BYTES) and cls._file_extracted_cache:
+                    _, evicted = cls._file_extracted_cache.popitem(last=False)
+                    cls._cache_bytes_used = max(0, cls._cache_bytes_used - cls._estimate_size(evicted))
+                cls._file_extracted_cache[file_path] = res
+                cls._cache_bytes_used += est_size
         return res

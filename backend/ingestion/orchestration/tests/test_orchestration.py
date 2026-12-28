@@ -85,9 +85,9 @@ class IngestionOrchestrationTests(TestCase):
         self.doc.refresh_from_db()
         self.assertEqual(self.doc.processing_status, "FAILED")
         
-        # Verify database history entries rolled back
+        # Verify failed processing stage audit history is preserved for traceability
         histories = ProcessingHistory.objects.filter(document=self.doc)
-        self.assertEqual(histories.count(), 0)
+        self.assertTrue(histories.filter(stage_status="FAILED").exists())
 
         # Verify Document payload fields remain empty
         self.assertIsNone(self.doc.metadata)

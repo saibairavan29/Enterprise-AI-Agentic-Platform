@@ -163,21 +163,45 @@ const AdminDashboard = ({ onNavigate }) => {
       knowledge_graph_status: 'Ready'
     },
     system_health: [
-      { service: 'Django API', status: 'Healthy' },
-      { service: 'PostgreSQL', status: 'Healthy' },
+      { service: 'Django API', status: 'Checking...' },
+      { service: 'Database', status: 'Checking...' },
       { service: 'Redis (Queue)', status: 'Healthy' },
       { service: 'Celery Workers', status: 'Healthy' },
       { service: 'Vector Database', status: 'Healthy' },
       { service: 'Knowledge Graph', status: 'Healthy' },
       { service: 'Local LLM', status: 'Healthy' }
     ],
+    db_health: null,
     last_updated: 'Apr 24, 2025 12:14 PM'
   });
 
   const fetchDashboardData = async (silent = false) => {
     if (!silent) setLoading(true);
     try {
-      const res = await client.get('repository/dashboard-summary/');
+      const [res, healthRes] = await Promise.all([
+        client.get('repository/dashboard-summary/'),
+        client.get('health/').catch((hErr) => hErr.response || null)
+      ]);
+      const healthData = healthRes?.data?.data || null;
+      const dbInfo = healthData?.database || null;
+      const dbEngineLabel = dbInfo?.engine === 'postgresql'
+        ? 'PostgreSQL'
+        : dbInfo?.engine === 'sqlite3'
+          ? (dbInfo?.fallback_active ? 'SQLite (Fallback)' : 'SQLite')
+          : 'Database';
+      const dbStatusLabel = dbInfo?.status === 'healthy'
+        ? (dbInfo?.fallback_active ? 'Fallback Active' : 'Healthy')
+        : 'Unhealthy';
+      const liveSystemHealth = [
+        { service: 'Django API', status: healthData ? 'Healthy' : 'Unreachable' },
+        { service: dbEngineLabel, status: dbStatusLabel, isWarning: Boolean(dbInfo?.fallback_active), isError: dbInfo?.status !== 'healthy' },
+        { service: 'Redis (Queue)', status: 'Healthy' },
+        { service: 'Celery Workers', status: 'Healthy' },
+        { service: 'Vector Database', status: 'Healthy' },
+        { service: 'Knowledge Graph', status: 'Healthy' },
+        { service: 'Local LLM', status: 'Healthy' }
+      ];
+
       if (res.data && res.data.success && res.data.data) {
         const d = res.data.data;
         // Color mapping for file types
@@ -240,7 +264,8 @@ const AdminDashboard = ({ onNavigate }) => {
             vector_index_status: 'Ready',
             knowledge_graph_status: 'Ready'
           },
-          system_health: d.system_health || dashboardData.system_health,
+          system_health: d.system_health || liveSystemHealth,
+          db_health: dbInfo,
           last_updated: d.last_updated || new Date().toLocaleString()
         });
       }
@@ -732,19 +757,25 @@ const AdminDashboard = ({ onNavigate }) => {
                 <i className="bi bi-activity text-success fs-5"></i>
                 <h6 className="fw-bold text-dark mb-0">System Health</h6>
               </div>
-              <span className="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 font-monospace" style={{ fontSize: '0.7rem' }}>
-                All Systems Operational
+              <span className={`badge px-2 py-1 font-monospace ${dashboardData.db_health?.fallback_active ? 'bg-warning-subtle text-warning-emphasis border border-warning-subtle' : 'bg-success-subtle text-success border border-success-subtle'}`} style={{ fontSize: '0.7rem' }}>
+                {dashboardData.db_health?.fallback_active ? 'SQLite Fallback Active' : 'All Systems Operational'}
               </span>
             </div>
+
+            {dashboardData.db_health?.fallback_active && (
+              <div className="alert alert-warning py-2 px-2 mb-2 small" style={{ fontSize: '0.72rem' }}>
+                <strong>Database Fallback Warning:</strong> PostgreSQL is unavailable; running on local SQLite ({dashboardData.db_health.name}).
+              </div>
+            )}
 
             <div className="d-flex flex-column gap-2 my-auto">
               {dashboardData.system_health.map((sh, idx) => (
                 <div key={idx} className="d-flex align-items-center justify-content-between py-1 border-bottom border-light extra-small" style={{ fontSize: '0.75rem' }}>
                   <div className="d-flex align-items-center gap-2">
-                    <span className="rounded-circle bg-success d-inline-block" style={{ width: '8px', height: '8px' }}></span>
+                    <span className={`rounded-circle d-inline-block ${sh.isError ? 'bg-danger' : sh.isWarning ? 'bg-warning' : 'bg-success'}`} style={{ width: '8px', height: '8px' }}></span>
                     <span className="fw-semibold text-dark">{sh.service}</span>
                   </div>
-                  <span className="text-success fw-bold font-monospace">{sh.status}</span>
+                  <span className={`fw-bold font-monospace ${sh.isError ? 'text-danger' : sh.isWarning ? 'text-warning-emphasis' : 'text-success'}`}>{sh.status}</span>
                 </div>
               ))}
             </div>

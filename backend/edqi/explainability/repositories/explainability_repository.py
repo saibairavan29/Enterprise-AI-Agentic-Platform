@@ -13,18 +13,52 @@ class ExplainabilityRepository:
 
     def get_report_by_id(self, report_id) -> ExplainabilityReport:
         """
-        Retrieves a report by its UUID primary key.
+        Retrieves a report by its UUID primary key with prefetched provenance.
         """
-        return ExplainabilityReport.objects.filter(report_id=report_id).first()
+        return (
+            ExplainabilityReport.objects.select_related(
+                "prediction__knowledge_record__knowledge_document__source_document",
+                "prediction__knowledge_record__knowledge_document__folder",
+            )
+            .filter(report_id=report_id)
+            .first()
+        )
 
     def get_report_by_prediction(self, prediction_id) -> ExplainabilityReport:
         """
-        Retrieves the report associated with a PredictionHistory record.
+        Retrieves the report associated with a PredictionHistory record with prefetched provenance.
         """
-        return ExplainabilityReport.objects.filter(prediction_id=prediction_id).first()
+        return (
+            ExplainabilityReport.objects.select_related(
+                "prediction__knowledge_record__knowledge_document__source_document",
+                "prediction__knowledge_record__knowledge_document__folder",
+            )
+            .filter(prediction_id=prediction_id)
+            .first()
+        )
 
-    def list_reports(self) -> list:
+    def list_reports(self, page: int = 1, page_size: int = 25) -> dict:
         """
-        Returns a list of all explanation reports.
+        Returns a paginated dict of lightweight explanation report summaries using
+        ORM .values() projection to avoid fetching large text/JSON blobs.
         """
-        return list(ExplainabilityReport.objects.all().order_by('-created_at'))
+        qs = ExplainabilityReport.objects.order_by('-created_at')
+        total_count = qs.count()
+        offset = (page - 1) * page_size
+        rows = list(
+            qs.values(
+                "report_id",
+                "prediction_id",
+                "overall_prediction",
+                "confidence_score",
+                "model_version",
+                "explainer_name",
+                "created_at",
+                "prediction__knowledge_record__knowledge_document__title",
+                "prediction__knowledge_record__knowledge_document__source_document__original_name",
+            )[offset : offset + page_size]
+        )
+        return {
+            "count": total_count,
+            "rows": rows,
+        }

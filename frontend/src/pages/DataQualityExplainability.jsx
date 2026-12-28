@@ -6,6 +6,11 @@ const DataQualityExplainability = () => {
   const { user } = useAuth();
   const [stats, setStats] = useState(null);
   const [history, setHistory] = useState([]);
+  const [historyPage, setHistoryPage] = useState(1);
+  const [historyHasMore, setHistoryHasMore] = useState(false);
+  const [historyTotal, setHistoryTotal] = useState(0);
+  const [loadingMoreHistory, setLoadingMoreHistory] = useState(false);
+  const [historyError, setHistoryError] = useState('');
   const [selectedReport, setSelectedReport] = useState(null);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [loadingDetail, setLoadingDetail] = useState(false);
@@ -49,19 +54,48 @@ const DataQualityExplainability = () => {
     }
   };
 
-  // 2. Fetch predictions explanations history list
-  const fetchHistory = async () => {
-    setLoadingHistory(true);
+  // 2. Fetch paginated predictions explanations history list
+  const fetchHistory = async (pageToLoad = 1, append = false) => {
+    if (append) {
+      if (loadingMoreHistory || loadingHistory) return;
+      setLoadingMoreHistory(true);
+    } else {
+      setLoadingHistory(true);
+    }
+    setHistoryError('');
     try {
-      const res = await client.get('edqi/explanations/');
-      setHistory(res.data);
-      if (res.data.length > 0 && !selectedReport) {
-        handleSelectReport(res.data[0].report_id);
+      const res = await client.get('edqi/explanations/', {
+        params: { page: pageToLoad, page_size: 25 }
+      });
+      const payload = res.data;
+      const items = Array.isArray(payload) ? payload : (Array.isArray(payload?.results) ? payload.results : []);
+      const total = Array.isArray(payload) ? items.length : (payload?.count ?? items.length);
+      const hasNext = Array.isArray(payload) ? false : Boolean(payload?.next);
+
+      if (append) {
+        setHistory(prev => {
+          const seen = new Set(prev.map(r => r.report_id));
+          const uniqueNew = items.filter(r => !seen.has(r.report_id));
+          return [...prev, ...uniqueNew];
+        });
+      } else {
+        setHistory(items);
+        if (items.length > 0 && !selectedReport) {
+          handleSelectReport(items[0].report_id);
+        }
       }
+      setHistoryPage(pageToLoad);
+      setHistoryTotal(total);
+      setHistoryHasMore(hasNext);
     } catch (err) {
       console.error("Failed to load history", err);
+      setHistoryError('Failed to load assessment history.');
     } finally {
-      setLoadingHistory(false);
+      if (append) {
+        setLoadingMoreHistory(false);
+      } else {
+        setLoadingHistory(false);
+      }
     }
   };
 
@@ -97,7 +131,7 @@ const DataQualityExplainability = () => {
         }
       }
 
-      const cacheRes = await client.get('explainability/cache/statistics');
+      const cacheRes = await client.get('explainability/cache/statistics/');
       setCacheStats({
         hits: cacheRes.data.cache_hits,
         misses: cacheRes.data.cache_misses,
@@ -138,7 +172,6 @@ const DataQualityExplainability = () => {
       if (validDocs.length > 0) {
         const firstId = validDocs[0].id;
         setSelectedDocId(firstId);
-        runAssessmentForDoc(firstId, sourceType);
       } else {
         setSelectedDocId('');
         setSelectedReport(null);
@@ -502,9 +535,14 @@ const DataQualityExplainability = () => {
       <div className="col-12 col-lg-4">
         <div className="card border-0 shadow-sm p-4 bg-white" style={{ maxHeight: '720px', overflowY: 'auto' }}>
           <div className="d-flex justify-content-between align-items-center mb-3">
-            <h5 className="fw-bold text-dark mb-0">Assessment History Logs</h5>
-            <button className="btn btn-sm btn-outline-success py-0 px-2 fw-bold" onClick={fetchHistory}>Refresh</button>
+            <h5 className="fw-bold text-dark mb-0">
+              Assessment History Logs{historyTotal > 0 ? ` (${historyTotal})` : ''}
+            </h5>
+            <button className="btn btn-sm btn-outline-success py-0 px-2 fw-bold" onClick={() => fetchHistory(1, false)}>Refresh</button>
           </div>
+          {historyError && (
+            <div className="alert alert-warning py-2 px-3 small mb-2">{historyError}</div>
+          )}
 
           {loadingHistory ? (
             <div className="text-center py-5 text-secondary font-monospace">
@@ -540,6 +578,15 @@ const DataQualityExplainability = () => {
                   </div>
                 </div>
               ))}
+              {historyHasMore && (
+                <button
+                  className="btn btn-sm btn-outline-success w-100 mt-2 fw-bold"
+                  disabled={loadingMoreHistory}
+                  onClick={() => fetchHistory(historyPage + 1, true)}
+                >
+                  {loadingMoreHistory ? 'Loading more...' : `Load More (${history.length} of ${historyTotal})`}
+                </button>
+              )}
             </div>
           ) : (
             <div className="text-center py-5 text-muted small">

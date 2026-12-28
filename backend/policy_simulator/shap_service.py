@@ -3,7 +3,6 @@ os.environ["USE_TF"] = "0"
 os.environ["USE_TORCH"] = "1"
 
 import joblib
-import shap
 import numpy as np
 import pandas as pd
 from typing import Dict, Any, List, Optional
@@ -39,6 +38,7 @@ class PolicySimulatorSHAPService:
         self.feature_names_out = payload["feature_names_out"]
         
         # Initialize TreeExplainer for Class 1 (Attrition = Yes)
+        import shap
         self.explainer = shap.TreeExplainer(self.model)
 
     def _convert_primitive(self, val):
@@ -186,33 +186,35 @@ class PolicySimulatorSHAPService:
         }
         return clean_map.get(feat, str(feat).replace("cat__", "").replace("num__", ""))
 
+    def compute_shap_values_matrix(self, df: pd.DataFrame) -> np.ndarray:
+        """Transform a population DataFrame and compute the positive-class TreeSHAP matrix."""
+        X_trans = self.column_transformer.transform(df)
+        shap_res = self.explainer.shap_values(X_trans)
+        if isinstance(shap_res, list):
+            return shap_res[1]
+        elif len(shap_res.shape) == 3:
+            return shap_res[:, :, 1]
+        return shap_res
+
     def explain_employee_records(
         self,
         base_df: pd.DataFrame,
         scen_df: pd.DataFrame,
         base_probas: np.ndarray,
         scen_probas: np.ndarray,
-        limit_per_category: Optional[int] = None
+        limit_per_category: Optional[int] = None,
+        precomputed_base_vals: Optional[np.ndarray] = None,
     ) -> Dict[str, List[Dict[str, Any]]]:
         """
         Calculates employee-level TreeSHAP feature explanations for Before, After, Risk Reduced,
         Still High Risk, and Newly High Risk employees across full IBM HR dataset population.
         """
-        X_base_trans = self.column_transformer.transform(base_df)
-        X_scen_trans = self.column_transformer.transform(scen_df)
+        if precomputed_base_vals is not None and len(precomputed_base_vals) == len(base_df):
+            base_vals_matrix = precomputed_base_vals
+        else:
+            base_vals_matrix = self.compute_shap_values_matrix(base_df)
 
-        base_shap = self.explainer.shap_values(X_base_trans)
-        scen_shap = self.explainer.shap_values(X_scen_trans)
-
-        def extract_vals(shap_res):
-            if isinstance(shap_res, list):
-                return shap_res[1]
-            elif len(shap_res.shape) == 3:
-                return shap_res[:, :, 1]
-            return shap_res
-
-        base_vals_matrix = extract_vals(base_shap)
-        scen_vals_matrix = extract_vals(scen_shap)
+        scen_vals_matrix = self.compute_shap_values_matrix(scen_df)
 
         n_samples = len(base_df)
 
@@ -309,10 +311,12 @@ class PolicySimulatorSHAPService:
                 "top_factors_summary": top_factors_summary
             }
 
-        return {
+        result = {
             "before_policy": [build_employee_item(i, base_df.iloc[i], base_probas[i], base_vals_matrix[i], "before_policy") for i in slice_list(before_indices)],
             "after_policy": [build_employee_item(i, scen_df.iloc[i], scen_probas[i], scen_vals_matrix[i], "after_policy") for i in slice_list(after_indices)],
             "risk_reduced": [build_employee_item(i, scen_df.iloc[i], scen_probas[i], scen_vals_matrix[i], "risk_reduced") for i in slice_list(risk_reduced_indices)],
             "still_high_risk": [build_employee_item(i, scen_df.iloc[i], scen_probas[i], scen_vals_matrix[i], "still_high_risk") for i in slice_list(still_high_indices)],
             "newly_high_risk": [build_employee_item(i, scen_df.iloc[i], scen_probas[i], scen_vals_matrix[i], "newly_high_risk") for i in slice_list(newly_high_indices)],
         }
+        del scen_vals_matrix
+        return result

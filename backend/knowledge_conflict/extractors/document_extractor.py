@@ -1,3 +1,4 @@
+from collections import OrderedDict
 from .base import BaseExtractor
 from ..exceptions.exceptions import ExtractorException
 from common.unified_file_extractor import UnifiedFileExtractor
@@ -7,7 +8,8 @@ class DocumentExtractor(BaseExtractor):
     Extractor strategy for pulling raw text, OCR text, multi-sheet Excel content,
     and metadata strings out of KnowledgeDocument objects.
     """
-    _segment_cache = {}
+    _segment_cache = OrderedDict()
+    _MAX_SEGMENT_CACHE_ENTRIES = 32
 
     def extract(self, document) -> list:
         if not document:
@@ -16,6 +18,7 @@ class DocumentExtractor(BaseExtractor):
         doc_id = str(document.id)
         cache_key = f"{doc_id}_v{getattr(document, 'current_version', 1)}"
         if cache_key in self._segment_cache:
+            self._segment_cache.move_to_end(cache_key)
             return self._segment_cache[cache_key]
 
         segments = []
@@ -95,5 +98,7 @@ class DocumentExtractor(BaseExtractor):
                 "folder_name": meta_dict.get("folder_name")
             })
 
+        while len(self._segment_cache) >= self._MAX_SEGMENT_CACHE_ENTRIES:
+            self._segment_cache.popitem(last=False)
         self._segment_cache[cache_key] = segments
         return segments

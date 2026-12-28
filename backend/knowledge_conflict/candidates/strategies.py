@@ -62,7 +62,15 @@ class SameVersionStrategy(BasePairingStrategy):
     """
     Pairs text segments of the same KnowledgeDocument across its different historical versions.
     """
-    def generate_pairs(self, documents: list, records: list, segments: list) -> list:
+    def generate_pairs(
+        self,
+        documents: list,
+        records: list,
+        segments: list,
+        record_offset: int = 0,
+        record_batch_size: int = 300,
+        max_pairs_per_doc_pair: int = 50,
+    ) -> list:
         pairs = []
         segmenter = RegexSegmenter()
         
@@ -126,7 +134,15 @@ class SameEntityTypeStrategy(BasePairingStrategy):
     """
     Pairs structured record segments sharing identical entity_type parameters across documents.
     """
-    def generate_pairs(self, documents: list, records: list, segments: list) -> list:
+    def generate_pairs(
+        self,
+        documents: list,
+        records: list,
+        segments: list,
+        record_offset: int = 0,
+        record_batch_size: int = 300,
+        max_pairs_per_doc_pair: int = 50,
+    ) -> list:
         pairs = []
         records_db = {r.id: r for r in records}
         
@@ -187,7 +203,15 @@ class SameDepartmentStrategy(BasePairingStrategy):
     """
     Pairs structured record segments sharing identical department values in canonical_data.
     """
-    def generate_pairs(self, documents: list, records: list, segments: list) -> list:
+    def generate_pairs(
+        self,
+        documents: list,
+        records: list,
+        segments: list,
+        record_offset: int = 0,
+        record_batch_size: int = 300,
+        max_pairs_per_doc_pair: int = 50,
+    ) -> list:
         pairs = []
         records_db = {r.id: r for r in records}
         
@@ -251,7 +275,15 @@ class SameTitleStrategy(BasePairingStrategy):
     """
     Pairs document paragraphs/sentences where source and target documents share identical titles.
     """
-    def generate_pairs(self, documents: list, records: list, segments: list) -> list:
+    def generate_pairs(
+        self,
+        documents: list,
+        records: list,
+        segments: list,
+        record_offset: int = 0,
+        record_batch_size: int = 300,
+        max_pairs_per_doc_pair: int = 50,
+    ) -> list:
         pairs = []
         
         # Group documents by title
@@ -303,7 +335,15 @@ class SimilarityWindowStrategy(BasePairingStrategy):
     """
     Pairs records where numeric fields (e.g. salary) overlap within configured windows.
     """
-    def generate_pairs(self, documents: list, records: list, segments: list) -> list:
+    def generate_pairs(
+        self,
+        documents: list,
+        records: list,
+        segments: list,
+        record_offset: int = 0,
+        record_batch_size: int = 300,
+        max_pairs_per_doc_pair: int = 50,
+    ) -> list:
         pairs = []
         records_db = {r.id: r for r in records}
         record_segs = [s for s in segments if s["segment_id"].startswith("rec-") and s["segment_id"].endswith("-full")]
@@ -378,149 +418,175 @@ class UniversalCrossCheckStrategy(BasePairingStrategy):
     Performs cross-file and cross-record property comparison across all ingested documents
     and canonical database records without relying on rigid template schemas.
     """
-    def generate_pairs(self, documents: list, records: list, segments: list) -> list:
+    def generate_pairs(
+        self,
+        documents: list,
+        records: list,
+        segments: list,
+        record_offset: int = 0,
+        record_batch_size: int = 300,
+        max_pairs_per_doc_pair: int = None,
+        include_documents: bool = True,
+        include_records: bool = True,
+    ) -> list:
+        import uuid
+        from collections import Counter, defaultdict
+        from ..preprocessors.normalizer import TextNormalizer
+
         pairs = []
         records_db = {r.id: r for r in records}
         record_segs = [s for s in segments if s["segment_id"].startswith("rec-") and s["segment_id"].endswith("-full")]
         doc_segs = [s for s in segments if not s["segment_id"].startswith("rec-")]
 
-        # 1. Generic Cross-Check between Documents across different files using Content & OCR Key Tokens (PRIORITY 1)
-        import uuid
-        from ..preprocessors.normalizer import TextNormalizer
-        docs_by_id = {}
-        for seg in doc_segs:
-            doc_id = seg["metadata"].get("document_id")
-            if doc_id:
-                try:
-                    uuid.UUID(str(doc_id))
-                    docs_by_id.setdefault(str(doc_id), []).append(seg)
-                except ValueError:
-                    pass
-            
-        doc_ids = list(docs_by_id.keys())
-        for i in range(len(doc_ids)):
-            for j in range(i + 1, len(doc_ids)):
-                id1 = doc_ids[i]
-                id2 = doc_ids[j]
-                
-                segs1 = docs_by_id[id1][:5]
-                segs2 = docs_by_id[id2][:5]
-                
-                for s1 in segs1:
-                    # Ignore short boilerplate segments (< 35 chars)
-                    if len(s1["text"].strip()) < 35:
-                        continue
-                    tokens1 = set(TextNormalizer.extract_key_tokens(s1["text"]))
-                    
-                    for s2 in segs2:
-                        if len(s2["text"].strip()) < 35:
-                            continue
-                            
-                        # Ignore identical short boilerplate strings (e.g. company headers, addresses)
-                        clean_s1 = s1["text"].strip().rstrip('.,;:!? ').lower()
-                        clean_s2 = s2["text"].strip().rstrip('.,;:!? ').lower()
-                        if clean_s1 == clean_s2 and len(clean_s1) < 120:
-                            continue
+        if include_documents:
+            # 1. Indexed Token-Blocking Cross-Check between Documents (executes once per generation)
 
-                        tokens2 = set(TextNormalizer.extract_key_tokens(s2["text"]))
-                        
-                        # Calculate non-stopword token overlap
-                        common_tokens = tokens1.intersection(tokens2)
-                        overlap_ratio = len(common_tokens) / float(max(1, min(len(tokens1), len(tokens2)))) if (tokens1 and tokens2) else 0.0
-                        
-                        # Pair segments if they share meaningful key content tokens
-                        if overlap_ratio >= 0.25 and len(common_tokens) >= 2:
-                            reason = f"Shared key tokens ({len(common_tokens)}): {', '.join(list(common_tokens)[:4])}"
-                            pairs.append({
+            docs_by_id = {}
+            for seg in doc_segs:
+                doc_id = seg["metadata"].get("document_id")
+                if doc_id:
+                    try:
+                        uuid.UUID(str(doc_id))
+                        docs_by_id.setdefault(str(doc_id), []).append(seg)
+                    except ValueError:
+                        pass
+
+            # Precompute normalized segment entries and inverted token index
+            indexed_segs = []
+            token_postings = defaultdict(list)
+            for doc_id, seg_list in docs_by_id.items():
+                for seg in seg_list[:5]:
+                    text_stripped = seg["text"].strip()
+                    if len(text_stripped) < 35:
+                        continue
+                    tokens = set(TextNormalizer.extract_key_tokens(text_stripped))
+                    if len(tokens) < 2:
+                        continue
+                    clean_text = text_stripped.rstrip('.,;:!? ').lower()
+                    idx = len(indexed_segs)
+                    indexed_segs.append((doc_id, seg, tokens, clean_text))
+                    for tok in tokens:
+                        token_postings[tok].append(idx)
+
+            seen_doc_seg_pairs = set()
+            for idx1, (id1, s1, tokens1, clean_s1) in enumerate(indexed_segs):
+                # Only consider segments sharing >= 2 non-stopword tokens via inverted index
+                overlap_counts = Counter()
+                for tok in tokens1:
+                    for idx2 in token_postings[tok]:
+                        if idx2 > idx1:
+                            overlap_counts[idx2] += 1
+
+                for idx2, common_count in overlap_counts.items():
+                    if common_count < 2:
+                        continue
+                    id2, s2, tokens2, clean_s2 = indexed_segs[idx2]
+                    if id1 == id2:
+                        continue
+                    pair_key = (idx1, idx2)
+                    if pair_key in seen_doc_seg_pairs:
+                        continue
+                    seen_doc_seg_pairs.add(pair_key)
+
+                    if clean_s1 == clean_s2 and len(clean_s1) < 120:
+                        continue
+
+                    common_tokens = tokens1.intersection(tokens2)
+                    overlap_ratio = len(common_tokens) / float(max(1, min(len(tokens1), len(tokens2))))
+                    if overlap_ratio >= 0.25 and len(common_tokens) >= 2:
+                        reason = f"Shared key tokens ({len(common_tokens)}): {', '.join(list(common_tokens)[:4])}"
+                        pairs.append({
+                            "source_document_id": id1,
+                            "target_document_id": id2,
+                            "source_segment_id": s1["segment_id"],
+                            "target_segment_id": s2["segment_id"],
+                            "source_text": s1["text"],
+                            "target_text": s2["text"],
+                            "source_page": s1.get("page"),
+                            "target_page": s2.get("page"),
+                            "source_section": s1.get("section"),
+                            "target_section": s2.get("section"),
+                            "strategy_used": "UniversalCrossCheckStrategy",
+                            "strategy_confidence": self.confidence,
+                            "entity_type": "DocumentCrossCheck",
+                            "metadata": {
                                 "source_document_id": id1,
                                 "target_document_id": id2,
-                                "source_segment_id": s1["segment_id"],
-                                "target_segment_id": s2["segment_id"],
-                                "source_text": s1["text"],
-                                "target_text": s2["text"],
-                                "source_page": s1.get("page"),
-                                "target_page": s2.get("page"),
-                                "source_section": s1.get("section"),
-                                "target_section": s2.get("section"),
-                                "strategy_used": "UniversalCrossCheckStrategy",
-                                "strategy_confidence": self.confidence,
-                                "entity_type": "DocumentCrossCheck",
-                                "metadata": {
-                                    "source_document_id": id1,
-                                    "target_document_id": id2,
-                                    "pairing_reason": reason,
-                                    "common_tokens_count": len(common_tokens),
-                                    "sample_common_tokens": list(common_tokens)[:5]
-                                }
-                            })
+                                "pairing_reason": reason,
+                                "common_tokens_count": len(common_tokens),
+                                "sample_common_tokens": list(common_tokens)[:5]
+                            }
+                        })
 
-        # 2. Generic Cross-Check between Records across files & entities (Capped for performance)
-        sampled_record_segs = record_segs[:300] if len(record_segs) > 300 else record_segs
+        if not include_records:
+            return pairs
+
+        # 2. Cross-Batch Record Cross-Check: anchor slice [offset:offset+batch] vs ALL cross-document records
+        anchor_segs = record_segs[record_offset:record_offset + record_batch_size] if record_batch_size else record_segs[record_offset:]
+        all_by_doc = defaultdict(list)
+        for idx2, s in enumerate(record_segs):
+            rec_id = s["metadata"].get("record_id")
+            rec_obj = get_record_by_id(rec_id, records_db)
+            d_id = s["metadata"].get("document_id") or (rec_obj.knowledge_document_id if rec_obj else None)
+            all_by_doc[str(d_id) if d_id is not None else "__none__"].append((idx2, s, rec_id, rec_obj, d_id))
+
         pair_counts = {}
-        for i in range(len(sampled_record_segs)):
-            for j in range(i + 1, len(sampled_record_segs)):
-                s1 = record_segs[i]
-                s2 = record_segs[j]
-                
-                rec1_id = s1["metadata"].get("record_id")
-                rec2_id = s2["metadata"].get("record_id")
-                if rec1_id == rec2_id:
-                    continue
-                    
-                rec1 = get_record_by_id(rec1_id, records_db)
-                rec2 = get_record_by_id(rec2_id, records_db)
-                
-                doc1_id = s1["metadata"].get("document_id") or (rec1.knowledge_document_id if rec1 else None)
-                doc2_id = s2["metadata"].get("document_id") or (rec2.knowledge_document_id if rec2 else None)
-                
-                # Strictly enforce cross-file document comparison
-                if doc1_id and doc2_id and str(doc1_id) == str(doc2_id):
-                    continue
-                    
-                doc_pair_key = f"{doc1_id}_{doc2_id}"
-                if pair_counts.get(doc_pair_key, 0) >= 50:
-                    continue
-                    
-                d1 = (rec1.canonical_data if rec1 else {}) or {}
-                d2 = (rec2.canonical_data if rec2 else {}) or {}
-                
-                common_keys = set(d1.keys()).intersection(set(d2.keys()))
-                
-                # Pair if records share any canonical keys or schema fields across different files
-                should_pair = False
-                reason = "Cross-Record Property Check"
-                
-                if common_keys:
-                    should_pair = True
-                    reason = f"Common properties: {', '.join(list(common_keys)[:3])}"
-                elif str(doc1_id) != str(doc2_id):
-                    should_pair = True
-                    reason = "Cross-Document Record Check"
-                    
-                if should_pair:
-                    pair_counts[doc_pair_key] = pair_counts.get(doc_pair_key, 0) + 1
-                    pairs.append({
-                        "source_document_id": doc1_id,
-                        "target_document_id": doc2_id,
-                        "source_segment_id": s1["segment_id"],
-                        "target_segment_id": s2["segment_id"],
-                        "source_text": s1["text"],
-                        "target_text": s2["text"],
-                        "source_page": None,
-                        "target_page": None,
-                        "source_section": s1.get("section", "Canonical Record"),
-                        "target_section": s2.get("section", "Canonical Record"),
-                        "strategy_used": "UniversalCrossCheckStrategy",
-                        "strategy_confidence": self.confidence,
-                        "entity_type": s1["metadata"].get("entity_type") or s2["metadata"].get("entity_type") or "Generic",
-                        "metadata": {
-                            "source_record_id": rec1_id,
-                            "target_record_id": rec2_id,
-                            "pairing_reason": reason,
-                            "common_properties": list(common_keys)
-                        }
-                    })
+        seen_rec_pairs = set()
+        for local_i, s1 in enumerate(anchor_segs):
+            idx1 = record_offset + local_i
+            rec1_id = s1["metadata"].get("record_id")
+            rec1 = get_record_by_id(rec1_id, records_db)
+            doc1_id = s1["metadata"].get("document_id") or (rec1.knowledge_document_id if rec1 else None)
+            doc1_str = str(doc1_id) if doc1_id is not None else "__none__"
 
+            for doc2_str, group2 in all_by_doc.items():
+                if doc2_str == doc1_str:
+                    continue
+                for idx2, s2, rec2_id, rec2, doc2_id in group2:
+                    if idx1 >= idx2 or rec1_id == rec2_id:
+                        continue
+                    # Canonical unordered key prevents duplicate (A,B) and (B,A) across batches
+                    canon_pair = (min(str(rec1_id), str(rec2_id)), max(str(rec1_id), str(rec2_id)))
+                    if canon_pair in seen_rec_pairs:
+                        continue
+                    doc_pair_key = f"{min(doc1_str, doc2_str)}_{max(doc1_str, doc2_str)}"
+                    if max_pairs_per_doc_pair and pair_counts.get(doc_pair_key, 0) >= max_pairs_per_doc_pair:
+                        break
+                    d1 = (rec1.canonical_data if rec1 else {}) or {}
+                    d2 = (rec2.canonical_data if rec2 else {}) or {}
+                    common_keys = set(d1.keys()).intersection(set(d2.keys()))
+                    should_pair = False
+                    reason = "Cross-Record Property Check"
+                    if common_keys:
+                        should_pair = True
+                        reason = f"Common properties: {', '.join(list(common_keys)[:3])}"
+                    elif str(doc1_id) != str(doc2_id):
+                        should_pair = True
+                        reason = "Cross-Document Record Check"
+                    if should_pair:
+                        seen_rec_pairs.add(canon_pair)
+                        pair_counts[doc_pair_key] = pair_counts.get(doc_pair_key, 0) + 1
+                        pairs.append({
+                            "source_document_id": doc1_id,
+                            "target_document_id": doc2_id,
+                            "source_segment_id": s1["segment_id"],
+                            "target_segment_id": s2["segment_id"],
+                            "source_text": s1["text"],
+                            "target_text": s2["text"],
+                            "source_page": None,
+                            "target_page": None,
+                            "source_section": s1.get("section", "Canonical Record"),
+                            "target_section": s2.get("section", "Canonical Record"),
+                            "strategy_used": "UniversalCrossCheckStrategy",
+                            "strategy_confidence": self.confidence,
+                            "entity_type": s1["metadata"].get("entity_type") or s2["metadata"].get("entity_type") or "Generic",
+                            "metadata": {
+                                "source_record_id": rec1_id,
+                                "target_record_id": rec2_id,
+                                "pairing_reason": reason,
+                                "common_properties": list(common_keys)
+                            }
+                        })
         return pairs
 
 # Register concrete strategies inside StrategyRegistry dynamically

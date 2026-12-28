@@ -10,6 +10,98 @@ const renderText = (val) => {
   return String(val);
 };
 
+const renderInlineMarkdown = (line, keyPrefix = '') => {
+  const parts = String(line || '').split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={`${keyPrefix}-${i}`}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code key={`${keyPrefix}-${i}`} style={{ backgroundColor: 'rgba(15, 23, 42, 0.08)', padding: '1px 5px', borderRadius: '4px', fontSize: '0.92em' }}>
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={`${keyPrefix}-${i}`}>{part}</React.Fragment>;
+  });
+};
+
+const renderFormattedText = (val) => {
+  const text = renderText(val);
+  const lines = text.split('\n');
+  const blocks = [];
+  let idx = 0;
+
+  while (idx < lines.length) {
+    const line = lines[idx];
+    const trimmed = line.trim();
+
+    if (/^[-*•]\s+/.test(trimmed)) {
+      const items = [];
+      while (idx < lines.length && /^[-*•]\s+/.test(lines[idx].trim())) {
+        items.push(lines[idx].trim().replace(/^[-*•]\s+/, ''));
+        idx += 1;
+      }
+      blocks.push(
+        <ul key={`ul-${idx}`} style={{ margin: '6px 0', paddingLeft: '18px' }}>
+          {items.map((it, j) => (
+            <li key={j} style={{ marginBottom: '3px' }}>{renderInlineMarkdown(it, `li-${idx}-${j}`)}</li>
+          ))}
+        </ul>
+      );
+      continue;
+    }
+
+    if (trimmed.includes('|') && idx + 1 < lines.length && /^\s*\|?[\s:\-|]+\|\s*$/.test(lines[idx + 1])) {
+      const parseRow = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const headers = parseRow(trimmed);
+      idx += 2;
+      const rows = [];
+      while (idx < lines.length && lines[idx].trim().includes('|')) {
+        rows.push(parseRow(lines[idx]));
+        idx += 1;
+      }
+      blocks.push(
+        <div key={`tbl-${idx}`} style={{ overflowX: 'auto', margin: '8px 0' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
+            <thead>
+              <tr>
+                {headers.map((h, hi) => (
+                  <th key={hi} style={{ textAlign: 'left', padding: '6px 8px', borderBottom: '2px solid #cbd5e1', backgroundColor: 'rgba(15, 23, 42, 0.04)' }}>
+                    {renderInlineMarkdown(h, `th-${idx}-${hi}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, ri) => (
+                <tr key={ri}>
+                  {row.map((cell, ci) => (
+                    <td key={ci} style={{ padding: '5px 8px', borderBottom: '1px solid #e2e8f0' }}>
+                      {renderInlineMarkdown(cell, `td-${idx}-${ri}-${ci}`)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
+
+    if (trimmed === '') {
+      blocks.push(<div key={`sp-${idx}`} style={{ height: '6px' }} />);
+    } else {
+      blocks.push(<div key={`ln-${idx}`}>{renderInlineMarkdown(line, `ln-${idx}`)}</div>);
+    }
+    idx += 1;
+  }
+
+  return blocks;
+};
+
 export default function UniversalKnowledgeAssistant() {
   const [query, setQuery] = useState('');
   const [activeSessionId, setActiveSessionId] = useState(null);
@@ -22,7 +114,16 @@ export default function UniversalKnowledgeAssistant() {
   const [answerDepth, setAnswerDepth] = useState('direct');
   const [deleteModalSession, setDeleteModalSession] = useState(null);
 
+  // Per-conversation File Context state
+  const [activeFileContext, setActiveFileContext] = useState(null);
+  const [editingFileContext, setEditingFileContext] = useState(false);
+  const [filePathInput, setFilePathInput] = useState('');
+  const [fileContextError, setFileContextError] = useState('');
+  const [fileContextLoading, setFileContextLoading] = useState(false);
+
   const messagesEndRef = useRef(null);
+  const activeSessionRef = useRef(null);
+  const requestSeqRef = useRef(0);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -51,11 +152,20 @@ export default function UniversalKnowledgeAssistant() {
   };
 
   const loadSession = async (sessionId) => {
+    const reqSeq = ++requestSeqRef.current;
+    activeSessionRef.current = sessionId;
+    setActiveSessionId(sessionId);
+    setActiveMessage(null);
+    setActiveTab('answer');
+    setAnswerDepth('direct');
+    setFileContextError('');
+    setEditingFileContext(false);
     try {
-      setActiveSessionId(sessionId);
       const resp = await client.get(`knowledge-assistant/sessions/${sessionId}/`);
+      if (requestSeqRef.current !== reqSeq || activeSessionRef.current !== sessionId) return;
       const sData = resp.data;
       setMessages(sData.messages || []);
+      setActiveFileContext(sData.active_file_context || null);
       if (sData.messages && sData.messages.length > 0) {
         const lastAssistant = [...sData.messages].reverse().find(m => m.role === 'assistant');
         setActiveMessage(lastAssistant || null);
@@ -68,10 +178,70 @@ export default function UniversalKnowledgeAssistant() {
   };
 
   const handleNewChat = () => {
+    requestSeqRef.current += 1;
+    activeSessionRef.current = null;
     setActiveSessionId(null);
     setMessages([]);
     setActiveMessage(null);
+    setActiveTab('answer');
+    setAnswerDepth('direct');
+    setActiveFileContext(null);
+    setEditingFileContext(false);
+    setFilePathInput('');
+    setFileContextError('');
     setQuery('');
+  };
+
+  const handleSetFileContext = async (e) => {
+    if (e) e.preventDefault();
+    const pathVal = filePathInput.trim();
+    if (!pathVal || fileContextLoading) return;
+    setFileContextLoading(true);
+    setFileContextError('');
+    try {
+      let targetSessionId = activeSessionId;
+      if (!targetSessionId) {
+        const sResp = await client.post('knowledge-assistant/sessions/', { title: 'New Conversation' });
+        targetSessionId = sResp.data.id;
+        activeSessionRef.current = targetSessionId;
+        setActiveSessionId(targetSessionId);
+      }
+      const resp = await client.post(`knowledge-assistant/sessions/${targetSessionId}/file-context/`, {
+        file_path: pathVal
+      });
+      setActiveFileContext(resp.data.active_file_context || null);
+      setEditingFileContext(false);
+      setFilePathInput('');
+      fetchSessions();
+    } catch (err) {
+      const msg = err.response?.data?.message || err.response?.data?.error || 'Could not resolve repository file path.';
+      setFileContextError(msg);
+    } finally {
+      setFileContextLoading(false);
+    }
+  };
+
+  const handleClearFileContext = async () => {
+    if (!activeSessionId || fileContextLoading) {
+      setActiveFileContext(null);
+      setEditingFileContext(false);
+      setFileContextError('');
+      return;
+    }
+    setFileContextLoading(true);
+    setFileContextError('');
+    try {
+      await client.post(`knowledge-assistant/sessions/${activeSessionId}/file-context/`, {
+        action: 'clear'
+      });
+      setActiveFileContext(null);
+      setEditingFileContext(false);
+      fetchSessions();
+    } catch (err) {
+      setFileContextError('Failed to remove file context.');
+    } finally {
+      setFileContextLoading(false);
+    }
   };
 
   const handleDeleteSessionConfirm = async () => {
@@ -102,22 +272,33 @@ export default function UniversalKnowledgeAssistant() {
     if (!query.trim() || loading) return;
 
     const userText = query;
+    const reqSeq = ++requestSeqRef.current;
+    const sentFromSessionId = activeSessionId;
     setQuery('');
     setLoading(true);
+    setFileContextError('');
 
-    const tempUserMsg = { role: 'user', content: userText, created_at: new Date().toISOString() };
+    const tempUserMsg = { id: `user-${reqSeq}`, role: 'user', content: userText, created_at: new Date().toISOString() };
     setMessages(prev => [...prev, tempUserMsg]);
 
     try {
       const resp = await client.post('knowledge-assistant/chat/', {
         query: userText,
-        session_id: activeSessionId
+        session_id: sentFromSessionId,
+        document_id: activeFileContext?.document_id || null,
       });
 
       const data = resp.data;
+      // Ignore stale response if user switched to a different conversation while waiting
+      if (requestSeqRef.current !== reqSeq) return;
+      activeSessionRef.current = data.session_id;
       setActiveSessionId(data.session_id);
+      if (data.active_file_context !== undefined) {
+        setActiveFileContext(data.active_file_context);
+      }
 
       const assistantMsg = {
+        id: data.message_id || `asst-${reqSeq}`,
         role: 'assistant',
         query_text: userText,
         content: data.answer,
@@ -144,18 +325,24 @@ export default function UniversalKnowledgeAssistant() {
       // Refresh session sidebar list to reflect new title/count
       fetchSessions();
     } catch (err) {
+      if (requestSeqRef.current !== reqSeq) return;
       console.error('Chat execution failed:', err);
       const detailMsg = err.response?.data?.message || err.response?.data?.error || err.response?.data?.detail || err.message;
       const errorMsg = {
+        id: `err-${reqSeq}`,
         role: 'assistant',
+        query_text: userText,
         content: detailMsg ? `Failed to process query: ${detailMsg}` : 'Failed to process query. Ensure local Ollama daemon and Django backend are running.',
         evidence_chunks: [],
         knowledge_paths: [],
         sources: []
       };
       setMessages(prev => [...prev, errorMsg]);
+      setActiveMessage(errorMsg);
     } finally {
-      setLoading(false);
+      if (requestSeqRef.current === reqSeq) {
+        setLoading(false);
+      }
     }
   };
 
@@ -322,8 +509,14 @@ export default function UniversalKnowledgeAssistant() {
                   </p>
                 </div>
               ) : (
-                messages.map((msg, idx) => (
-                  <div key={idx} style={{ marginBottom: '20px', display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
+                messages.map((msg, idx) => {
+                  const isSelected = Boolean(
+                    msg.role === 'assistant' && activeMessage && (
+                      (activeMessage.id && msg.id && activeMessage.id === msg.id) || activeMessage === msg
+                    )
+                  );
+                  return (
+                  <div key={msg.id || idx} style={{ marginBottom: '20px', display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
                     <div style={{
                       maxWidth: '85%',
                       backgroundColor: msg.role === 'user' ? '#2563eb' : '#f1f5f9',
@@ -332,15 +525,15 @@ export default function UniversalKnowledgeAssistant() {
                       borderRadius: '12px',
                       boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
                       cursor: msg.role === 'assistant' ? 'pointer' : 'default',
-                      border: activeMessage === msg ? '2px solid #3b82f6' : '1px solid transparent'
+                      border: isSelected ? '2px solid #3b82f6' : '1px solid transparent'
                     }}
                     onClick={() => msg.role === 'assistant' && setActiveMessage(msg)}
                     >
                       <div style={{ fontWeight: '600', fontSize: '11px', marginBottom: '4px', opacity: 0.8, textTransform: 'uppercase' }}>
                         {msg.role === 'user' ? 'You' : 'Enterprise Knowledge Assistant'}
                       </div>
-                      <div style={{ fontSize: '14px', lineHeight: '1.6', whitespace: 'pre-wrap' }}>
-                        {renderText(msg.content)}
+                      <div style={{ fontSize: '14px', lineHeight: '1.6', whiteSpace: 'pre-wrap' }}>
+                        {renderFormattedText(msg.content)}
                       </div>
 
                       {msg.role === 'assistant' && (
@@ -351,7 +544,8 @@ export default function UniversalKnowledgeAssistant() {
                       )}
                     </div>
                   </div>
-                ))
+                  );
+                })
               )}
               {loading && (
                 <div style={{ padding: '12px', color: '#64748b', fontStyle: 'italic', fontSize: '13px' }}>
@@ -361,12 +555,67 @@ export default function UniversalKnowledgeAssistant() {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Input Bar */}
-            <div style={{ flexShrink: 0, padding: '16px 24px', backgroundColor: '#fff', borderTop: '1px solid #e2e8f0' }}>
+            {/* Persistent Chat File Context Bar + Input Bar */}
+            <div style={{ flexShrink: 0, padding: '12px 24px 16px 24px', backgroundColor: '#fff', borderTop: '1px solid #e2e8f0' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px', padding: '8px 12px', borderRadius: '8px', backgroundColor: activeFileContext ? '#eff6ff' : '#f8fafc', border: `1px solid ${activeFileContext ? '#bfdbfe' : '#e2e8f0'}`, fontSize: '12px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flex: 1 }}>
+                  <span style={{ fontWeight: '600', color: activeFileContext ? '#1d4ed8' : '#64748b', whiteSpace: 'nowrap' }}>
+                    {activeFileContext ? '📄 File context:' : '📄 File context:'}
+                  </span>
+                  <span style={{ color: activeFileContext ? '#0f172a' : '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {activeFileContext ? activeFileContext.display_path : 'None (paste a repository path or ask across authorized files)'}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
+                  <button
+                    type="button"
+                    onClick={() => { setEditingFileContext(!editingFileContext); setFileContextError(''); }}
+                    style={{ backgroundColor: '#fff', color: '#2563eb', border: '1px solid #bfdbfe', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: '600', cursor: 'pointer' }}
+                  >
+                    {activeFileContext ? 'Change' : 'Select File'}
+                  </button>
+                  {activeFileContext && (
+                    <button
+                      type="button"
+                      onClick={handleClearFileContext}
+                      disabled={fileContextLoading}
+                      style={{ backgroundColor: '#fff', color: '#dc2626', border: '1px solid #fecaca', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: '600', cursor: 'pointer' }}
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {editingFileContext && (
+                <form onSubmit={handleSetFileContext} style={{ display: 'flex', gap: '8px', marginBottom: '10px' }}>
+                  <input
+                    type="text"
+                    placeholder="Enter repository path (e.g. Team/Team/enterprise_ai_test_datasets/04_Sales_Transactions_250.xlsx)"
+                    value={filePathInput}
+                    onChange={(e) => setFilePathInput(e.target.value)}
+                    style={{ flex: 1, padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '12px', outline: 'none' }}
+                  />
+                  <button
+                    type="submit"
+                    disabled={fileContextLoading}
+                    style={{ backgroundColor: '#0f172a', color: '#fff', border: 'none', padding: '8px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: '600', cursor: 'pointer' }}
+                  >
+                    {fileContextLoading ? 'Validating...' : 'Set File'}
+                  </button>
+                </form>
+              )}
+
+              {fileContextError && (
+                <div style={{ marginBottom: '8px', fontSize: '12px', color: '#dc2626', backgroundColor: '#fef2f2', border: '1px solid #fecaca', padding: '6px 10px', borderRadius: '6px' }}>
+                  {fileContextError}
+                </div>
+              )}
+
               <form onSubmit={handleSendQuery} style={{ display: 'flex', gap: '12px' }}>
                 <input
                   type="text"
-                  placeholder="Ask an enterprise question (e.g. enterprise_sales_dirty_100_rows.csv, highest sold item)..."
+                  placeholder={activeFileContext ? `Ask a question about ${activeFileContext.title}...` : 'Ask an enterprise question or paste a repository file path...'}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   style={{ flex: 1, padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px', outline: 'none' }}
@@ -376,7 +625,7 @@ export default function UniversalKnowledgeAssistant() {
                   disabled={loading}
                   style={{ backgroundColor: '#2563eb', color: '#fff', border: 'none', padding: '12px 22px', borderRadius: '8px', fontWeight: '600', fontSize: '14px', cursor: 'pointer' }}
                 >
-                  Send
+                  {loading ? 'Thinking...' : 'Send'}
                 </button>
               </form>
             </div>
@@ -454,38 +703,22 @@ export default function UniversalKnowledgeAssistant() {
                         ))}
                       </div>
 
-                      <div style={{ fontSize: '13px', color: '#334155', lineHeight: '1.6', whitespace: 'pre-wrap' }}>
+                      <div style={{ fontSize: '13px', color: '#334155', lineHeight: '1.6', whiteSpace: 'pre-wrap' }}>
                         {(() => {
-                          const getLvlText = (lvl) => renderText(lvl);
-                          if (answerDepth === 'direct') {
-                            return (
-                              <p style={{ fontWeight: '500', color: '#0f172a', margin: 0 }}>
-                                {getLvlText(activeMessage.response_levels?.level_1) || renderText(activeMessage.content)}
-                              </p>
-                            );
-                          }
-                          if (answerDepth === 'detailed') {
-                            return (
-                              <p style={{ color: '#1e293b', margin: 0 }}>
-                                {getLvlText(activeMessage.response_levels?.level_2) || renderText(activeMessage.content)}
-                              </p>
-                            );
-                          }
-                          if (answerDepth === 'indepth') {
-                            return (
-                              <p style={{ color: '#1e293b', margin: 0 }}>
-                                {getLvlText(activeMessage.response_levels?.level_3) || renderText(activeMessage.content)}
-                              </p>
-                            );
-                          }
-                          if (answerDepth === 'comprehensive') {
-                            return (
-                              <p style={{ color: '#1e293b', margin: 0 }}>
-                                {getLvlText(activeMessage.response_levels?.level_4) || renderText(activeMessage.content)}
-                              </p>
-                            );
-                          }
-                          return null;
+                          const depthKeyMap = {
+                            direct: 'level_1',
+                            detailed: 'level_2',
+                            indepth: 'level_3',
+                            comprehensive: 'level_4',
+                          };
+                          const lvlKey = depthKeyMap[answerDepth];
+                          if (!lvlKey) return null;
+                          const lvlText = renderText(activeMessage.response_levels?.[lvlKey]) || activeMessage.content;
+                          return (
+                            <div style={{ fontWeight: answerDepth === 'direct' ? '500' : 'normal', color: answerDepth === 'direct' ? '#0f172a' : '#1e293b', margin: 0 }}>
+                              {renderFormattedText(lvlText)}
+                            </div>
+                          );
                         })()}
                       </div>
 

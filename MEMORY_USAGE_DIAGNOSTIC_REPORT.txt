@@ -1,0 +1,346 @@
+================================================================================
+ENTERPRISE AI AGENTIC INTELLIGENCE PLATFORM
+READ-ONLY MEMORY USAGE DIAGNOSTIC REPORT (EDQI & POLICY SIMULATOR)
+================================================================================
+Project Root : C:\Final Year Project\Enterprise-AI-Agentic-Platform-main
+Report Date  : 2026-12-20
+Scope        : Read-Only Investigation (No source, config, DB, or model edits)
+================================================================================
+
+
+--------------------------------------------------------------------------------
+SECTION 1 — EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+Observed Problem:
+Opening the Data Quality Intelligence (EDQI) and Policy Simulator modules causes
+high RAM spikes and heavy backend memory footprint on a 16 GB (15.27 GB usable)
+Windows 11 machine.
+
+Verified Findings (Confirmed in Source Code & Live Process Measurements):
+1. Multi-Process ML Library Duplication (~2.02 GB Private Bytes Idle):
+   Celery Worker (PID 19052, Priv=1,011.1 MB) and Celery Beat (PID 14836,
+   Priv=1,010.2 MB) each independently load Django + PyTorch + SentenceTransformers
+   + Scikit-learn + XGBoost + SHAP + FAISS virtual address space, consuming ~2.02 GB
+   of committed Private Bytes before any user request occurs.
+2. EDQI Auto-Assessment & Auto-Explain on Page Open:
+   Opening EDQI (`DataQualityExplainability.jsx`) does NOT wait for user action.
+   Its mount `useEffect` (L284-288) triggers `fetchHistory()`, which auto-selects
+   and fetches `edqi/explanations/<id>/` (L56-59), AND `fetchRepoDocuments('personal')`,
+   which automatically calls `runAssessmentForDoc(firstId, 'personal')` ->
+   `POST /api/v1/edqi/assess/` (L139-142).
+3. EDQI Unbounded In-Memory Cache & Redundant File Loading:
+   `MemoryCache._store` (`backend/edqi/explainability/cache/explanation_cache.py`
+   L26-48) is an unbounded Python dict. `AssessDatasetQualityView.post()`
+   (`backend/edqi/explainability/views.py` L616-678) reads both `records[:200]`
+   and full `file_bytes`, then discards `records_list = []` (L669) and re-parses
+   the entire Excel workbook in non-read-only `openpyxl` mode.
+4. Policy Simulator Eager Model + TreeSHAP Initialization on Config Fetch:
+   Opening Policy Simulator (`PolicyImpactSimulator.jsx` L530-532) only calls
+   `GET /api/v1/policy-simulator/config/` (it no longer auto-runs `simulate/`).
+   However, `PolicyConfigEndpoint.get()` (`backend/policy_simulator/views.py` L76)
+   calls `_get_simulator()`, which eagerly instantiates `PolicySimulatorSHAPService()`
+   -> `joblib.load()` + `shap.TreeExplainer(self.model)` (`shap_service.py` L29-39)
+   just to return static JSON config files.
+5. Policy Simulator Simulation-Time TreeSHAP & Baseline Cache Retention:
+   Clicking Start Simulation runs `compute_shap_values_matrix(scen_df)` across
+   all 1,470 rows (`shap_service.py` L214), retains up to 16 full baseline matrices
+   in `WorkforcePolicyImpactSimulator._baseline_cache` (`simulator.py` L33-34),
+   and builds unpaginated `employee_risk_list` (`limit_per_category=None`,
+   `simulator.py` L238).
+
+Hypotheses / Unmeasured Interactive Stages:
+- Because the Django `runserver` process was already canceled prior to this
+  read-only investigation and starting new processes is prohibited by Section 10,
+  live per-stage browser navigation deltas (Stages B through G) could not be
+  measured directly on port 8000 in this session. Earlier isolated benchmark
+  measurements from `scripts/benchmark_platform.py` showed Django + BGE + MiniLM
+  + Policy Simulator `simulate()` reaching ~738 MB Working Set / ~2,933 MB Private
+  Bytes in a single Python process, plus ~3,725 MiB GPU VRAM for Ollama `phi3.5`.
+
+
+--------------------------------------------------------------------------------
+SECTION 2 — RUNTIME PROCESS ANALYSIS
+--------------------------------------------------------------------------------
+Snapshot collected via Windows WMI (`Win32_OperatingSystem`, `Win32_Process`)
+and `nvidia-smi` during this read-only audit:
+
+System RAM: Total = 15.27 GB | Used = 5.44 GB | Available = 9.83 GB
+GPU       : NVIDIA GeForce RTX 4050 Laptop GPU | Util = 0% | VRAM = 0 / 6141 MiB
+
+Process Inventory:
+Process           | PID   | PPID  | WS (MB) | Priv (MB) | Project | Command / Role
+------------------|-------|-------|---------|-----------|---------|-----------------------------
+memurai.exe       |  6360 |  1548 |     2.0 |      29.4 | Yes     | Memurai Redis service (6379)
+postgres.exe      |  8720 |  6024 |     2.2 |       3.1 | Yes     | PostgreSQL 17 master (5432)
+postgres.exe (x7) |   var |  8720 |     4.6 |      23.2 | Yes     | PostgreSQL 17 worker procs
+ollama.exe        |  5728 | 15464 |    14.3 |      98.8 | Yes     | ollama.exe serve (idle, no model loaded)
+python.exe        | 16456 | 26984 |     0.6 |       0.7 | Yes     | .venv launcher (Celery worker)
+python.exe        | 19052 | 16456 |    24.1 |   1,011.1 | Yes*    | Celery worker (--pool=solo)
+python.exe        |  1208 |  3724 |     0.6 |       0.8 | Yes     | .venv launcher (Celery beat)
+python.exe        | 14836 |  1208 |    16.4 |   1,010.2 | Yes*    | Celery beat (-l info)
+node.exe          | 25096 |  4300 |     1.4 |      58.5 | Yes     | npm.exe run dev launcher
+node.exe          | 20340 | 14992 |     2.8 |     233.6 | Yes     | vite.js dev server (5173)
+Django runserver  |  N/A  |   N/A |     N/A |       N/A | No      | Not running (canceled prior to audit)
+
+*Note: Windows `.venv\Scripts\python.exe` spawns `C:\Users\saib4\AppData\Local\Programs\Python\Python312\python.exe`
+as a child process; both Celery Worker (1,011.1 MB Priv) and Celery Beat (1,010.2 MB Priv)
+show low active Working Set when paged/idle on Windows, but over 1 GB of Private
+Bytes committed each (~2.02 GB combined).
+
+Verified Installed ML & Framework Versions:
+- Python: 3.12.10 | Django: 6.0.6 | Node.js: v24.11.1 | npm: 11.6.2
+- PyTorch: 2.13.0+cpu (cuda=False) | SentenceTransformers: 5.7.0 | FAISS: 1.16.0
+- NumPy: 2.4.6 | Scikit-learn: 1.8.0 | XGBoost: 3.4.1 | SHAP: 0.52.0
+- Ollama: 0.30.10 (phi3.5:latest)
+
+
+--------------------------------------------------------------------------------
+SECTION 3 — EDQI ANALYSIS
+--------------------------------------------------------------------------------
+1. Module-Level Service Instantiation:
+   - File: `backend/edqi/explainability/views.py` (L17-20)
+   - `service = ExplanationService()`, `report_repo = ExplainabilityRepository()`,
+     `rec_repo = RecommendationRepository()`, `eval_service = EvaluationService()`
+     are instantiated at module import time when Django loads `urls.py`.
+
+2. AppConfig Startup Queries (No .joblib deserialization at startup):
+   - File: `backend/edqi/apps.py` (`EdqiConfig.ready`, L7-50)
+   - Registers signal handler `edqi.services.event_handler` and runs
+     `TrainedModel.objects.update_or_create(...)` for XGBoost, Random Forest,
+     and Isolation Forest artifacts. Does not load `.joblib` weights on startup.
+
+3. Model Caching & Pipeline Loading:
+   - File: `backend/edqi/ml_engine/repositories/model_repository.py` (L39-55)
+   - `ModelRepository.load_estimator()` caches loaded estimators in `_model_cache`
+     (unbounded dict keyed by `file_path`).
+   - File: `backend/edqi/explainability/explanation_service.py` (L80-100)
+   - `ExplanationService.get_explanation_for_prediction()` instantiates a fresh
+     `SHAPTreeExplainer()` (`shap.TreeExplainer(model)`) on every cache miss.
+
+4. Unbounded Explanation MemoryCache:
+   - File: `backend/edqi/explainability/cache/explanation_cache.py` (L26-48)
+   - `MemoryCache._store = {}` stores every generated explanation dict in memory
+     with no maximum entry count, no LRU eviction, and no active TTL reaping.
+
+5. Unpaginated History Query & N+1 ORM Traversal:
+   - File: `backend/edqi/explainability/views.py` (`ExplanationHistoryView.get`, L48-77)
+   - Calls `report_repo.list_reports()` and loops through reports accessing
+     `r.prediction.knowledge_record.knowledge_document.source_document`.
+
+6. Redundant Full-File Load & Non-Streaming Excel Parse in `edqi/assess/`:
+   - File: `backend/edqi/explainability/views.py` (`AssessDatasetQualityView.post`, L616-678)
+   - Loads `kdoc_obj.records.all()[:200]` into `records_list`, ALSO reads entire
+     file into `file_bytes = f.read()`, then for tabular files sets
+     `records_list = []` (L669) and loads the full workbook via
+     `openpyxl.load_workbook(io.BytesIO(file_bytes), data_only=True)` (non-read_only).
+
+7. Batch Assessment Memory Safeguards Already Present:
+   - File: `backend/edqi/services/batch_service.py`
+   - Streams `KnowledgeRecord` via `.iterator(chunk_size=250)` and bounds
+     `profile_sample` to 2,000 records; ML/XAI runs for `idx < 100 or existing_rep is not None`.
+
+
+--------------------------------------------------------------------------------
+SECTION 4 — POLICY SIMULATOR ANALYSIS
+--------------------------------------------------------------------------------
+1. Eager Model + TreeSHAP Initialization on Page Open (`config/`):
+   - File: `backend/policy_simulator/views.py` (`PolicyConfigEndpoint.get`, L70-80)
+   - Opening Policy Simulator triggers `GET /api/v1/policy-simulator/config/`.
+   - `PolicyConfigEndpoint.get()` calls `_get_simulator()` (L15-22), creating the
+     `WorkforcePolicyImpactSimulator` singleton (`simulator.py` L23-35), which
+     immediately calls `PolicySimulatorSHAPService()` -> `_load_artifact()`
+     (`shap_service.py` L29-39): `joblib.load(random_forest_pipeline.joblib)` and
+     `shap.TreeExplainer(self.model)`.
+   - Thus, simply opening Policy Simulator loads the Random Forest, ColumnTransformer,
+     and TreeExplainer into Django memory before any simulation is requested.
+
+2. Simulation Execution & Memory Retention (`simulate/`):
+   - File: `backend/policy_simulator/simulator.py` (`simulate_scenario`, L170-245)
+   - `_get_baseline_df_raw()` (L43-56) caches `IBM HR.csv` (`_cached_df_raw`).
+   - `_get_or_compute_baseline()` (L58-168) caches up to 16 baseline entries in
+     `_baseline_cache` (`OrderedDict`), each holding `population_df`, `base_probas`,
+     `base_preds`, and the full `(1470, n_encoded)` float64 `base_vals_matrix`.
+   - `scenario_df = population_df.copy()` (L203) duplicates the DataFrame.
+   - `explain_employee_records()` (`shap_service.py` L197-260) calls
+     `self.compute_shap_values_matrix(scen_df)` (L214), computing TreeSHAP across
+     all 1,470 rows on every simulation request, and constructs `employee_risk_list`
+     with `limit_per_category=None` (`simulator.py` L238).
+   - `views.py` L11 & L44 serializes `simulate_scenario` with `_simulation_exec_lock`
+     (preventing concurrent request spikes, though keeping peak memory during execution).
+
+3. Ollama Inference Memory:
+   - `simulator.py` invokes local Ollama (`phi3.5:latest`), which occupies ~3,725 MiB
+     dedicated VRAM on RTX 4050 when active (`ollama.exe` host process itself uses
+     ~98.8 MB Priv / ~14.3 MB WS when idle).
+
+
+--------------------------------------------------------------------------------
+SECTION 5 — SHARED MODEL INITIALIZATION & DEPENDENCY MAP
+--------------------------------------------------------------------------------
+Django `urls.py` (`backend/enterprise_platform/urls.py`) eagerly imports all module
+URLconfs at Django setup time:
+- `edqi.explainability.urls` -> `edqi.explainability.views` -> `ExplanationService`,
+  `EvaluationService`, `shap`, `pandas`, `numpy`, `joblib`
+- `policy_simulator.urls` -> `policy_simulator.views` -> `WorkforcePolicyImpactSimulator`,
+  `shap`, `pandas`, `numpy`, `joblib` (model weights lazy until `_get_simulator()`)
+- `knowledge_conflict.urls` -> `knowledge_conflict` views/registries -> `torch`,
+  `sentence_transformers`, `all-MiniLM-L6-v2` registry
+- `knowledge_assistant.urls` -> `SemanticRAGService` -> `torch`, `faiss`, `sentence_transformers`
+
+Process-Level Duplication:
+- Celery Worker (`PID 19052`) and Celery Beat (`PID 14836`) each run full Django
+  setup (`enterprise_platform/celery.py`), committing ~1,011 MB Private Bytes EACH
+  even though Celery Beat only schedules `poll_gmail_inbox_task` every 30s and
+  does not execute ML inference.
+- Django backend uses `runserver --noreload`, avoiding autoreloader duplication when
+  started via `PROJECT_RUN_COMMANDS.txt`.
+- Within a single Django process, `ModelRepository._model_cache`, `_get_simulator()`,
+  and `common.device_utils._SHARED_ST_MODELS` prevent duplicate weight loading.
+
+
+--------------------------------------------------------------------------------
+SECTION 6 — FRONTEND ANALYSIS
+--------------------------------------------------------------------------------
+1. EDQI (`frontend/src/pages/DataQualityExplainability.jsx`):
+   - `useEffect(..., [])` (L284-288) fires 3 concurrent API calls on mount:
+     1) `GET edqi/explainability/statistics/` (`fetchStats`)
+     2) `GET edqi/explanations/` (`fetchHistory`, L56-59) -> immediately triggers
+        `handleSelectReport(res.data[0].report_id)` -> `GET edqi/explanations/<id>/`
+        + `GET explainability/cache/statistics/`
+     3) `GET repository/documents/?repository_type=personal` (`fetchRepoDocuments`, L114)
+        -> automatically calls `runAssessmentForDoc(firstId, 'personal')` ->
+        `POST edqi/assess/` (L139-142)!
+   - Switching tabs (`handleSourceTabChange`, L176-184) repeats `fetchRepoDocuments(tab)`
+     and auto-runs `POST edqi/assess/` on the first document of the selected tab.
+   - Result: Simply opening EDQI triggers both SHAP explanation lookup and a full
+     dataset assessment (`POST edqi/assess/`) automatically.
+
+2. Policy Simulator (`frontend/src/pages/PolicyImpactSimulator.jsx`):
+   - `useEffect(..., [])` (L530-532) ONLY calls `fetchConfig()` (`GET policy-simulator/config/`).
+   - `runSimulation()` (`POST policy-simulator/simulate/`, L552) is guarded by
+     `inFlightRef.current` (L543-547) and only fires when the user clicks Start Simulation.
+   - However, because `PolicyConfigEndpoint.get()` calls `_get_simulator()`, opening
+     the page still triggers Random Forest + `TreeExplainer` initialization on backend.
+   - When simulation completes, `setSimulationResult(data)` holds the full
+     `employee_risk_list` payload in React state.
+
+
+--------------------------------------------------------------------------------
+SECTION 7 — MEMORY CONSUMPTION TABLE
+--------------------------------------------------------------------------------
+Current Live Read-Only Snapshot (Django runserver not running; Ollama idle):
+- System Total RAM : 15.27 GB | Used: 5.44 GB | Available: 9.83 GB
+- Celery Worker    : PID 19052 | WS=24.1 MB | Priv=1,011.1 MB
+- Celery Beat      : PID 14836 | WS=16.4 MB | Priv=1,010.2 MB
+- Vite Frontend    : PID 20340 | WS= 2.8 MB | Priv=  233.6 MB
+- Ollama Server    : PID  5728 | WS=14.3 MB | Priv=   98.8 MB | GPU VRAM=0/6141 MiB
+- Memurai + PG17   : Combined  | WS= 7.6 MB | Priv=   55.7 MB
+
+Stages B–G Interactive Browser Profiling:
+- NOT MEASURED in this session because Django `runserver` was not running and
+  starting/restarting services is forbidden under Section 10 read-only rules.
+- Reference single-process benchmark values (from `scripts/benchmark_platform.py`
+  prior to this audit):
+  * Python + Django setup()                : WS=501.0 MB | Priv=2,600.4 MB
+  * + RAG BGE + EKCD MiniLM                : WS=711.7 MB | Priv=2,908.1 MB
+  * + PolicySim 1st simulate() [cold+LLM]  : WS=738.3 MB | Priv=2,933.1 MB | GPU=3,725 MiB
+  * + PolicySim 2nd simulate() [cached+LLM]: WS=738.4 MB | Priv=2,933.0 MB | GPU=3,725 MiB
+
+
+--------------------------------------------------------------------------------
+SECTION 8 — ROOT CAUSE CLASSIFICATION
+--------------------------------------------------------------------------------
+CONFIRMED ROOT CAUSES:
+1. Celery Worker & Beat ML Import Footprint (~2.02 GB Priv idle):
+   Both processes import full Django + ML stack (`PyTorch`, `SHAP`, `XGBoost`,
+   `FAISS`, `SentenceTransformers`) at startup. Evidence: `Win32_Process` Priv
+   1,011.1 MB + 1,010.2 MB.
+2. EDQI Auto-Assessment on Page Open & Tab Switch:
+   `DataQualityExplainability.jsx` L139-142 (`fetchRepoDocuments` -> `runAssessmentForDoc`)
+   and L284-288 (`useEffect`) automatically execute `POST edqi/assess/` on mount.
+3. Policy Simulator Eager ML + TreeExplainer Init on `config/`:
+   `PolicyConfigEndpoint.get()` (`policy_simulator/views.py` L76) calls `_get_simulator()`
+   which loads `.joblib` + `shap.TreeExplainer` just to return static JSON config.
+4. `AssessDatasetQualityView.post()` Redundant Full-File + Non-ReadOnly `openpyxl`:
+   `edqi/explainability/views.py` L616-678 loads DB records AND raw bytes, then
+   discards DB records and parses the full Excel workbook in non-read-only mode.
+
+STRONGLY SUSPECTED CAUSES:
+5. Unbounded `MemoryCache` in EDQI (`explanation_cache.py` L26-48) and
+   `ModelRepository._model_cache` (`model_repository.py` L39) growing across
+   repeated assessments/explanations without eviction.
+6. Full-Population TreeSHAP (`compute_shap_values_matrix(scen_df)` across 1,470 rows)
+   and unpaginated `employee_risk_list` (`limit_per_category=None`) on every
+   Policy Simulator run (`simulator.py` L238, `shap_service.py` L214).
+
+POSSIBLE CONTRIBUTING FACTORS:
+7. `WorkforcePolicyImpactSimulator._baseline_cache` retaining up to 16 filtered
+   baseline matrices simultaneously (`simulator.py` L33-34).
+8. Windows `15.27 GB` RAM sharing pressure when Ollama `phi3.5:latest` (~3.7 GB VRAM)
+   runs alongside 2+ GB Celery Private Bytes, Vite, browser tabs, and Django.
+
+NOT RESPONSIBLE / RULED OUT:
+- Policy Simulator frontend auto-executing `simulate/` on mount: RULED OUT
+  (`PolicyImpactSimulator.jsx` L530-532 only calls `fetchConfig()`).
+- Django `--noreload` autoreloader creating duplicate Django processes: RULED OUT
+  (configured with `--noreload`; no duplicate Django process observed).
+- `EdqiConfig.ready()` loading `.joblib` weights at startup: RULED OUT (`edqi/apps.py`
+  only updates `TrainedModel` metadata rows).
+
+
+--------------------------------------------------------------------------------
+SECTION 9 — RECOMMENDED OPTIMIZATION PLAN (DO NOT IMPLEMENT HERE)
+--------------------------------------------------------------------------------
+Priority 1 — Critical Memory Issues:
+1. Decouple `PolicyConfigEndpoint.get()` from `_get_simulator()`:
+   - File: `backend/policy_simulator/views.py` (L70-80)
+   - Benefit: Read `policy_features.json` and `model_metadata.json` directly
+     without loading `random_forest_pipeline.joblib` or `shap.TreeExplainer`
+     when opening the Policy Simulator page.
+2. Remove Automatic `runAssessmentForDoc()` on EDQI Page Open / Tab Switch:
+   - File: `frontend/src/pages/DataQualityExplainability.jsx` (L139-142, L284-288)
+   - Benefit: Eliminate automatic `POST edqi/assess/` execution on mount; only
+     run assessment when the user explicitly clicks Run Assessment.
+3. Prevent Celery Beat from Loading Heavy ML Libraries:
+   - Files: `backend/enterprise_platform/urls.py`, `backend/knowledge_conflict/`,
+     `backend/knowledge_assistant/`, `backend/edqi/explainability/views.py`
+   - Benefit: Move module-level `ExplanationService()` / `EvaluationService()`
+     instantiation and heavy ML imports to lazy per-view/per-call helpers so
+     Celery Beat (~1.01 GB Priv) and idle Django do not commit unused ML RAM.
+
+Priority 2 — High-Impact Improvements:
+4. Optimize `AssessDatasetQualityView.post()` Tabular Handling:
+   - File: `backend/edqi/explainability/views.py` (L616-678)
+   - Benefit: Reuse `records_list` from `KnowledgeRecord` when available instead
+     of reading `file_bytes` + non-read-only `openpyxl.load_workbook`, or use
+     `read_only=True` streaming for local uploads.
+5. Bound EDQI `MemoryCache` with LRU + Max Entries (e.g., `OrderedDict(maxsize=128)`):
+   - File: `backend/edqi/explainability/cache/explanation_cache.py` (L26-48)
+   - Benefit: Prevent unbounded RAM growth across repeated explanation requests.
+6. Paginate / Bound `explain_employee_records()` in Policy Simulator:
+   - Files: `backend/policy_simulator/simulator.py` (L238), `shap_service.py` (L214)
+   - Benefit: Compute full TreeSHAP / serialize `employee_risk_list` for top-K
+     or paginated employees instead of all 1,470 rows per request.
+
+Priority 3 — Secondary Improvements:
+7. Reduce `_max_baseline_cache_entries` in `WorkforcePolicyImpactSimulator` (from
+   16 to 4) (`backend/policy_simulator/simulator.py` L34).
+8. Add `select_related` and pagination to `ExplanationHistoryView.get()`
+   (`backend/edqi/explainability/views.py` L48-77).
+
+
+--------------------------------------------------------------------------------
+SECTION 10 — MISSING INFORMATION
+--------------------------------------------------------------------------------
+1. Interactive Stages B–G Live Browser/Django Deltas:
+   - Django `runserver` (`task-1682`) was canceled prior to this investigation,
+     and starting/restarting processes is disallowed under Section 10 read-only
+     rules. Therefore, live per-stage HTTP-triggered RAM deltas on `localhost:8000`
+     while clicking through EDQI and Policy Simulator in the browser were not
+     captured in this run.
+2. `psutil` / `tracemalloc` Live Django Worker Heap Snapshot:
+   - `psutil` is not installed in `.venv` (and package installation is prohibited).
+     Process memory was measured via Windows WMI (`Win32_Process`), which reports
+     exact OS-level Working Set and Private Bytes (`PrivatePageCount`) rather than
+     Python object-level heap allocations.
+================================================================================

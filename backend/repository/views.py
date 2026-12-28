@@ -60,6 +60,7 @@ def safely_purge_document(instance):
                     pass
 
             instance.delete()
+        _invalidate_kg_and_cache_for_doc(instance)
         return True
     except Exception as e:
         logger.error(f"Failed to permanently purge document {instance.id}: {str(e)}")
@@ -69,6 +70,24 @@ def safely_purge_document(instance):
             instance.repository_status = 'DELETED'
             instance.save()
         return False
+
+
+def _invalidate_kg_and_cache_for_doc(doc):
+    """Invalidate affected Team/Personal Knowledge Graph partition and Knowledge Assistant cache."""
+    if doc is None:
+        return
+    try:
+        from ekcd.graph_service import UniversalKnowledgeGraphService
+        from knowledge_assistant.orchestrator import DynamicKnowledgeOrchestrator
+
+        meta = getattr(doc, 'metadata', None) or {}
+        folder = getattr(doc, 'folder', None)
+        rtype = meta.get('repository_type') or (folder.repository_type if folder else 'team')
+        uid = getattr(doc, 'owner_id', None) or meta.get('owner_id')
+        UniversalKnowledgeGraphService().invalidate_scope(repository_type=rtype, user_id=uid)
+        DynamicKnowledgeOrchestrator.invalidate_response_cache()
+    except Exception:
+        pass
 
 
 def safely_purge_folder(folder):
@@ -278,6 +297,8 @@ class KnowledgeDocumentViewSet(viewsets.ModelViewSet):
                 pipeline_id="manual-delete"
             )
 
+        _invalidate_kg_and_cache_for_doc(instance)
+
         return ResponseBuilder.success(
             data={"id": instance.id, "repository_status": instance.repository_status},
             message="Document soft-deleted successfully.",
@@ -301,6 +322,8 @@ class KnowledgeDocumentViewSet(viewsets.ModelViewSet):
             reason="Restored from Recycle Bin",
             pipeline_id="manual-restore"
         )
+
+        _invalidate_kg_and_cache_for_doc(instance)
 
         return ResponseBuilder.success(
             data={"id": instance.id, "repository_status": instance.repository_status},
@@ -359,6 +382,18 @@ class KnowledgeDocumentViewSet(viewsets.ModelViewSet):
                 docs.update(repository_status='DELETED')
                 subfolders.update(is_deleted=True)
                 msg = f"Moved {docs_count} files and {folders_count} folders in {repo_type.upper()} repository to Recycle Bin."
+
+        try:
+            from ekcd.graph_service import UniversalKnowledgeGraphService
+            from knowledge_assistant.orchestrator import DynamicKnowledgeOrchestrator
+
+            UniversalKnowledgeGraphService().invalidate_scope(
+                repository_type=repo_type,
+                user_id=getattr(request.user, 'id', None) if repo_type == 'personal' else None,
+            )
+            DynamicKnowledgeOrchestrator.invalidate_response_cache()
+        except Exception:
+            pass
 
         return ResponseBuilder.success(data={}, message=msg)
 
@@ -699,9 +734,29 @@ class EmployeeDirectoryViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=['get'], url_path='schema')
     def get_schema(self, request, *args, **kwargs):
-        records = list(self.get_queryset())
-        raw_rows = [r.canonical_data for r in records if r.canonical_data]
+        records = list(self.get_queryset()[:500])
+        raw_rows = []
+        for r in records:
+            merged = {}
+            if r.additional_fields:
+                merged.update(r.additional_fields)
+            if r.canonical_data:
+                for k, v in r.canonical_data.items():
+                    if v is not None and v != '':
+                        merged[k] = v
+                    elif k not in merged:
+                        merged[k] = v
+            if merged:
+                raw_rows.append(merged)
         schema = infer_schema_from_rows(raw_rows)
+        # Prefer columns that have at least one non-null value across sampled records
+        if schema and raw_rows:
+            populated = [
+                col for col in schema
+                if any(row.get(col.get('key')) not in (None, '') for row in raw_rows)
+            ]
+            if populated:
+                schema = populated
         return ResponseBuilder.success(data=schema, message="Directory schema fetched successfully.")
 
     @action(detail=False, methods=['delete', 'post'], url_path='delete_all')

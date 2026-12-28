@@ -17,11 +17,19 @@ class SentenceTransformerEmbedding(BaseEmbeddingModel):
         self.dimension = self.config.get("dimension", 384)
         self.model = None
         
-        # Staged load
+        # Staged load using shared dynamic CUDA/CPU device resolver
+        self.batch_size = int(self.config.get("batch_size", 32))
+        self.device_meta = {}
         try:
-            from sentence_transformers import SentenceTransformer
-            self.model = SentenceTransformer(self.model_name)
-            logger.info(f"Loaded SentenceTransformer model: {self.model_name}")
+            from common.device_utils import get_shared_sentence_transformer
+            self.model, self.device_meta = get_shared_sentence_transformer(
+                self.model_name,
+                batch_size=self.batch_size,
+            )
+            logger.info(
+                f"Loaded SentenceTransformer model: {self.model_name} "
+                f"(device={self.device_meta.get('actual_device')})"
+            )
         except Exception as e:
             logger.warning(
                 f"SentenceTransformer could not load '{self.model_name}' ({str(e)}). "

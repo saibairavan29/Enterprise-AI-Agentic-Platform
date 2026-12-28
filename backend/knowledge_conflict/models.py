@@ -139,6 +139,46 @@ class KnowledgeConflict(models.Model):
     def __str__(self):
         return f"Conflict {str(self.conflict_id)[:8]} ({self.conflict_type} - {self.severity})"
 
+
+class ConflictScanRun(models.Model):
+    """
+    Database-backed incremental scan state and resumability tracker.
+    Records repository/configuration fingerprints, batch progress cursor, and outcome counts.
+    """
+    SCAN_STATUS_CHOICES = [
+        ('RUNNING', 'Running'),
+        ('COMPLETED', 'Completed'),
+        ('PARTIAL', 'Partial'),
+        ('FAILED', 'Failed'),
+    ]
+
+    id = models.BigAutoField(primary_key=True)
+    scan_id = models.UUIDField(default=uuid.uuid4, unique=True, db_index=True)
+    repository_fingerprint = models.CharField(max_length=64, db_index=True)
+    config_fingerprint = models.CharField(max_length=64, db_index=True)
+    model_version = models.CharField(max_length=100, default='MiniLMEmbedding')
+    status = models.CharField(max_length=20, choices=SCAN_STATUS_CHOICES, default='RUNNING', db_index=True)
+    last_processed_candidate_id = models.BigIntegerField(null=True, blank=True)
+    total_candidates = models.IntegerField(default=0)
+    processed_candidates = models.IntegerField(default=0)
+    failed_candidates = models.IntegerField(default=0)
+    conflicts_generated = models.IntegerField(default=0)
+    conflicts_reused = models.IntegerField(default=0)
+    stale_invalidated = models.IntegerField(default=0)
+    metadata = models.JSONField(default=dict, blank=True)
+    started_at = models.DateTimeField(auto_now_add=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['status', '-completed_at']),
+            models.Index(fields=['repository_fingerprint', 'config_fingerprint', 'status']),
+        ]
+
+    def __str__(self):
+        return f"Scan {str(self.scan_id)[:8]} ({self.status})"
+
+
 # Import review and audit history models for migration registration
 from .review.models import ConflictReview, ConflictAuditHistory
 

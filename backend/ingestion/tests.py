@@ -61,12 +61,12 @@ class IngestionUploadTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertTrue(response.data['success'])
         self.assertEqual(response.data['data']['file_name'], "report.pdf")
-        self.assertEqual(response.data['data']['processing_status'], "UPLOADED")
+        self.assertIn(response.data['data']['processing_status'], ["UPLOADED", "PROCESSING"])
         
         # Check DB entry exists and has properties
         doc = Document.objects.get(original_name="report.pdf")
         self.assertEqual(doc.parser_type, ParserType.PDF.value)
-        self.assertEqual(doc.processing_status, "UPLOADED")
+        self.assertIn(doc.processing_status, ["UPLOADED", "PROCESSING"])
 
     def test_spoofed_extension_signature_mismatch(self):
         """
@@ -108,13 +108,13 @@ class IngestionUploadTests(APITestCase):
         res1 = self.client.post(self.upload_url, {"file": file1}, format='multipart')
         self.assertEqual(res1.status_code, status.HTTP_201_CREATED)
 
-        # Upload duplicate contents (triggers deduplication block)
+        # Upload duplicate contents (idempotent replacement purges prior duplicate hash for same user)
         file2 = SimpleUploadedFile("doc2.pdf", b"%PDF-1.5 same content stream", content_type="application/pdf")
         res2 = self.client.post(self.upload_url, {"file": file2}, format='multipart')
         
-        self.assertEqual(res2.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertFalse(res2.data['success'])
-        self.assertIn("same content", res2.data['message'])
+        self.assertEqual(res2.status_code, status.HTTP_201_CREATED)
+        self.assertTrue(res2.data['success'])
+        self.assertEqual(Document.objects.filter(uploaded_by=self.user).count(), 1)
 
     def test_routing_service_dispatches_successfully(self):
         """

@@ -1,6 +1,7 @@
 import re
 import json
 import logging
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Dict, Any, List, Optional, Tuple
 
 logger = logging.getLogger('enterprise')
@@ -15,6 +16,7 @@ class StructuredAnalyticsEngine:
     """
 
     ID_COL_PATTERNS = [
+        r'\binvoice\b', r'\binvoice_id\b', r'\binvoice_no\b', r'\binvoice_number\b',
         r'\bemployee_id\b', r'\bemp_id\b', r'\bsale_id\b', r'\btransaction_id\b',
         r'\bpo_id\b', r'\border_id\b', r'\brecord_id\b', r'\bentry_id\b', r'\bitem_id\b'
     ]
@@ -35,13 +37,14 @@ class StructuredAnalyticsEngine:
 
     SALARY_COL_PATTERNS = [
         r'\bmonthly_salary\b', r'\bmonthlysalary\b', r'\bsalary\b', r'\bmonthly_income\b',
-        r'\bannual_salary\b', r'\bcompensation\b', r'\bwage\b', r'\bpay\b',
+        r'\bannual_salary\b', r'\bannual_salary_inr\b', r'\bcompensation\b', r'\bwage\b', r'\bpay\b',
         r'\baverage_salary\b', r'\btotal_monthly_salary\b'
     ]
 
     SALES_COL_PATTERNS = [
-        r'\bsales_revenue\b', r'\bsalesrevenue\b', r'\btotal_sales\b', r'\brevenue\b',
-        r'\bsales\b', r'\bamount\b', r'\btotal_amount\b', r'\bprice_total\b',
+        r'\bsales_revenue\b', r'\bsalesrevenue\b', r'\btotal_sales\b', r'\bsales_amount\b',
+        r'\bnet_amount_inr\b', r'\bnet_amount\b', r'\bamount_inr\b', r'\btotal_amount_inr\b',
+        r'\brevenue\b', r'\bsales\b', r'\bamount\b', r'\btotal_amount\b', r'\bprice_total\b',
         r'\btotal_price\b', r'\bval\b', r'\bvalue\b', r'\bgrand_total\b', r'\bline_total\b'
     ]
 
@@ -56,7 +59,7 @@ class StructuredAnalyticsEngine:
     ]
 
     UNIT_PRICE_PATTERNS = [
-        r'\bunit_price\b', r'\bunitprice\b', r'\bprice_per_unit\b', r'\bprice\b', r'\brate\b'
+        r'\bunit_price_inr\b', r'\bunit_price\b', r'\bunitprice\b', r'\bprice_per_unit\b', r'\bprice\b', r'\brate\b'
     ]
 
     DISCOUNT_PATTERNS = [
@@ -106,9 +109,9 @@ class StructuredAnalyticsEngine:
         if not val_str or val_str.lower() in ["none", "null", "nan", "n/a", "", "-", "unknown", "invalid"]:
             return None, "Missing / Null Value"
 
-        cleaned = re.sub(r'[\$\,\sRM\u20ac\u00a3]', '', val_str)
+        cleaned = re.sub(r'[\$\,\sRM\u20ac\u00a3\u20b9]', '', val_str)
 
-        match = re.search(r'^-?\d+(?:\.\d+)?', cleaned)
+        match = re.match(r'^-?\d+(?:\.\d+)?$', cleaned)
         if match:
             try:
                 num = float(match.group(0))
@@ -203,6 +206,9 @@ class StructuredAnalyticsEngine:
                 r_val = str(r.get(target_col) or "").strip().lower()
                 req_val = str(f_val).strip().lower()
                 if r_val != req_val:
+                    # Support explicit HR <-> Human Resources department alias
+                    if {r_val, req_val} == {"hr", "human resources"}:
+                        continue
                     return False
         return True
 
@@ -277,7 +283,7 @@ class StructuredAnalyticsEngine:
         sample_columns = []
         for r in records[:30]:
             for k in r.keys():
-                if k not in sample_columns and k != "pages":
+                if k not in sample_columns and k != "pages" and not str(k).startswith("_meta_"):
                     sample_columns.append(k)
 
         pk_col = self._match_column(sample_columns, self.ID_COL_PATTERNS)
@@ -308,7 +314,7 @@ class StructuredAnalyticsEngine:
         all_columns = []
         for r in unique_records[:30]:
             for k in r.keys():
-                if k not in all_columns and k != "pages":
+                if k not in all_columns and k != "pages" and not str(k).startswith("_meta_"):
                     all_columns.append(k)
 
         emp_col = self._match_column(all_columns, self.EMP_COL_PATTERNS)
@@ -336,17 +342,23 @@ class StructuredAnalyticsEngine:
         # 3. OPERATION-SPECIFIC STRUCTURED CALCULATIONS
         query_lower = query.lower()
         plan_op = plan.get("operation", "DIRECT_FACT") if plan else "DIRECT_FACT"
+        plan_ops = plan.get("operations", [plan_op]) if plan else [plan_op]
         plan_filters = plan.get("filters", {}) if plan else {}
         plan_group_by = plan.get("group_by") if plan else None
+        duplicate_policy = plan.get("duplicate_policy", "KEEP_ALL") if plan else "KEEP_ALL"
+        record_count_policy = plan.get("record_count_policy", "PHYSICAL_ROWS") if plan else "PHYSICAL_ROWS"
+        null_policy = plan.get("null_policy", "EXCLUDE_NULL_AND_INVALID") if plan else "EXCLUDE_NULL_AND_INVALID"
+
+        working_records = unique_records if duplicate_policy == "DEDUPLICATE_BY_ENTITY_KEY" else records
 
         employee_ranking_result = None
         grouped_aggregation_result = None
         exclusion_reasons_log = []
 
-        # Generic Filter Application
-        filtered_records = [r for r in unique_records if self._matches_filters(r, plan_filters, all_columns)]
-        if not filtered_records and unique_records and not plan_filters:
-            filtered_records = unique_records
+        # Generic Filter Application on policy-selected records
+        filtered_records = [r for r in working_records if self._matches_filters(r, plan_filters, all_columns)]
+        if not filtered_records and working_records and not plan_filters:
+            filtered_records = working_records
 
         # Determine Target Metric Generically
         query_metric_text = query_lower
@@ -360,38 +372,69 @@ class StructuredAnalyticsEngine:
         is_sales_value_focused = any(k in query_metric_text for k in ["sales value", "order value", "highest-value", "highest value", "revenue", "net amount", "order total"])
         is_quantity_focused = (any(k in query_metric_text for k in ["sold", "units sold", "quantity", "qty", "units", "items sold", "volume"]) and not (is_price_focused or is_sales_value_focused))
 
+        requested_col_hint = plan.get("requested_column") if plan else None
+        missing_requested_column = None
         primary_metric_col = None
-        if is_price_focused and unit_price_col:
-            primary_metric_col = unit_price_col
-        elif is_quantity_focused and qty_col:
-            primary_metric_col = qty_col
-        elif is_sales_value_focused and sales_col:
-            primary_metric_col = sales_col
-        elif ("salary" in query_metric_text or "income" in query_metric_text or "compensation" in query_metric_text) and salary_col:
-            primary_metric_col = salary_col
-        elif ("sales" in query_metric_text or "revenue" in query_metric_text or "amount" in query_metric_text or "net amount" in query_metric_text or "net_amount" in query_metric_text or "price" in query_metric_text or "cost" in query_metric_text) and sales_col:
-            primary_metric_col = sales_col
-        elif ("quantity" in query_metric_text or "units" in query_metric_text or "qty" in query_metric_text) and qty_col:
-            primary_metric_col = qty_col
 
-        # Fallback to search all_columns for any matching numeric column (Finding 8)
-        if not primary_metric_col:
-            for c in all_columns:
-                c_clean = c.lower().replace('_', ' ')
-                if any(k in query_metric_text for k in c_clean.split()) or any(k in c_clean for k in ["days", "time", "duration", "cost", "score", "amount", "price", "rate", "count"]):
-                    for r in unique_records[:10]:
-                        n_val, _ = self._clean_number(r.get(c))
-                        if n_val is not None:
-                            primary_metric_col = c
-                            break
-                    if primary_metric_col:
+        if requested_col_hint:
+            req_norm = requested_col_hint.lower().replace('_', ' ').strip()
+            req_sing = re.sub(r'ies$', 'y', req_norm)
+            if req_sing == req_norm and req_norm.endswith('s') and len(req_norm) > 3:
+                req_sing = req_norm[:-1]
+            matched_req_col = self._match_column(all_columns, [r'\b' + re.escape(requested_col_hint.lower()) + r'\b', r'\b' + re.escape(req_sing) + r'\b'])
+            if not matched_req_col:
+                for c in all_columns:
+                    c_norm = c.lower().replace('_', ' ').strip()
+                    if req_norm == c_norm or req_sing == c_norm or req_norm in c_norm.split() or req_sing in c_norm.split():
+                        matched_req_col = c
                         break
+            if matched_req_col:
+                primary_metric_col = matched_req_col
+            else:
+                missing_requested_column = requested_col_hint
 
-        if not primary_metric_col:
-            primary_metric_col = sales_col or salary_col or qty_col
+        # Profit / Cost validation: never silently substitute Revenue/Sales when Profit or Cost is requested but absent
+        if not missing_requested_column and any(k in query_metric_text for k in ["profit", "profitable", "profitability"]):
+            profit_col = self._match_column(all_columns, [r'\bprofit\b', r'\bnet_profit\b', r'\bgross_profit\b', r'\bmargin\b'])
+            cost_col = self._match_column(all_columns, [r'\bcost\b', r'\btotal_cost\b', r'\bexpense\b', r'\bexpenses\b'])
+            if profit_col:
+                primary_metric_col = profit_col
+            elif not cost_col:
+                missing_requested_column = "profit / cost"
+
+        if not primary_metric_col and not missing_requested_column and plan_op not in ("COUNT", "COUNT_DISTINCT"):
+            if is_price_focused and unit_price_col:
+                primary_metric_col = unit_price_col
+            elif is_quantity_focused and qty_col:
+                primary_metric_col = qty_col
+            elif is_sales_value_focused and sales_col:
+                primary_metric_col = sales_col
+            elif ("salary" in query_metric_text or "income" in query_metric_text or "compensation" in query_metric_text) and salary_col:
+                primary_metric_col = salary_col
+            elif ("sales" in query_metric_text or "revenue" in query_metric_text or "amount" in query_metric_text or "net amount" in query_metric_text or "net_amount" in query_metric_text or "price" in query_metric_text or "cost" in query_metric_text) and sales_col:
+                primary_metric_col = sales_col
+            elif ("quantity" in query_metric_text or "units" in query_metric_text or "qty" in query_metric_text) and qty_col:
+                primary_metric_col = qty_col
+
+            # Fallback to search all_columns for any matching numeric column (Finding 8)
+            if not primary_metric_col:
+                for c in all_columns:
+                    c_clean = c.lower().replace('_', ' ')
+                    if any(k in query_metric_text for k in c_clean.split()) or any(k in c_clean for k in ["days", "time", "duration", "cost", "score", "amount", "price", "rate", "count"]):
+                        for r in unique_records[:10]:
+                            n_val, _ = self._clean_number(r.get(c))
+                            if n_val is not None:
+                                primary_metric_col = c
+                                break
+                        if primary_metric_col:
+                            break
+
+            if not primary_metric_col:
+                primary_metric_col = sales_col or salary_col or qty_col
 
         # Determine Grouping Target Column
         group_col_target = None
+        missing_group_column = None
         if plan_group_by:
             group_col_target = self._match_column(all_columns, [r'\b' + re.escape(plan_group_by.lower()) + r'\b'])
             if not group_col_target:
@@ -399,9 +442,11 @@ class StructuredAnalyticsEngine:
                     if plan_group_by.lower() in c.lower() or c.lower() in plan_group_by.lower():
                         group_col_target = c
                         break
-        if not group_col_target:
+            if not group_col_target:
+                missing_group_column = plan_group_by
+        if not group_col_target and not missing_group_column:
             group_col_target = dept_col
-        if not group_col_target and all_columns:
+        if not group_col_target and not missing_group_column and all_columns:
             for c in all_columns:
                 if c != pk_col and c != emp_col and not any(k in c.lower() for k in ["id", "date", "created", "updated"]):
                     group_col_target = c
@@ -428,7 +473,7 @@ class StructuredAnalyticsEngine:
             best_val = -float('inf') if plan_op != "MIN" else float('inf')
             valid_metric_count = 0
 
-            eval_recs = filtered_records if filtered_records else unique_records
+            eval_recs = filtered_records if plan_filters else working_records
 
             for r in eval_recs:
                 val_raw = r.get(primary_metric_col)
@@ -476,7 +521,7 @@ class StructuredAnalyticsEngine:
         # -------------------------------------------------------------
         # PATTERN B/C/D — GROUP AGGREGATION WITH SUB-BREAKDOWNS & SUPPORTING IDs
         # -------------------------------------------------------------
-        if not employee_ranking_result and group_col_target:
+        if not employee_ranking_result and group_col_target and not missing_group_column and (plan_group_by or (plan_op not in ("COUNT", "COUNT_DISTINCT", "DIRECT_FACT"))):
             dept_counts = {}
             dept_sums = {}
             dept_qty_sums = {}
@@ -486,12 +531,12 @@ class StructuredAnalyticsEngine:
             dept_sub_breakdown = {}
             dept_record_details = {}
 
-            # Preserving complete record set for grouping (Requirement 1)
-            eval_recs = unique_records if unique_records else records
+            # Respect active filters and duplicate policy in group-by calculations
+            eval_recs = filtered_records if plan_filters else working_records
             total_source_records = len(eval_recs)
             all_source_ids = [self._extract_record_id(r, pk_col, all_columns) or f"ROW_{idx}" for idx, r in enumerate(eval_recs, 1)]
 
-            target_m_col = primary_metric_col or sales_col or salary_col
+            target_m_col = primary_metric_col or (None if (plan_op in ("COUNT", "COUNT_DISTINCT") or missing_requested_column) else (sales_col or salary_col))
 
             for r in eval_recs:
                 g_val = str(r.get(group_col_target) or "Unknown").strip()
@@ -624,13 +669,13 @@ class StructuredAnalyticsEngine:
             sample_recs_str = []
             for r in unique_records[:3]:
                 r_clean = {k: v for k, v in r.items() if k != "pages" and v is not None}
-                sample_recs_str.append(json.dumps(r_clean))
+                sample_recs_str.append(json.dumps(r_clean, default=str))
             if sample_recs_str:
                 summary_lines.append(f"- Source Record Samples:\n  " + "\n  ".join(sample_recs_str))
 
         if employee_ranking_result:
             r_info = employee_ranking_result
-            rec_detail = json.dumps({k: v for k, v in r_info['full_record'].items() if k != "pages" and v is not None}) if 'full_record' in r_info else ""
+            rec_detail = json.dumps({k: v for k, v in r_info['full_record'].items() if k != "pages" and v is not None}, default=str) if 'full_record' in r_info else ""
             summary_lines.append(
                 f"- Top/Best Metric Record ({r_info['metric_field']} = {r_info['formatted_max_value']}): "
                 f"Record ID '{r_info['employee_id']}', Entity '{r_info['employee_name']}', Group '{r_info['department']}' (Role/Type: {r_info['role']}). "
@@ -671,7 +716,8 @@ class StructuredAnalyticsEngine:
                 s_sum = dept_sales_sums.get(d) if 'dept_sales_sums' in locals() else g_info.get('dept_sums', {}).get(d)
                 q_sum = g_info.get('dept_qty_sums', {}).get(d)
                 
-                sales_str = f"Total Net Amount = ${s_sum:,.2f}" if s_sum is not None else ""
+                m_label = g_info.get('metric_field') or 'Value'
+                sales_str = f"Total {m_label} = {fmt_val(s_sum)}" if s_sum is not None else ""
                 qty_str = f"Total Quantity = {int(q_sum) if q_sum is not None and float(q_sum).is_integer() else q_sum}" if q_sum is not None else ""
                 
                 metrics_combined = ", ".join([p for p in [sales_str, qty_str] if p])
@@ -688,15 +734,38 @@ class StructuredAnalyticsEngine:
             )
 
         # Compute exact deterministic multi-metric aggregations over eval_filtered (Hard Rule - Deterministic Truth)
-        eval_filtered = filtered_records if filtered_records else unique_records
+        eval_filtered = filtered_records if plan_filters else working_records
 
         # Resolve primary metric fields for sales, quantity, and primary key
-        resolved_sales_col = sales_col or salary_col or primary_metric_col
-        resolved_qty_col = qty_col
+        if plan_op in ("COUNT", "COUNT_DISTINCT") or missing_requested_column:
+            resolved_sales_col = None
+        else:
+            resolved_sales_col = primary_metric_col or sales_col or salary_col
+        resolved_qty_col = qty_col if plan_op not in ("COUNT", "COUNT_DISTINCT") else None
         resolved_pk_col = pk_col
 
         # 1. Total Orders / Record Count
         total_orders = len(eval_filtered)
+
+        # 1B. COUNT_DISTINCT calculation when requested
+        distinct_count = None
+        distinct_col_used = None
+        if plan_op == "COUNT_DISTINCT" or "COUNT_DISTINCT" in plan_ops:
+            distinct_col_used = primary_metric_col or (group_col_target if plan_group_by else None)
+            if not distinct_col_used and requested_col_hint and not missing_requested_column:
+                distinct_col_used = primary_metric_col
+            if not distinct_col_used and ("employee" in query_lower or "id" in query_lower):
+                distinct_col_used = pk_col
+            if not distinct_col_used:
+                distinct_col_used = dept_col or group_col_target or pk_col
+            if distinct_col_used and not missing_requested_column:
+                distinct_vals = {
+                    str(r.get(distinct_col_used)).strip()
+                    for r in eval_filtered
+                    if r.get(distinct_col_used) is not None
+                    and str(r.get(distinct_col_used)).strip() not in ("", "none", "null", "nan", "None", "NULL", "NaN")
+                }
+                distinct_count = len(distinct_vals)
 
         # 2. Total Quantity Sold (aggregated over ALL matching records without slicing)
         qty_values = []
@@ -712,34 +781,49 @@ class StructuredAnalyticsEngine:
         # 3. Sales / Primary Metric Values & Record Pairing (aggregated over ALL matching records without slicing)
         sales_records_pairs = []
         sales_values = []
+        excluded_numeric_count = 0
         if resolved_sales_col and eval_filtered:
             for r in eval_filtered:
                 s_num, _ = self._clean_number(r.get(resolved_sales_col))
                 if s_num is not None:
                     sales_values.append(s_num)
                     sales_records_pairs.append((r, s_num))
+                else:
+                    excluded_numeric_count += 1
 
-        total_sales = sum(sales_values) if sales_values else None
-        average_order_value = (total_sales / total_orders) if (total_sales is not None and total_orders > 0) else None
+        total_sales_dec = sum((Decimal(str(v)) for v in sales_values), Decimal("0")) if sales_values else None
+        total_sales = float(total_sales_dec.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)) if total_sales_dec is not None else None
+        average_order_dec = (
+            (total_sales_dec / Decimal(len(sales_values))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            if (total_sales_dec is not None and len(sales_values) > 0)
+            else None
+        )
+        average_order_value = float(average_order_dec) if average_order_dec is not None else None
 
         # 4. Highest & Lowest Value Orders with Associated Record Identifiers
         highest_order = None
         lowest_order = None
         if sales_records_pairs:
-            sales_records_pairs.sort(key=lambda x: x[1])
-            lowest_rec, lowest_val = sales_records_pairs[0]
-            highest_rec, highest_val = sales_records_pairs[-1]
+            min_val = min(v for _, v in sales_records_pairs)
+            max_val = max(v for _, v in sales_records_pairs)
 
-            highest_ord_id = self._extract_record_id(highest_rec, resolved_pk_col, all_columns) or str(highest_rec.get("Order_ID") or highest_rec.get("Employee_ID") or highest_rec.get("Department") or "REC_MAX")
-            lowest_ord_id = self._extract_record_id(lowest_rec, resolved_pk_col, all_columns) or str(lowest_rec.get("Order_ID") or lowest_rec.get("Employee_ID") or lowest_rec.get("Department") or "REC_MIN")
+            def _rec_id_for(rec, fallback):
+                return self._extract_record_id(rec, resolved_pk_col, all_columns) or str(
+                    rec.get("Order_ID") or rec.get("Employee_ID") or rec.get("Department") or fallback
+                )
+
+            lowest_tied_ids = sorted({_rec_id_for(r, "REC_MIN") for r, v in sales_records_pairs if v == min_val})
+            highest_tied_ids = sorted({_rec_id_for(r, "REC_MAX") for r, v in sales_records_pairs if v == max_val})
 
             highest_order = {
-                "order_id": highest_ord_id,
-                "value": round(highest_val, 2)
+                "order_id": highest_tied_ids[0],
+                "tied_order_ids": highest_tied_ids,
+                "value": round(max_val, 2),
             }
             lowest_order = {
-                "order_id": lowest_ord_id,
-                "value": round(lowest_val, 2)
+                "order_id": lowest_tied_ids[0],
+                "tied_order_ids": lowest_tied_ids,
+                "value": round(min_val, 2),
             }
 
         structured_calculation_result = {
@@ -757,14 +841,51 @@ class StructuredAnalyticsEngine:
         calc_min = lowest_order["value"] if lowest_order else None
         calc_max = highest_order["value"] if highest_order else None
 
+        non_numeric_error = None
+        if (
+            resolved_sales_col
+            and plan_op in ("SUM", "AVG", "MIN", "MAX", "MULTI_AGGREGATION")
+            and len(eval_filtered) > 0
+            and len(sales_values) == 0
+        ):
+            non_numeric_error = (
+                f"Column '{resolved_sales_col}' contains 0 valid numeric values "
+                f"(excluded {excluded_numeric_count} null/non-numeric entries)."
+            )
+
+        aggregations_map = {
+            "COUNT": total_orders,
+            "COUNT_DISTINCT": distinct_count,
+            "SUM": round(calc_sum, 2) if calc_sum is not None else None,
+            "AVG": round(calc_avg, 2) if calc_avg is not None else None,
+            "MIN": calc_min,
+            "MAX": calc_max,
+        }
+
         verified_computation = {
             "source_file": doc_title,
+            "document_id": doc_id,
             "sheet_name": sheet_name_selected,
             "filter_applied": plan_filters,
-            "metric_field": resolved_sales_col or primary_metric_col or "Records",
+            "metric_field": (
+                distinct_col_used if plan_op == "COUNT_DISTINCT"
+                else ("Records" if plan_op == "COUNT" else (resolved_sales_col or primary_metric_col or "Records"))
+            ),
             "quantity_field": resolved_qty_col,
             "pk_field": resolved_pk_col,
+            "raw_record_count": total_raw_records,
+            "duplicate_count": duplicate_count,
+            "unique_record_count": len(unique_records),
             "record_count": total_orders,
+            "distinct_count": distinct_count,
+            "valid_numeric_count": len(sales_values),
+            "highest_order": highest_order,
+            "lowest_order": lowest_order,
+            "excluded_null_invalid_count": excluded_numeric_count,
+            "missing_requested_column": missing_requested_column,
+            "missing_group_column": missing_group_column,
+            "non_numeric_error": non_numeric_error,
+            "available_columns": all_columns,
             "total_orders": total_orders,
             "total_quantity": total_quantity,
             "total_sales": round(total_sales, 2) if total_sales is not None else None,
@@ -776,12 +897,36 @@ class StructuredAnalyticsEngine:
             "min": calc_min,
             "max": calc_max,
             "operation": plan_op,
-            "source_records": [{k: v for k, v in r.items() if k != "pages" and v is not None} for r in eval_filtered],
+            "operations": plan_ops,
+            "aggregations": aggregations_map,
+            "duplicate_policy": duplicate_policy,
+            "record_count_policy": record_count_policy,
+            "null_policy": null_policy,
+            "group_by": plan_group_by,
+            "grouped_aggregation_result": grouped_aggregation_result,
+            "group_validation": grouped_aggregation_result.get("group_validation") if grouped_aggregation_result else None,
+            "source_records": [{k: v for k, v in r.items() if k != "pages" and not str(k).startswith("_meta_") and v is not None} for r in eval_filtered],
+            "record_provenance": [
+                {
+                    "row_id": self._extract_record_id(r, resolved_pk_col, all_columns),
+                    "source_file": r.get("_meta_source_file", doc_title),
+                    "page": r.get("_meta_page"),
+                    "table_id": r.get("_meta_table"),
+                    "row": r.get("_meta_row"),
+                    "extraction_method": r.get("_meta_extraction_method"),
+                    "ocr_confidence": r.get("_meta_ocr_confidence"),
+                }
+                for r in eval_filtered
+                if any(str(k).startswith("_meta_") for k in r.keys())
+            ],
             "structured_calculation_result": structured_calculation_result,
             "provenance": {
                 "source_file": doc_title,
+                "document_id": doc_id,
                 "sheet_name": sheet_name_selected,
-                "matching_row_count": total_orders
+                "matching_row_count": total_orders,
+                "duplicate_policy": duplicate_policy,
+                "record_count_policy": record_count_policy,
             }
         }
 
@@ -824,10 +969,37 @@ class StructuredAnalyticsEngine:
                     f"  * Highest-Value Order: {h_str}\n"
                     f"  * Lowest-Value Order: {l_str}"
                 )
-        elif verified_computation and calc_avg is not None:
+        elif missing_requested_column:
             summary_lines.append(
-                f"- VERIFIED DETERMINISTIC COMPUTATION (Numerical Truth): Record Count (N) = {calc_count}, "
-                f"Sum = ${calc_sum:,.2f}, Verified Average = ${calc_avg:,.2f}, Min = ${calc_min:,.2f}, Max = ${calc_max:,.2f} "
+                f"- REQUESTED COLUMN NOT FOUND: Column '{missing_requested_column}' was not found in '{doc_title}{sheet_info}'. "
+                f"Available columns: {', '.join(all_columns)}."
+            )
+        elif missing_group_column:
+            summary_lines.append(
+                f"- GROUP-BY COLUMN NOT FOUND: Column '{missing_group_column}' was not found in '{doc_title}{sheet_info}'. "
+                f"Available columns: {', '.join(all_columns)}."
+            )
+        elif non_numeric_error:
+            summary_lines.append(f"- NUMERIC VALIDATION ERROR: {non_numeric_error}")
+        elif plan_op == "COUNT_DISTINCT":
+            summary_lines.append(
+                f"- VERIFIED DETERMINISTIC DISTINCT COUNT ({distinct_col_used}): Distinct Non-Null Values = {distinct_count} "
+                f"(Input rows: {total_orders}, Filter: {plan_filters or 'All matching records'})."
+            )
+        elif plan_op == "COUNT":
+            summary_lines.append(
+                f"- VERIFIED DETERMINISTIC RECORD COUNT (Numerical Truth): Record Count = {total_orders} "
+                f"(Policy: {record_count_policy}, Raw rows: {total_raw_records}, Duplicates removed: {duplicate_count if duplicate_policy == 'DEDUPLICATE_BY_ENTITY_KEY' else 0}, "
+                f"Filter: {plan_filters or 'All matching records'})."
+            )
+        elif verified_computation and calc_avg is not None:
+            is_cur_metric = resolved_sales_col and any(k in resolved_sales_col.lower() for k in ["sales", "revenue", "salary", "income", "amount", "price", "cost", "spend", "pay", "wage", "profit"])
+            cur_sym = "₹" if (resolved_sales_col and "inr" in resolved_sales_col.lower()) else "$"
+            fmt_m = (lambda v: f"{cur_sym}{v:,.2f}") if is_cur_metric else (lambda v: f"{v:,.2f}".rstrip('0').rstrip('.'))
+            summary_lines.append(
+                f"- VERIFIED DETERMINISTIC COMPUTATION ({resolved_sales_col}): Record Count (N) = {calc_count}, "
+                f"Valid Numeric Values = {len(sales_values)}, Sum = {fmt_m(calc_sum)}, Verified Average = {fmt_m(calc_avg)}, "
+                f"Min = {fmt_m(calc_min)}, Max = {fmt_m(calc_max)} "
                 f"(Filter: {plan_filters or 'All matching records'})."
             )
 
@@ -837,7 +1009,7 @@ class StructuredAnalyticsEngine:
             for r in eval_filtered[:10]:
                 r_id = self._extract_record_id(r, pk_col, all_columns)
                 r_clean = {k: v for k, v in r.items() if k != "pages" and v is not None}
-                match_recs_str.append(f"Record {r_id or 'Row'}: {json.dumps(r_clean)}")
+                match_recs_str.append(f"Record {r_id or 'Row'}: {json.dumps(r_clean, default=str)}")
             if match_recs_str:
                 summary_lines.append(f"- Filtered Matching Records ({len(eval_filtered)} matching records, showing top {len(match_recs_str)}):\n  " + "\n  ".join(match_recs_str))
 

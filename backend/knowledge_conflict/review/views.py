@@ -97,21 +97,30 @@ class ConflictsListView(ConflictsBaseView):
         })
 
     def post(self, request):
-        # Trigger E2E conflict detection orchestrator
+        # Trigger incremental, bounded-batch conflict detection orchestrator
         ReviewValidator.validate_reviewer_permissions(request.user)
-        
-        # 1. Generate comparison candidates from current active repository state
-        from knowledge_conflict.services.orchestration import CandidateOrchestrationService
-        candidate_service = CandidateOrchestrationService()
-        candidate_report = candidate_service.generate_candidates()
-        
-        # 2. Run conflict detection pipeline
-        orchestrator = ConflictDetectionOrchestrator()
-        report = orchestrator.run_detection()
-        
-        # Append candidates statistics
-        report["candidates_generated"] = candidate_report.get("candidates_persisted", 0)
-        
+
+        async_mode = str(request.data.get("async", request.query_params.get("async", "false"))).lower() == "true"
+        force_rescan = str(request.data.get("force_rescan", "false")).lower() == "true"
+        try:
+            batch_size = max(1, min(int(request.data.get("batch_size", 500)), 1000))
+        except (TypeError, ValueError):
+            batch_size = 500
+
+        if async_mode:
+            from knowledge_conflict.tasks import run_conflict_scan_task
+            task = run_conflict_scan_task.delay(batch_size=batch_size, force_rescan=force_rescan)
+            return Response({
+                "success": True,
+                "data": {"task_id": str(task.id), "scan_status": "QUEUED"},
+                "message": "Conflict detection task queued in background."
+            }, status=status.HTTP_202_ACCEPTED)
+
+        from knowledge_conflict.services.scan_service import IncrementalConflictScanService
+        report = IncrementalConflictScanService().execute_incremental_scan(
+            batch_size=batch_size,
+            force_rescan=force_rescan,
+        )
         return Response({
             "success": True,
             "data": report,

@@ -1,18 +1,35 @@
+import importlib.util
+import threading
+from collections import OrderedDict
 import numpy as np
 import pandas as pd
 from edqi.explainability.engines.base import BaseExplainer
 from edqi.explainability.logging.explainability_logger import ExplainabilityLogger
 
-try:
-    import shap
-    SHAP_AVAILABLE = True
-except ImportError:
-    SHAP_AVAILABLE = False
+SHAP_AVAILABLE = importlib.util.find_spec("shap") is not None
 
 class SHAPTreeExplainer(BaseExplainer):
     """
     Computes mathematical Shapley feature attributions using the SHAP library TreeExplainer.
     """
+    def __init__(self):
+        self._explainer_lock = threading.Lock()
+        self._tree_explainers = OrderedDict()
+
+    def _get_tree_explainer(self, model):
+        key = id(model)
+        with self._explainer_lock:
+            entry = self._tree_explainers.get(key)
+            if entry is not None and entry[0] is model:
+                self._tree_explainers.move_to_end(key)
+                return entry[1]
+            import shap
+            explainer = shap.TreeExplainer(model)
+            self._tree_explainers[key] = (model, explainer)
+            while len(self._tree_explainers) > 4:
+                self._tree_explainers.popitem(last=False)
+            return explainer
+
     def explain(self, model, X_input: np.ndarray, feature_names: list, target_class_index: int = 0) -> dict:
         """
         Executes SHAP TreeExplainer attribution.
@@ -22,9 +39,8 @@ class SHAPTreeExplainer(BaseExplainer):
 
         ExplainabilityLogger.info("Starting SHAP TreeExplainer attribution analysis.")
         
-        # 1. Initialize explainer
-        # XGBoost or Scikit-Learn tree models are supported
-        explainer = shap.TreeExplainer(model)
+        # 1. Reuse or initialize TreeExplainer
+        explainer = self._get_tree_explainer(model)
         
         # 2. Compute SHAP values
         shap_values_raw = explainer.shap_values(X_input)

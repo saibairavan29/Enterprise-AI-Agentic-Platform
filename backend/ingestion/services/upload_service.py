@@ -36,9 +36,9 @@ class DocumentUploadService(BaseService):
         file_hash = sha256.hexdigest()
         file_obj.seek(0)
         
-        # 6. Clean up previous/existing uploads with identical file name or hash for smooth re-uploading
+        # 6. Clean up previous/existing uploads by the same user with identical hash for smooth re-uploading
         from django.db import transaction
-        existing_docs = list(Document.objects.filter(file_hash=file_hash))
+        existing_docs = list(Document.objects.filter(file_hash=file_hash, uploaded_by=user))
         for e_doc in existing_docs:
             self.logger.info(f"Purging existing document record {e_doc.id} with name {file_obj.name} for fresh re-upload.")
             try:

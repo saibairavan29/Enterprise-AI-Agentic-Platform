@@ -1,10 +1,12 @@
 import os
 import json
+import threading
+from collections import OrderedDict
 import joblib
 import pandas as pd
 import numpy as np
-from typing import Dict, Any, List, Optional
-from policy_simulator.data_processor import IBMHRDataPreprocessor
+from typing import Dict, Any, List, Optional, Tuple
+from policy_simulator.data_processor import IBMHRDataPreprocessor, PRIMARY_DATASET_PATH
 from policy_simulator.shap_service import PolicySimulatorSHAPService
 
 CONFIG_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "config"))
@@ -23,6 +25,95 @@ class WorkforcePolicyImpactSimulator:
         self.preprocessor = IBMHRDataPreprocessor()
         self.approved_policies = self._load_policy_config()
         self.model_metadata = self._load_model_metadata()
+        self._cache_lock = threading.Lock()
+        self._cached_df_raw: Optional[pd.DataFrame] = None
+        self._cached_dataset_mtime: Optional[float] = None
+        # Bounded LRU cache for baseline predictions + TreeSHAP matrix keyed by (mtime, filter_key)
+        self._baseline_cache: "OrderedDict[Tuple[Any, ...], Dict[str, Any]]" = OrderedDict()
+        self._max_baseline_cache_entries = 4
+
+    def _get_dataset_mtime(self) -> Optional[float]:
+        try:
+            return os.path.getmtime(PRIMARY_DATASET_PATH)
+        except OSError:
+            return None
+
+    def _get_baseline_df_raw(self) -> Tuple[pd.DataFrame, Optional[float]]:
+        mtime = self._get_dataset_mtime()
+        with self._cache_lock:
+            if (
+                self._cached_df_raw is not None
+                and mtime is not None
+                and self._cached_dataset_mtime == mtime
+            ):
+                return self._cached_df_raw, mtime
+
+        df_raw, _ = self.preprocessor.load_and_audit()
+        with self._cache_lock:
+            self._cached_df_raw = df_raw
+            self._cached_dataset_mtime = mtime
+            self._baseline_cache.clear()
+        return df_raw, mtime
+
+    def _get_or_compute_baseline(
+        self,
+        df_raw: pd.DataFrame,
+        dataset_mtime: Optional[float],
+        target_filters: Optional[Dict[str, Any]],
+    ) -> Dict[str, Any]:
+        normalized_filters = tuple(
+            sorted(
+                (str(k), str(v).lower())
+                for k, v in (target_filters or {}).items()
+                if v
+            )
+        )
+        model_version = self.model_metadata.get("model_version", "1.0.0")
+        cache_key = (dataset_mtime, model_version, normalized_filters)
+
+        with self._cache_lock:
+            if cache_key in self._baseline_cache:
+                self._baseline_cache.move_to_end(cache_key)
+                return self._baseline_cache[cache_key]
+
+        population_df = df_raw
+        filter_desc = "Entire Workforce Population (IBM HR.csv)"
+        if target_filters and isinstance(target_filters, dict):
+            applied_terms = []
+            for col, val in target_filters.items():
+                if col in population_df.columns and val:
+                    population_df = population_df[population_df[col].astype(str).str.lower() == str(val).lower()]
+                    applied_terms.append(f"{col}={val}")
+            if applied_terms:
+                filter_desc = "Filtered Population (" + ", ".join(applied_terms) + ")"
+
+        total_population = len(population_df)
+        if total_population == 0:
+            return {
+                "population_df": population_df,
+                "filter_desc": filter_desc,
+                "total_population": 0,
+            }
+
+        X_base_trans = self.shap_service.column_transformer.transform(population_df)
+        base_probas = self.shap_service.model.predict_proba(X_base_trans)[:, 1]
+        base_preds = (base_probas >= 0.5).astype(int)
+        base_vals_matrix = self.shap_service.compute_shap_values_matrix(population_df)
+
+        entry = {
+            "population_df": population_df.copy(),
+            "filter_desc": filter_desc,
+            "total_population": total_population,
+            "base_probas": base_probas,
+            "base_preds": base_preds,
+            "base_vals_matrix": base_vals_matrix,
+        }
+        with self._cache_lock:
+            self._baseline_cache[cache_key] = entry
+            self._baseline_cache.move_to_end(cache_key)
+            while len(self._baseline_cache) > self._max_baseline_cache_entries:
+                self._baseline_cache.popitem(last=False)
+        return entry
 
     def _load_policy_config(self) -> Dict[str, Any]:
         if not os.path.exists(POLICY_CONFIG_PATH):
@@ -93,22 +184,12 @@ class WorkforcePolicyImpactSimulator:
                 "message": "Policy payload validation failed."
             }
 
-        # 2. Load Baseline Population Data (IBM HR.csv)
-        df_raw, _ = self.preprocessor.load_and_audit()
-        population_df = df_raw.copy()
+        # 2 & 3. Load & Cache Baseline Population Data + Baseline Predictions/TreeSHAP
+        df_raw, dataset_mtime = self._get_baseline_df_raw()
+        baseline = self._get_or_compute_baseline(df_raw, dataset_mtime, target_filters)
 
-        # Apply optional population filters (e.g. Department, JobRole)
-        filter_desc = "Entire Workforce Population (IBM HR.csv)"
-        if target_filters and isinstance(target_filters, dict):
-            applied_terms = []
-            for col, val in target_filters.items():
-                if col in population_df.columns and val:
-                    population_df = population_df[population_df[col].astype(str).str.lower() == str(val).lower()]
-                    applied_terms.append(f"{col}={val}")
-            if applied_terms:
-                filter_desc = "Filtered Population (" + ", ".join(applied_terms) + ")"
-
-        total_population = len(population_df)
+        total_population = baseline["total_population"]
+        filter_desc = baseline["filter_desc"]
         if total_population == 0:
             return {
                 "success": False,
@@ -116,10 +197,10 @@ class WorkforcePolicyImpactSimulator:
                 "message": "Filtered population is empty."
             }
 
-        # 3. Baseline Prediction Execution (Saved Model)
-        X_base_trans = self.shap_service.column_transformer.transform(population_df)
-        base_probas = self.shap_service.model.predict_proba(X_base_trans)[:, 1]
-        base_preds = (base_probas >= 0.5).astype(int)
+        population_df = baseline["population_df"]
+        base_probas = baseline["base_probas"]
+        base_preds = baseline["base_preds"]
+        base_vals_matrix = baseline["base_vals_matrix"]
 
         base_attrition_count = int(np.sum(base_preds))
         base_attrition_rate = float(base_attrition_count / total_population)
@@ -165,7 +246,8 @@ class WorkforcePolicyImpactSimulator:
             scen_df=scenario_df,
             base_probas=base_probas,
             scen_probas=scen_probas,
-            limit_per_category=None
+            limit_per_category=None,
+            precomputed_base_vals=base_vals_matrix,
         )
 
         # 9. Actionable Policy Recommendations derived from SHAP attributions

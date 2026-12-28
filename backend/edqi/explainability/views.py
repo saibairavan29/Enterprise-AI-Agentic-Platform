@@ -1,23 +1,42 @@
 import time
+import threading
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from django.http import HttpResponse
 
 from edqi.explainability.logging.explainability_logger import ExplainabilityLogger
-from edqi.explainability.explanation_service import ExplanationService
 from edqi.explainability.repositories.explainability_repository import ExplainabilityRepository
 from edqi.explainability.repositories.recommendation_repository import RecommendationRepository
 from edqi.explainability.builders.statistics_builder import ExplainabilityStatisticsBuilder
 from edqi.explainability.report_builder import ExplainabilityReportBuilder
-from edqi.ml_engine.services.evaluation_service import EvaluationService
 from edqi.explainability.models import ExplainabilityReport, RecommendationHistory
 
-# Instantiate shared explanation service coordinator
-service = ExplanationService()
+_service_lock = threading.Lock()
+_service_instance = None
+_eval_service_instance = None
 report_repo = ExplainabilityRepository()
 rec_repo = RecommendationRepository()
-eval_service = EvaluationService()
+
+
+def _get_service():
+    global _service_instance
+    if _service_instance is None:
+        with _service_lock:
+            if _service_instance is None:
+                from edqi.explainability.explanation_service import ExplanationService
+                _service_instance = ExplanationService()
+    return _service_instance
+
+
+def _get_eval_service():
+    global _eval_service_instance
+    if _eval_service_instance is None:
+        with _service_lock:
+            if _eval_service_instance is None:
+                from edqi.ml_engine.services.evaluation_service import EvaluationService
+                _eval_service_instance = EvaluationService()
+    return _eval_service_instance
 
 class GenerateExplanationView(APIView):
     """
@@ -31,7 +50,7 @@ class GenerateExplanationView(APIView):
             return Response({"error": "prediction_id is required"}, status=status.HTTP_400_BAD_REQUEST)
             
         try:
-            report_dict = service.get_explanation_for_prediction(pred_id)
+            report_dict = _get_service().get_explanation_for_prediction(pred_id)
             duration = (time.time() - start) * 1000.0
             ExplainabilityLogger.api_request("POST", "/api/v1/edqi/explain/", duration)
             return Response(report_dict, status=status.HTTP_200_OK)
@@ -43,39 +62,63 @@ class GenerateExplanationView(APIView):
 class ExplanationHistoryView(APIView):
     """
     GET /api/v1/edqi/explanations/
-    Lists explainability reports history logs.
+    Lists paginated explainability reports history logs using lightweight ORM projection.
     """
     def get(self, request):
         start = time.time()
-        reports = report_repo.list_reports()
-        data = []
-        for r in reports:
-            source_file = "Dataset File"
-            if r.prediction and r.prediction.knowledge_record:
-                kr = r.prediction.knowledge_record
-                if kr.knowledge_document:
-                    doc = kr.knowledge_document
-                    source_file = doc.title
-                    if doc.source_document and doc.source_document.original_name:
-                        source_file = doc.source_document.original_name
-            
-            explainer_name = r.explainer_name
+        try:
+            page = int(request.query_params.get("page", 1))
+            if page < 1:
+                return Response({"error": "page must be >= 1"}, status=status.HTTP_400_BAD_REQUEST)
+        except (TypeError, ValueError):
+            return Response({"error": "Invalid page parameter"}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            page_size = int(request.query_params.get("page_size", 25))
+            if page_size < 1:
+                return Response({"error": "page_size must be >= 1"}, status=status.HTTP_400_BAD_REQUEST)
+            page_size = min(page_size, 100)
+        except (TypeError, ValueError):
+            return Response({"error": "Invalid page_size parameter"}, status=status.HTTP_400_BAD_REQUEST)
+
+        paged = report_repo.list_reports(page=page, page_size=page_size)
+        total_count = paged["count"]
+        rows = paged["rows"]
+
+        results = []
+        for r in rows:
+            orig_name = r.get("prediction__knowledge_record__knowledge_document__source_document__original_name")
+            doc_title = r.get("prediction__knowledge_record__knowledge_document__title")
+            source_file = orig_name or doc_title or "Dataset File"
+
+            explainer_name = r.get("explainer_name")
             if not explainer_name or explainer_name == "Fallback Explainer":
                 explainer_name = "EDQI Engine"
 
-            data.append({
-                "report_id": str(r.report_id),
-                "prediction_id": str(r.prediction_id),
-                "overall_prediction": r.overall_prediction,
-                "confidence_score": r.confidence_score,
-                "model_version": r.model_version,
+            created_at = r.get("created_at")
+            results.append({
+                "report_id": str(r["report_id"]),
+                "prediction_id": str(r["prediction_id"]),
+                "overall_prediction": r["overall_prediction"],
+                "confidence_score": r["confidence_score"],
+                "model_version": r["model_version"],
                 "explainer_name": explainer_name,
                 "source_file": source_file,
-                "created_at": r.created_at.isoformat() if r.created_at else None
+                "created_at": created_at.isoformat() if created_at else None,
             })
+
+        has_next = (page * page_size) < total_count
+        has_previous = page > 1
         duration = (time.time() - start) * 1000.0
         ExplainabilityLogger.api_request("GET", "/api/v1/edqi/explanations/", duration)
-        return Response(data, status=status.HTTP_200_OK)
+        return Response({
+            "count": total_count,
+            "next": has_next,
+            "previous": has_previous,
+            "page": page,
+            "page_size": page_size,
+            "results": results,
+        }, status=status.HTTP_200_OK)
 
 
 class ExplanationDetailView(APIView):
@@ -94,30 +137,67 @@ class ExplanationDetailView(APIView):
         if not report:
             return Response({"error": "Explanation Report not found"}, status=status.HTTP_404_NOT_FOUND)
 
-        try:
-            report_dict = service.get_explanation_for_prediction(str(report.prediction_id))
-        except Exception:
-            report_dict = {
-                "report_id": str(report.report_id),
-                "prediction_id": str(report.prediction_id),
-                "overall_prediction": report.overall_prediction,
-                "confidence_score": report.confidence_score,
-                "base_value": report.base_value,
-                "predicted_probability": report.predicted_probability,
-                "top_positive_features": report.top_positive_features,
-                "top_negative_features": report.top_negative_features,
-                "raw_shap_values": report.raw_shap_values,
-                "normalized_shap_values": report.normalized_shap_values,
-                "recommendations": report.recommendations,
-                "summary": report.summary,
-                "explainer_name": "EDQI Engine",
-                "explainer_version": report.explainer_version,
-                "model_version": report.model_version,
-                "dataset_version": report.dataset_version,
-                "feature_version": report.feature_version,
-                "processing_trace": report.processing_trace,
-                "created_at": report.created_at.isoformat() if report.created_at else None
-            }
+        has_complete_persisted = (
+            bool(report.overall_prediction)
+            and report.raw_shap_values is not None
+            and report.recommendations is not None
+            and bool(report.summary)
+        )
+        if has_complete_persisted:
+            svc = _get_service()
+            cached = svc.cache.get(str(report.prediction_id))
+            if cached and "source_provenance" in cached:
+                report_dict = cached
+            else:
+                explainer_name = report.explainer_name
+                if not explainer_name or explainer_name == "Fallback Explainer":
+                    explainer_name = "EDQI Engine"
+                report_dict = {
+                    "report_id": str(report.report_id),
+                    "prediction_id": str(report.prediction_id),
+                    "overall_prediction": report.overall_prediction,
+                    "confidence_score": report.confidence_score,
+                    "base_value": report.base_value,
+                    "predicted_probability": report.predicted_probability,
+                    "top_positive_features": report.top_positive_features,
+                    "top_negative_features": report.top_negative_features,
+                    "raw_shap_values": report.raw_shap_values,
+                    "normalized_shap_values": report.normalized_shap_values,
+                    "recommendations": report.recommendations,
+                    "summary": report.summary,
+                    "explainer_name": explainer_name,
+                    "explainer_version": report.explainer_version,
+                    "model_version": report.model_version,
+                    "dataset_version": report.dataset_version,
+                    "feature_version": report.feature_version,
+                    "processing_trace": report.processing_trace,
+                    "created_at": report.created_at.isoformat() if report.created_at else None,
+                }
+        else:
+            try:
+                report_dict = _get_service().get_explanation_for_prediction(str(report.prediction_id))
+            except Exception:
+                report_dict = {
+                    "report_id": str(report.report_id),
+                    "prediction_id": str(report.prediction_id),
+                    "overall_prediction": report.overall_prediction,
+                    "confidence_score": report.confidence_score,
+                    "base_value": report.base_value,
+                    "predicted_probability": report.predicted_probability,
+                    "top_positive_features": report.top_positive_features,
+                    "top_negative_features": report.top_negative_features,
+                    "raw_shap_values": report.raw_shap_values,
+                    "normalized_shap_values": report.normalized_shap_values,
+                    "recommendations": report.recommendations,
+                    "summary": report.summary,
+                    "explainer_name": "EDQI Engine",
+                    "explainer_version": report.explainer_version,
+                    "model_version": report.model_version,
+                    "dataset_version": report.dataset_version,
+                    "feature_version": report.feature_version,
+                    "processing_trace": report.processing_trace,
+                    "created_at": report.created_at.isoformat() if report.created_at else None,
+                }
 
         prediction = report.prediction
         source_file = "Dataset File"
@@ -228,6 +308,46 @@ class ExplanationDetailView(APIView):
             "department": "Enterprise Data Quality Intelligence"
         }
 
+        if not report_dict.get("score_traceability"):
+            from edqi.models import EnterpriseDataQualityReport
+            from edqi.calculators.quality_score import QualityScoreCalculator
+            q_rep = None
+            if prediction and prediction.knowledge_record:
+                q_rep = EnterpriseDataQualityReport.objects.filter(
+                    knowledge_record=prediction.knowledge_record
+                ).order_by('-created_at').first()
+            if not q_rep and doc_id:
+                q_rep = EnterpriseDataQualityReport.objects.filter(
+                    knowledge_record__knowledge_document_id=doc_id
+                ).order_by('-created_at').first()
+
+            dim_scores = {}
+            if q_rep:
+                raw_dims = {
+                    "completeness": q_rep.completeness_score,
+                    "validity": q_rep.validity_score,
+                    "consistency": q_rep.consistency_score,
+                    "uniqueness": q_rep.uniqueness_score,
+                    "timeliness": q_rep.timeliness_score,
+                }
+                dim_scores = {k: float(v) for k, v in raw_dims.items() if isinstance(v, (int, float))}
+                report_dict["overall_score"] = q_rep.overall_quality_score
+                report_dict["quality_grade"] = q_rep.quality_grade
+            elif isinstance(input_features, dict):
+                known = {"completeness", "validity", "consistency", "uniqueness", "timeliness"}
+                for k, v in input_features.items():
+                    clean_k = str(k).lower().replace("_score", "")
+                    if clean_k in known and isinstance(v, (int, float)):
+                        dim_scores[clean_k] = float(v)
+
+            if dim_scores:
+                trace = QualityScoreCalculator.calculate_score_with_traceability(
+                    dim_scores, file_category=file_category
+                )
+                report_dict["score_traceability"] = trace
+                if "overall_score" not in report_dict:
+                    report_dict["overall_score"] = trace.get("final_score", 0.0)
+
         from edqi.calculators.quality_score import QualityScoreCalculator
         from edqi.calculators.quality_grade import QualityGradeCalculator
 
@@ -301,7 +421,7 @@ class RecommendationPredictionDetailView(APIView):
         # If no report was generated yet, trigger one automatically to make UX seamless
         if not recs:
             try:
-                service.get_explanation_for_prediction(prediction_id)
+                _get_service().get_explanation_for_prediction(prediction_id)
                 recs = rec_repo.get_recommendations_by_prediction(prediction_id)
             except Exception:
                 pass
@@ -333,8 +453,9 @@ class ExplainabilityStatisticsView(APIView):
     """
     def get(self, request):
         start = time.time()
-        hits = service.cache.hits
-        misses = service.cache.misses
+        svc = _get_service()
+        hits = svc.cache.hits
+        misses = svc.cache.misses
         
         stats = ExplainabilityStatisticsBuilder.compile_explainability_statistics(hits, misses)
         duration = (time.time() - start) * 1000.0
@@ -349,8 +470,9 @@ class ExplainabilityModelsView(APIView):
     """
     def get(self, request):
         start = time.time()
-        classifier_details = eval_service.get_active_model_details()
-        anomaly_details = eval_service.get_active_anomaly_details()
+        eval_svc = _get_eval_service()
+        classifier_details = eval_svc.get_active_model_details()
+        anomaly_details = eval_svc.get_active_anomaly_details()
         
         data = {
             "active_classifier": classifier_details,
@@ -368,8 +490,9 @@ class ExplainabilityCacheStatsView(APIView):
     """
     def get(self, request):
         start = time.time()
-        hits = service.cache.hits
-        misses = service.cache.misses
+        svc = _get_service()
+        hits = svc.cache.hits
+        misses = svc.cache.misses
         total = hits + misses
         ratio = float(hits) / float(total) if total > 0 else 1.0
         
@@ -585,6 +708,8 @@ class AssessDatasetQualityView(APIView):
                             'cell_refs': {}
                         })
 
+                file_ext = os.path.splitext(source_file_name)[1].lower().strip('.')
+
                 if kdoc_obj.source_document and kdoc_obj.source_document.file:
                     try:
                         f_path = kdoc_obj.source_document.file.path
@@ -593,9 +718,6 @@ class AssessDatasetQualityView(APIView):
                                 file_bytes = f.read()
                     except Exception:
                         pass
-                
-                # Determine extension
-                file_ext = os.path.splitext(source_file_name)[1].lower().strip('.')
             except Exception as e:
                 return Response({"error": f"Failed to load repository document: {str(e)}"}, status=status.HTTP_404_NOT_FOUND)
 
@@ -636,82 +758,89 @@ class AssessDatasetQualityView(APIView):
                 if file_ext in ['xlsx', 'xls']:
                     try:
                         import openpyxl
-                        wb = openpyxl.load_workbook(io.BytesIO(file_bytes), data_only=True)
-                        for s_name in wb.sheetnames:
-                            sheet = wb[s_name]
-                            row_tuples = []
-                            for row_cells in sheet.iter_rows():
-                                cell_vals = [c.value for c in row_cells]
-                                if any(v is not None and str(v).strip() != '' for v in cell_vals):
-                                    row_tuples.append((row_cells[0].row, row_cells))
-                            
-                            if not row_tuples:
-                                continue
-
-                            header_phys_row, header_cells = row_tuples[0]
-                            headers = [str(c.value).strip() if c.value is not None else f"Col_{idx+1}" for idx, c in enumerate(header_cells)]
-                            
-                            sheet_data_rows = 0
-                            for phys_row, data_cells in row_tuples[1:]:
-                                data_idx = phys_row - header_phys_row
-                                row_dict = {}
-                                cell_refs = {}
-                                for c_idx, cell in enumerate(data_cells):
-                                    h_name = headers[c_idx] if c_idx < len(headers) and headers[c_idx] else f"Column_{c_idx+1}"
-                                    v_str = str(cell.value).strip() if cell.value is not None else ""
-                                    row_dict[h_name] = v_str
-                                    cell_refs[h_name] = cell.coordinate
+                        from openpyxl.utils import get_column_letter
+                        wb = openpyxl.load_workbook(io.BytesIO(file_bytes), data_only=True, read_only=True)
+                        try:
+                            for s_name in wb.sheetnames:
+                                sheet = wb[s_name]
+                                row_tuples = []
+                                for phys_idx, row_vals in enumerate(sheet.iter_rows(values_only=True), start=1):
+                                    if any(v is not None and str(v).strip() != '' for v in row_vals):
+                                        row_tuples.append((phys_idx, row_vals))
                                 
-                                if any(row_dict.values()):
-                                    sheet_data_rows += 1
-                                    records_list.append({
-                                        'sheet_name': s_name,
-                                        'physical_row': phys_row,
-                                        'data_index': data_idx,
-                                        'row_dict': row_dict,
-                                        'cell_refs': cell_refs,
-                                        'headers': headers
-                                    })
-                            
-                            sheets_info.append({
-                                'name': s_name,
-                                'rows': sheet_data_rows,
-                                'cols': len(headers)
-                            })
+                                if not row_tuples:
+                                    continue
+
+                                header_phys_row, header_vals = row_tuples[0]
+                                headers = [str(v).strip() if v is not None else f"Col_{idx+1}" for idx, v in enumerate(header_vals)]
+                                
+                                sheet_data_rows = 0
+                                for phys_row, data_vals in row_tuples[1:]:
+                                    data_idx = phys_row - header_phys_row
+                                    row_dict = {}
+                                    cell_refs = {}
+                                    for c_idx, val in enumerate(data_vals):
+                                        h_name = headers[c_idx] if c_idx < len(headers) and headers[c_idx] else f"Column_{c_idx+1}"
+                                        v_str = str(val).strip() if val is not None else ""
+                                        row_dict[h_name] = v_str
+                                        cell_refs[h_name] = f"{get_column_letter(c_idx + 1)}{phys_row}"
+                                    
+                                    if any(row_dict.values()):
+                                        sheet_data_rows += 1
+                                        records_list.append({
+                                            'sheet_name': s_name,
+                                            'physical_row': phys_row,
+                                            'data_index': data_idx,
+                                            'row_dict': row_dict,
+                                            'cell_refs': cell_refs,
+                                            'headers': headers
+                                        })
+                                
+                                sheets_info.append({
+                                    'name': s_name,
+                                    'rows': sheet_data_rows,
+                                    'cols': len(headers)
+                                })
+                        finally:
+                            wb.close()
                     except Exception:
                         pass
 
                 elif file_ext == 'csv':
                     try:
-                        text_str = file_bytes.decode('utf-8', errors='ignore')
-                        lines = [line for line in text_str.splitlines() if line.strip()]
-                        if lines:
-                            reader = csv.reader(io.StringIO("\n".join(lines)))
-                            all_rows = list(reader)
-                            if len(all_rows) > 0:
-                                headers = [h.strip() if h.strip() else f"Col_{idx+1}" for idx, h in enumerate(all_rows[0])]
-                                for idx, raw_row in enumerate(all_rows[1:], start=2):
-                                    phys_row = idx
-                                    data_idx = idx - 1
-                                    row_dict = {}
-                                    cell_refs = {}
-                                    for col_idx, val in enumerate(raw_row):
-                                        h_name = headers[col_idx] if col_idx < len(headers) and headers[col_idx] else f"Column_{col_idx+1}"
-                                        v_str = str(val).strip()
-                                        col_letter = chr(65 + (col_idx % 26))
-                                        row_dict[h_name] = v_str
-                                        cell_refs[h_name] = f"{col_letter}{phys_row}"
-                                    
-                                    records_list.append({
-                                        'sheet_name': None,
-                                        'physical_row': phys_row,
-                                        'data_index': data_idx,
-                                        'row_dict': row_dict,
-                                        'cell_refs': cell_refs,
-                                        'headers': headers
-                                    })
+                        bio = io.BytesIO(file_bytes)
+                        text_stream = io.TextIOWrapper(bio, encoding='utf-8', errors='ignore', newline='')
+                        reader = csv.reader(text_stream)
+                        headers = None
+                        phys_row = 0
+                        for raw_row in reader:
+                            phys_row += 1
+                            if not any(str(c).strip() for c in raw_row):
+                                continue
+                            if headers is None:
+                                headers = [h.strip() if h.strip() else f"Col_{idx+1}" for idx, h in enumerate(raw_row)]
+                                continue
+                            data_idx = len(records_list) + 1
+                            row_dict = {}
+                            cell_refs = {}
+                            for col_idx, val in enumerate(raw_row):
+                                h_name = headers[col_idx] if col_idx < len(headers) and headers[col_idx] else f"Column_{col_idx+1}"
+                                v_str = str(val).strip()
+                                col_letter = chr(65 + (col_idx % 26))
+                                row_dict[h_name] = v_str
+                                cell_refs[h_name] = f"{col_letter}{phys_row}"
+                            records_list.append({
+                                'sheet_name': None,
+                                'physical_row': phys_row,
+                                'data_index': data_idx,
+                                'row_dict': row_dict,
+                                'cell_refs': cell_refs,
+                                'headers': headers
+                            })
                     except Exception:
                         pass
+                del file_bytes
+                file_bytes = None
 
             total_rows = len(records_list)
             columns_set = set()
