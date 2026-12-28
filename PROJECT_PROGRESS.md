@@ -185,7 +185,7 @@ Phase 8 – Real-Time Data Streaming & Processing            [FUTURE PHASE — N
 The **Enterprise AI Decision Intelligence Platform (EDIP)** is an offline-first enterprise analytics, data quality, conflict detection, policy simulation, and grounded knowledge assistant platform built with **Django 5 / Django REST Framework**, **React 19 + Vite**, **PostgreSQL** (primary) with SQLite fallback, **NetworkX**, **Scikit-learn / XGBoost / SHAP**, **FAISS** (with NumPy fallback), **SentenceTransformers**, **Celery + Redis/Memurai**, and **Ollama (`phi3.5:latest`)**.
 
 ### 4.2 Reporting Period
-**19 December 2026 – 28 December 2026** (verified against repository source files, [MEMORY_OPTIMIZATION_IMPLEMENTATION_REPORT.txt](MEMORY_OPTIMIZATION_IMPLEMENTATION_REPORT.txt), file modification timestamps, and executed test/API/browser logs).
+**19 December 2026 – 28 December 2026** (verified against repository source files, [Docs/Technical_Reports/MEMORY_OPTIMIZATION_IMPLEMENTATION_REPORT.txt](Docs/Technical_Reports/MEMORY_OPTIMIZATION_IMPLEMENTATION_REPORT.txt), file modification timestamps, and executed test/API/browser logs).
 
 ### 4.3 Executive Summary
 Over this 10-day period, engineering effort focused on:
@@ -198,7 +198,7 @@ Over this 10-day period, engineering effort focused on:
 ### 4.4 Chronological Development Log
 
 #### 19–20 December 2026 — Backend Reliability, EKCD/EDQI & Memory Optimization
-*(Verified via [MEMORY_OPTIMIZATION_IMPLEMENTATION_REPORT.txt](MEMORY_OPTIMIZATION_IMPLEMENTATION_REPORT.txt) dated `2026-12-20` and [MEMORY_OPTIMIZATION_CHANGELOG.txt](MEMORY_OPTIMIZATION_CHANGELOG.txt); earlier pre-optimization 19 Dec sub-steps: date not independently verified in git history as the local workspace has no prior commits.)*
+*(Verified via [Docs/Technical_Reports/MEMORY_OPTIMIZATION_IMPLEMENTATION_REPORT.txt](Docs/Technical_Reports/MEMORY_OPTIMIZATION_IMPLEMENTATION_REPORT.txt) dated `2026-12-20` and [Docs/Technical_Reports/MEMORY_OPTIMIZATION_CHANGELOG.txt](Docs/Technical_Reports/MEMORY_OPTIMIZATION_CHANGELOG.txt); earlier pre-optimization 19 Dec sub-steps: date not independently verified in git history as the local workspace has no prior commits.)*
 - **EDQI & Ingestion:** Removed automatic `POST /api/v1/edqi/assess/` execution on page mount/tab switch in `DataQualityExplainability.jsx`; switched Excel assessment in `backend/edqi/explainability/views.py` to `openpyxl(..., read_only=True, data_only=True)` and CSV parsing to streaming `io.TextIOWrapper`; added `select_related(...)` to `ExplainabilityRepository.list_reports()`.
 - **Bounded Caches & Lazy Loading:** Replaced unbounded `MemoryCache._store` (`max_entries=128` + TTL), bounded `ModelRepository._model_cache` (`max_cached_models=8` + lock) and `SHAPTreeExplainer` / `shap.TreeExplainer` caches (`maxsize=4` + lock); decoupled `PolicyConfigEndpoint.get()` from `WorkforcePolicyImpactSimulator` and reduced `_max_baseline_cache_entries` from `16` to `4`; deferred heavy imports inside `backend/ingestion/tasks.py`.
 - **EKCD & Partial-Failure Preservation:** Incremental batch-based conflict scanning (`ConflictScanRun` migration) and preservation of partial-failure metrics (exact 19 Dec sub-run date not independently verified in git log).

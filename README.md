@@ -184,7 +184,7 @@ ollama pull phi3.5:latest
    ..\.venv\Scripts\python.exe -m celery -A enterprise_platform beat -l info
    ```
 
-Open `http://localhost:5173/` in your browser. See [HOW_TO_RUN_README.md](./HOW_TO_RUN_README.md) for Windows service checks.
+Open `http://localhost:5173/` in your browser. See [Docs/Installation/HOW_TO_RUN.md](./Docs/Installation/HOW_TO_RUN.md) for Windows service checks and troubleshooting.
 
 ---
 
@@ -222,7 +222,11 @@ Open `http://localhost:5173/` in your browser. See [HOW_TO_RUN_README.md](./HOW_
 │   ├── src/api/client.js      # Axios client with refreshPromise mutex
 │   ├── src/context/           # AuthContext
 │   └── src/pages/             # Dashboard, Repository, EDQI, EKCD, Assistant, Simulator
-├── Docs/                      # Architecture and phase documentation
+├── Docs/
+│   ├── Architecture/        # System design, ER diagram, implementation & stream specs
+│   ├── API/                 # API contract documentation
+│   ├── Installation/        # Setup and run guides
+│   └── Technical_Reports/   # Health checks, EDQI/dataset audits, memory reports
 ├── Testing/                   # Test fixtures
 ├── trained_models/            # Pre-trained EDQI joblib artifacts
 ├── .env.example               # Environment variable template
