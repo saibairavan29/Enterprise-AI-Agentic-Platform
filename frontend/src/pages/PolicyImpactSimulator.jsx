@@ -296,14 +296,14 @@ const EmployeeRiskListSection = ({ riskList }) => {
           </h5>
           <small className="text-secondary">These predictions are generated for the 1,470 employees in the IBM HR dataset used by the trained model. They are not predictions for the separate Employee Directory dataset.</small>
         </div>
-        <div className="w-auto">
+        <div style={{ flex: '1 1 220px', maxWidth: '280px', width: '100%' }}>
           <input
             type="text"
             className="form-control form-control-sm bg-light text-dark border-secondary font-medium"
             placeholder="Search IBM employee number, job role, department..."
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            style={{ width: '280px' }}
+            style={{ width: '100%' }}
           />
         </div>
       </div>
@@ -617,8 +617,8 @@ const PolicyImpactSimulator = ({ onBack }) => {
   return (
     <div className="p-3" style={{ backgroundColor: '#f8fafc', color: '#1e293b', fontFamily: 'Inter, sans-serif' }}>
       {/* Header Bar */}
-      <div className="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary border-opacity-25">
-        <div>
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-3 border-bottom border-secondary border-opacity-25">
+        <div style={{ minWidth: 0, flex: '1 1 240px' }}>
           <h3 className="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
             <i className="bi bi-sliders text-success"></i> Employee Workforce Policy Impact Simulator
           </h3>
@@ -626,7 +626,7 @@ const PolicyImpactSimulator = ({ onBack }) => {
             See how proposed employee policies may change predicted workforce attrition.
           </p>
         </div>
-        <div className="d-flex gap-2">
+        <div className="d-flex flex-wrap gap-2">
           <button className="btn btn-sm btn-outline-secondary fw-semibold" onClick={() => (onBack ? onBack() : navigate('/'))}>
             ← Back to Dashboard
           </button>

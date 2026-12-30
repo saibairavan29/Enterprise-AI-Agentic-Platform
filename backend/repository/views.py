@@ -574,6 +574,99 @@ class KnowledgeDocumentViewSet(viewsets.ModelViewSet):
                     status_code=422
                 )
                 
+        elif ext == 'json':
+            import json as _json
+            max_chars = 50000
+            max_parse_bytes = 200 * 1024
+            try:
+                file_size = os.path.getsize(file_path)
+                truncated = False
+                if file_size <= max_parse_bytes:
+                    with open(file_path, 'r', encoding='utf-8', errors='replace') as f:
+                        raw_text = f.read()
+                    try:
+                        parsed = _json.loads(raw_text)
+                        formatted = _json.dumps(parsed, indent=2, ensure_ascii=False)
+                        if len(formatted) > max_chars:
+                            content = formatted[:max_chars]
+                            truncated = True
+                        else:
+                            content = formatted
+                    except _json.JSONDecodeError:
+                        content = raw_text[:max_chars]
+                        truncated = len(raw_text) > max_chars
+                else:
+                    with open(file_path, 'r', encoding='utf-8', errors='replace') as f:
+                        content = f.read(max_chars)
+                    truncated = True
+
+                return ResponseBuilder.success({
+                    "file_type": "json",
+                    "content": content,
+                    "truncated": truncated,
+                }, "JSON read successfully.")
+            except Exception as json_err:
+                return ResponseBuilder.error(
+                    errors=[f"Failed to read JSON: {str(json_err)}"],
+                    message="Unprocessable Entity",
+                    status_code=422,
+                )
+
+        elif ext == 'docx':
+            import docx as _docx
+            max_chars = 50000
+            try:
+                doc = _docx.Document(file_path)
+                parts = []
+                total_len = 0
+                truncated = False
+
+                for para in doc.paragraphs:
+                    txt = (para.text or "").strip()
+                    if not txt:
+                        continue
+                    if total_len + len(txt) + 2 > max_chars:
+                        parts.append(txt[: max(0, max_chars - total_len)])
+                        truncated = True
+                        break
+                    parts.append(txt)
+                    total_len += len(txt) + 2
+
+                if not truncated and doc.tables:
+                    for t_idx, table in enumerate(doc.tables, start=1):
+                        table_header = f"\n[Table {t_idx}]"
+                        if total_len + len(table_header) + 1 > max_chars:
+                            truncated = True
+                            break
+                        parts.append(table_header)
+                        total_len += len(table_header) + 1
+                        for row in table.rows:
+                            row_txt = " | ".join((cell.text or "").strip().replace("\n", " ") for cell in row.cells)
+                            if total_len + len(row_txt) + 1 > max_chars:
+                                truncated = True
+                                break
+                            parts.append(row_txt)
+                            total_len += len(row_txt) + 1
+                        if truncated:
+                            break
+
+                content = "\n\n".join(parts) if parts else "(No readable text found in DOCX document.)"
+                if len(content) > max_chars:
+                    content = content[:max_chars]
+                    truncated = True
+
+                return ResponseBuilder.success({
+                    "file_type": "docx",
+                    "content": content,
+                    "truncated": truncated,
+                }, "DOCX read successfully.")
+            except Exception as docx_err:
+                return ResponseBuilder.error(
+                    errors=[f"Failed to read DOCX: {str(docx_err)}"],
+                    message="Unprocessable Entity",
+                    status_code=422,
+                )
+
         elif ext in ['pdf', 'png', 'jpg', 'jpeg', 'webp']:
             from django.http import FileResponse
             return FileResponse(open(file_path, 'rb'), content_type=mime)
@@ -581,7 +674,7 @@ class KnowledgeDocumentViewSet(viewsets.ModelViewSet):
         else:
             return ResponseBuilder.success({
                 "file_type": "unsupported",
-                "original_name": instance.source_document.original_name,
+                "original_name": original_name,
                 "mime_type": mime
             }, "Preview not available for this file type.")
 

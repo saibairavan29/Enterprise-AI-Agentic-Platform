@@ -7,6 +7,7 @@ import EmployeeDirectory from './EmployeeDirectory';
 import UniversalKnowledgeAssistant from './UniversalKnowledgeAssistant';
 import PolicyImpactSimulator from './PolicyImpactSimulator';
 import AdminDashboard from './AdminDashboard';
+import AppNavbar from '../components/AppNavbar';
 
 const getFileIcon = (filename) => {
   if (!filename) return <i className="bi bi-file-earmark text-secondary me-2 fs-5"></i>;
@@ -839,73 +840,15 @@ const Dashboard = () => {
       )}
 
       {/* Top Navbar */}
-      <nav className="navbar navbar-expand-lg border-bottom border-secondary py-3 px-4 glass-panel rounded-0">
-        <div className="container-fluid">
-          <div className="d-flex align-items-center gap-4">
-            <span 
-              className="navbar-brand text-gradient-glowing fw-bold fs-4 cursor-pointer mb-0 me-3" 
-              onClick={() => setActiveTab('dashboard')}
-              style={{ cursor: 'pointer' }}
-            >
-              Enterprise AI Platform
-            </span>
-            <div className="navbar-nav d-flex flex-row gap-2">
-              <button 
-                className={`btn btn-sm px-3 fw-bold ${activeTab === 'dashboard' ? 'btn-premium-primary text-white' : 'btn-link text-dark text-decoration-none opacity-75'}`} 
-                onClick={() => setActiveTab('dashboard')}
-              >
-                <i className="bi bi-house-door-fill text-success me-1"></i> Dashboard
-              </button>
-              <button 
-                className={`btn btn-sm px-3 fw-bold ${activeTab === 'repository' ? 'btn-premium-primary text-white' : 'btn-link text-dark text-decoration-none opacity-75'}`} 
-                onClick={() => setActiveTab('repository')}
-              >
-                <i className="bi bi-folder-fill text-warning me-1"></i> Enterprise Data Repository
-              </button>
-              <button 
-                className={`btn btn-sm px-3 fw-bold ${activeTab === 'employees' ? 'btn-premium-primary text-white' : 'btn-link text-dark text-decoration-none opacity-75'}`} 
-                onClick={() => setActiveTab('employees')}
-              >
-                Employee Directory
-              </button>
-              <button 
-                className={`btn btn-sm px-3 fw-bold ${activeTab === 'explainability' ? 'btn-premium-primary text-white' : 'btn-link text-dark text-decoration-none opacity-75'}`} 
-                onClick={() => setActiveTab('explainability')}
-              >
-                Data Quality Report
-              </button>
-              <button 
-                className={`btn btn-sm px-3 fw-bold ${activeTab === 'conflicts' ? 'btn-premium-primary text-white' : 'btn-link text-dark text-decoration-none opacity-75'}`} 
-                onClick={() => setActiveTab('conflicts')}
-              >
-                Check Data Conflicts
-              </button>
-              <button 
-                className={`btn btn-sm px-3 fw-bold ${activeTab === 'knowledge-assistant' ? 'btn-premium-primary text-white' : 'btn-link text-dark text-decoration-none opacity-75'}`} 
-                onClick={() => setActiveTab('knowledge-assistant')}
-              >
-                <i className="bi bi-robot text-primary me-1"></i> Phase 5 Knowledge Assistant
-              </button>
-              <button 
-                className={`btn btn-sm px-3 fw-bold ${activeTab === 'policy-simulator' ? 'btn-premium-primary text-white' : 'btn-link text-dark text-decoration-none opacity-75'}`} 
-                onClick={() => setActiveTab('policy-simulator')}
-              >
-                <i className="bi bi-sliders text-info me-1"></i> Policy Simulator
-              </button>
-            </div>
-          </div>
-          <div className="d-flex align-items-center gap-3">
-            <span className="badge bg-success py-2 px-3 text-uppercase font-monospace fw-bold" style={{ fontSize: '0.75rem', letterSpacing: '1px' }}>
-              Role: {user?.role}
-            </span>
-            <span className="text-dark small fw-bold">Welcome, {user?.username}</span>
-            <button onClick={logout} className="btn btn-premium-secondary btn-sm py-1 px-3">Logout</button>
-          </div>
-        </div>
-      </nav>
+      <AppNavbar
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        user={user}
+        onLogout={logout}
+      />
 
       {/* Main Container */}
-      <div className="container-fluid py-4 px-4" style={{ maxWidth: '1600px' }}>
+      <div className="container-fluid py-3 py-md-4 px-3 px-md-4" style={{ maxWidth: '1600px' }}>
         
         {/* DASHBOARD HOME VIEW */}
         {activeTab === 'dashboard' && (
@@ -927,8 +870,8 @@ const Dashboard = () => {
                 </div>
               </div>
               
-              <div className="d-flex gap-2">
-                <div className="btn-group border border-secondary rounded overflow-hidden">
+              <div className="d-flex flex-wrap gap-2">
+                <div className="d-flex flex-wrap border border-secondary rounded overflow-hidden">
                   <button 
                     className={`btn py-2 px-3 border-0 rounded-0 ${repoTabMode === 'explorer' ? 'btn-premium-primary' : 'btn-dark text-secondary'}`}
                     onClick={() => setRepoTabMode('explorer')}
@@ -1133,7 +1076,7 @@ const Dashboard = () => {
                         </div>
                       ) : (
                         <div className="table-responsive">
-                          <table className="table table-hover align-middle table-sm border-0">
+                          <table className="table table-hover align-middle table-sm border-0" style={{ minWidth: '640px' }}>
                             <thead className="bg-light text-dark fw-bold font-monospace border-bottom border-secondary">
                               <tr className="small">
                                 <th className="text-dark">Item Name</th>
@@ -1258,18 +1201,30 @@ const Dashboard = () => {
                   </div>
 
                   {/* Right Column: Selected Document Inspector & High-Contrast Details Card */}
-                  <div className="col-12 col-lg-5">
-                    <div className="glass-panel p-4 h-100 d-flex flex-column" style={{ minHeight: '400px' }}>
+                  <div className="col-12 col-lg-5" style={{ minWidth: 0 }}>
+                    <div className="glass-panel p-4 h-100 d-flex flex-column" style={{ minHeight: '400px', minWidth: 0 }}>
                       {selectedDoc ? (
                         <>
-                          <div className="d-flex justify-content-between align-items-start mb-3 border-bottom border-secondary pb-3">
-                            <div>
-                              <h5 className="fw-bold text-dark mb-1">{getFileIcon(selectedDoc.title)} {selectedDoc.title}</h5>
-                              <span className="badge bg-light border border-secondary text-success font-monospace small">
+                          <div className="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3 border-bottom border-secondary pb-3">
+                            <div style={{ minWidth: 0, flex: '1 1 180px' }}>
+                              <h5
+                                className="fw-bold text-dark mb-1 d-flex align-items-start gap-2"
+                                title={selectedDoc.title}
+                              >
+                                <span className="flex-shrink-0">{getFileIcon(selectedDoc.title)}</span>
+                                <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{selectedDoc.title}</span>
+                              </h5>
+                              <span
+                                className="badge bg-light border border-secondary text-success font-monospace small text-wrap text-start mw-100"
+                                style={{ overflowWrap: 'anywhere' }}
+                              >
                                 {selectedDoc.logical_path}
                               </span>
                             </div>
-                            <button className="btn btn-premium-primary btn-sm py-1 px-3" onClick={() => fetchFilePreview(selectedDoc)}>
+                            <button
+                              className="btn btn-premium-primary btn-sm py-1 px-3 flex-shrink-0 text-nowrap"
+                              onClick={() => fetchFilePreview(selectedDoc)}
+                            >
                               Open Viewer
                             </button>
                           </div>
@@ -1553,15 +1508,31 @@ const Dashboard = () => {
                           </div>
                         )}
 
-                        {previewData.file_type === 'text' && (
+                        {(previewData.file_type === 'text' || previewData.file_type === 'json') && (
                           <pre className="text-success bg-black p-3 rounded font-monospace small mb-0 overflow-auto" style={{ maxHeight: '450px', whiteSpace: 'pre-wrap' }}>
                             {previewData.content}
                           </pre>
                         )}
 
+                        {previewData.file_type === 'docx' && (
+                          <div>
+                            {previewData.truncated && (
+                              <div className="alert alert-warning py-1 px-3 small mb-2">
+                                Preview truncated to the first 50,000 characters. Download the file to view the complete document.
+                              </div>
+                            )}
+                            <div
+                              className="bg-white text-dark border p-4 rounded overflow-auto"
+                              style={{ maxHeight: '500px', whiteSpace: 'pre-wrap', lineHeight: '1.6', fontSize: '0.95rem' }}
+                            >
+                              {previewData.content}
+                            </div>
+                          </div>
+                        )}
+
                         {previewData.file_type === 'pdf' && (
                           <div className="pdf-viewer-frame border rounded overflow-hidden">
-                            <iframe src={previewData.url} className="w-100" style={{ height: '600px', border: 'none' }} title="PDF Preview" />
+                            <iframe src={previewData.url} className="w-100" style={{ height: 'min(600px, 70vh)', border: 'none' }} title="PDF Preview" />
                           </div>
                         )}
 

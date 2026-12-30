@@ -219,7 +219,7 @@ const DataQualityExplainability = () => {
   const [assessError, setAssessError] = useState('');
 
   // Interactive Fix Resolutions & Audit Section State
-  const [resolvedFixKeys, setResolvedFixKeys] = useState(new Set());
+  const [resolvingIndex, setResolvingIndex] = useState(null);
   const [isAuditOpen, setIsAuditOpen] = useState(false);
   const [fixSuccessMsg, setFixSuccessMsg] = useState('');
   const [isCalcExplainOpen, setIsCalcExplainOpen] = useState(false);
@@ -465,48 +465,35 @@ const DataQualityExplainability = () => {
     }
   };
 
-  // 6. Handle Resolving & Clearing Fix Actions with Real-time Score Boost
-  const handleResolveFix = (recItem, idx) => {
-    if (!selectedReport) return;
-    const reportKey = selectedReport.report_id || selectedReport.prediction_id || 'default';
-    const fixKey = `${reportKey}-${idx}`;
-
-    const newResolved = new Set(resolvedFixKeys);
-    newResolved.add(fixKey);
-    setResolvedFixKeys(newResolved);
-
-    // Boost Quality Scores and Dimension Scores using backend-calculated impact
-    const overallDelta = recItem.overall_score_impact !== undefined ? parseFloat(recItem.overall_score_impact) : (parseFloat(recItem.expected_improvement) || 0.0);
-    const dimImp = recItem.dimension_improvement !== undefined ? parseFloat(recItem.dimension_improvement) : 0.0;
-    const cat = (recItem.category || recItem.affected_dimension || 'completeness').toLowerCase();
-
-    const currentScore = selectedReport?.overall_score ?? selectedReport?.score_traceability?.final_score;
-    if (currentScore === null || currentScore === undefined || Number.isNaN(Number(currentScore))) {
-      return;
-    }
-
-    setSelectedReport(prev => {
-      if (!prev) return prev;
-      const baseScore = prev.overall_score ?? prev.score_traceability?.final_score ?? 0;
-      const newScore = Math.min(100.0, Number(baseScore) + overallDelta);
-      const newGrade = calculateRuleGrade(newScore);
-
-      const updatedInputs = { ...(prev.input_features || {}) };
-      Object.keys(updatedInputs).forEach(k => {
-        if (k.toLowerCase().includes(cat)) {
-          updatedInputs[k] = Math.min(100.0, (parseFloat(updatedInputs[k]) || 0.0) + dimImp);
-        }
+  // 6. Handle Persisted Recommendation Resolution (never mutates assessed EDQI score)
+  const handleResolveFix = async (recItem, origIdx) => {
+    if (!selectedReport?.report_id || resolvingIndex !== null) return;
+    setResolvingIndex(origIdx);
+    setAssessError('');
+    setFixSuccessMsg('');
+    try {
+      const res = await client.post(`edqi/explanations/${selectedReport.report_id}/resolve-recommendation/`, {
+        recommendation_index: origIdx,
       });
-
-      return {
-        ...prev,
-        overall_score: newScore,
-        quality_grade: newGrade,
-        input_features: updatedInputs
-      };
-    });
-
-    setFixSuccessMsg(`✓ Recommendation resolved! Overall score improved by +${overallDelta.toFixed(2)} pts to ${(Math.min(100.0, Number(currentScore) + overallDelta)).toFixed(1)} / 100.`);
+      const data = res.data || {};
+      setSelectedReport(prev => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          resolved_recommendations: data.resolved_recommendations || prev.resolved_recommendations || [],
+          projected_score_after_fixes: data.projected_score_after_fixes ?? prev.projected_score_after_fixes,
+        };
+      });
+      const projText = data.projected_score_after_fixes !== null && data.projected_score_after_fixes !== undefined
+        ? ` Projected score after fixes: ${Number(data.projected_score_after_fixes).toFixed(1)} / 100 (pending data correction & re-assessment).`
+        : '';
+      setFixSuccessMsg(`✓ Recommendation marked as resolved.${projText}`);
+    } catch (err) {
+      console.error('Failed to resolve recommendation', err);
+      setAssessError(err.response?.data?.error || 'Failed to persist recommendation resolution.');
+    } finally {
+      setResolvingIndex(null);
+    }
   };
 
 
@@ -592,11 +579,14 @@ const DataQualityExplainability = () => {
         : (selectedReport?.score_traceability?.final_score ?? null))
     : null;
 
-  // Active recommendations filtered by resolved keys
+  // Active recommendations filtered by persisted resolved indices
   const currentReportKey = selectedReport?.report_id || selectedReport?.prediction_id || 'default';
-  const activeRecommendations = (selectedReport?.recommendations || []).filter(
-    (_, idx) => !resolvedFixKeys.has(`${currentReportKey}-${idx}`)
-  );
+  const resolvedIndexSet = new Set(selectedReport?.resolved_recommendations || []);
+  const totalRecommendationsCount = (selectedReport?.recommendations || []).length;
+  const resolvedRecommendationsCount = resolvedIndexSet.size;
+  const activeRecommendations = (selectedReport?.recommendations || [])
+    .map((rec, origIdx) => ({ rec, origIdx }))
+    .filter(({ origIdx }) => !resolvedIndexSet.has(origIdx));
 
   const getHistoryShapLabel = (row) => {
     const s = String(row?.shap_status || '').toUpperCase();
@@ -893,13 +883,25 @@ const DataQualityExplainability = () => {
                 <div className="col-12 col-md-4">
                   <div className="d-flex flex-column gap-3 h-100">
                     <div className="bg-light p-3 rounded-3 border text-center flex-grow-1 d-flex flex-column justify-content-center">
-                      <span className="text-secondary small fw-bold d-block mb-1">QUALITY SCORE</span>
+                      <span className="text-secondary small fw-bold d-block mb-1">PERSISTED ASSESSED SCORE</span>
                       <h3 className="fw-bold text-success mb-1">
                         {hasValidOverallScore ? `${Number(overallScore).toFixed(1)} / 100` : 'N/A'}
                       </h3>
                       <span className="badge bg-success bg-opacity-10 text-success fw-bold align-self-center py-1 px-3 mt-1">
                         {datasetGrade !== 'N/A' ? `Grade ${datasetGrade}` : 'Grade N/A'}
                       </span>
+                      {resolvedRecommendationsCount > 0 && (
+                        <div className="mt-2 pt-2 border-top border-secondary border-opacity-25">
+                          {selectedReport?.projected_score_after_fixes !== null && selectedReport?.projected_score_after_fixes !== undefined && (
+                            <div className="text-primary fw-bold" style={{ fontSize: '13px' }}>
+                              Projected Score After Fixes: {Number(selectedReport.projected_score_after_fixes).toFixed(1)} / 100
+                            </div>
+                          )}
+                          <div className="text-secondary" style={{ fontSize: '12px' }}>
+                            Resolution Status: {resolvedRecommendationsCount} of {totalRecommendationsCount} resolved (re-assess corrected file to update assessed score)
+                          </div>
+                        </div>
+                      )}
                       {selectedReport?.score_discrepancy && (
                         <span className="text-warning small mt-1" style={{ fontSize: '0.7rem' }}>
                           Note: Persisted score ({selectedReport.score_discrepancy.persisted_score}) differs from traceability ({selectedReport.score_discrepancy.traceability_score})
@@ -1379,7 +1381,7 @@ const DataQualityExplainability = () => {
                     })()}
 
                     {/* Individual Repair Action Items */}
-                    {activeRecommendations.map((rec, idx) => {
+                    {activeRecommendations.map(({ rec, origIdx }) => {
                       const getSimplifiedLabel = (rawKey) => {
                         if (!rawKey) return 'Quality Check';
                         const clean = String(rawKey).toLowerCase().replace(/_score/g, '').replace(/_/g, ' ');
@@ -1409,7 +1411,7 @@ const DataQualityExplainability = () => {
                       const cardTitle = isDup ? 'Duplicate Record Problem' : `${getSimplifiedLabel(rawCategory)} Problem`;
 
                       const currentReportKey = selectedReport?.report_id || selectedReport?.prediction_id || 'default';
-                      const cardKey = `${currentReportKey}-${idx}`;
+                      const cardKey = `${currentReportKey}-${origIdx}`;
                       const isExpanded = expandedCardKeys.has(cardKey);
 
                       const sheetOrPath = rec.logical_path || selectedReport.source_provenance?.logical_path || selectedReport.source_provenance?.sheet_name || 'Main Sheet';
@@ -1418,7 +1420,7 @@ const DataQualityExplainability = () => {
                       const locationSummary = isTabularReport && physicalRow ? `${sheetOrPath} → Row ${physicalRow}` : sheetOrPath;
 
                       return (
-                        <div key={idx} className="p-3 bg-white rounded border border-secondary border-opacity-25 shadow-sm overflow-hidden">
+                        <div key={origIdx} className="p-3 bg-white rounded border border-secondary border-opacity-25 shadow-sm overflow-hidden">
                           <div className="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
                             <div className="d-flex align-items-center flex-wrap gap-2">
                               <span className="badge bg-danger px-2 py-1">{rec.priority || 'HIGH'} PRIORITY</span>
@@ -1431,14 +1433,14 @@ const DataQualityExplainability = () => {
                               )}
                             </div>
                             
-                            <div className="d-flex flex-column align-items-end gap-1 ms-auto text-end">
+                            <div className="d-flex flex-column align-items-start align-items-sm-end gap-1 ms-sm-auto text-start text-sm-end w-100 w-sm-auto">
                               {rec.quantifiable !== false && rec.projected_overall_score !== undefined ? (
                                 <>
                                   <span className="small text-success fw-bold">
                                     Quality Score if this problem is fixed: {rec.projected_overall_score} / 100
                                   </span>
                                   {rec.projection_assumptions && (
-                                    <span className="small text-muted" style={{ maxWidth: '280px', fontSize: '0.72rem' }}>
+                                    <span className="small text-muted" style={{ maxWidth: '100%', fontSize: '0.72rem', overflowWrap: 'anywhere' }}>
                                       {rec.projection_status ? `[${rec.projection_status}] ` : ''}{rec.projection_assumptions}
                                     </span>
                                   )}
@@ -1451,9 +1453,10 @@ const DataQualityExplainability = () => {
                               <button
                                 type="button"
                                 className="btn btn-sm btn-outline-success fw-bold py-1 px-2 mt-1"
-                                onClick={() => handleResolveFix(rec, idx)}
+                                disabled={resolvingIndex === origIdx}
+                                onClick={() => handleResolveFix(rec, origIdx)}
                               >
-                                ✓ Resolve Problem
+                                {resolvingIndex === origIdx ? 'Resolving...' : '✓ Resolve Problem'}
                               </button>
                             </div>
                           </div>

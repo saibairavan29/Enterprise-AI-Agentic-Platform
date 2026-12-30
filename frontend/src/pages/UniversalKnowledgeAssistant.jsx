@@ -102,6 +102,12 @@ const renderFormattedText = (val) => {
   return blocks;
 };
 
+const getFileTypeLabel = (filename) => {
+  const parts = String(filename || '').split('.');
+  if (parts.length < 2) return 'FILE';
+  return parts.pop().toUpperCase().slice(0, 8);
+};
+
 export default function UniversalKnowledgeAssistant() {
   const [query, setQuery] = useState('');
   const [activeSessionId, setActiveSessionId] = useState(null);
@@ -114,12 +120,16 @@ export default function UniversalKnowledgeAssistant() {
   const [answerDepth, setAnswerDepth] = useState('direct');
   const [deleteModalSession, setDeleteModalSession] = useState(null);
 
-  // Per-conversation File Context state
+  // Per-conversation File Context state (Repository-backed selector)
   const [activeFileContext, setActiveFileContext] = useState(null);
-  const [editingFileContext, setEditingFileContext] = useState(false);
-  const [filePathInput, setFilePathInput] = useState('');
   const [fileContextError, setFileContextError] = useState('');
   const [fileContextLoading, setFileContextLoading] = useState(false);
+  const [repoType, setRepoType] = useState('personal');
+  const [repoDocs, setRepoDocs] = useState([]);
+  const [loadingRepoDocs, setLoadingRepoDocs] = useState(false);
+  const [repoDocsError, setRepoDocsError] = useState('');
+  const [docSearchQuery, setDocSearchQuery] = useState('');
+  const [showFileSelector, setShowFileSelector] = useState(true);
 
   const messagesEndRef = useRef(null);
   const activeSessionRef = useRef(null);
@@ -129,8 +139,42 @@ export default function UniversalKnowledgeAssistant() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const fetchRepoDocuments = async (sourceType) => {
+    setLoadingRepoDocs(true);
+    setRepoDocsError('');
+    try {
+      const res = await client.get('repository/documents/', {
+        params: { repository_type: sourceType },
+      });
+      const rawDocs = res.data;
+      const docs = Array.isArray(rawDocs)
+        ? rawDocs
+        : Array.isArray(rawDocs?.data)
+        ? rawDocs.data
+        : Array.isArray(rawDocs?.results)
+        ? rawDocs.results
+        : [];
+      const scopedDocs = docs.filter((doc) => {
+        const isPersonalDoc =
+          doc.repository_type === 'personal' ||
+          doc.metadata?.repository_type === 'personal' ||
+          doc.folder?.repository_type === 'personal' ||
+          (doc.logical_path && doc.logical_path.toLowerCase().startsWith('personal/'));
+        return sourceType === 'personal' ? isPersonalDoc : !isPersonalDoc;
+      });
+      setRepoDocs(scopedDocs);
+    } catch (err) {
+      console.error(`Failed to load ${sourceType} repository documents:`, err);
+      setRepoDocs([]);
+      setRepoDocsError(`Failed to load ${sourceType === 'personal' ? 'Personal' : 'Team'} Repository documents.`);
+    } finally {
+      setLoadingRepoDocs(false);
+    }
+  };
+
   useEffect(() => {
     fetchSessions();
+    fetchRepoDocuments('personal');
   }, []);
 
   useEffect(() => {
@@ -159,13 +203,17 @@ export default function UniversalKnowledgeAssistant() {
     setActiveTab('answer');
     setAnswerDepth('direct');
     setFileContextError('');
-    setEditingFileContext(false);
     try {
       const resp = await client.get(`knowledge-assistant/sessions/${sessionId}/`);
       if (requestSeqRef.current !== reqSeq || activeSessionRef.current !== sessionId) return;
       const sData = resp.data;
+      const loadedCtx = sData.active_file_context || null;
       setMessages(sData.messages || []);
-      setActiveFileContext(sData.active_file_context || null);
+      setActiveFileContext(loadedCtx);
+      if (loadedCtx?.repository_type && (loadedCtx.repository_type === 'personal' || loadedCtx.repository_type === 'team')) {
+        setRepoType(loadedCtx.repository_type);
+        fetchRepoDocuments(loadedCtx.repository_type);
+      }
       if (sData.messages && sData.messages.length > 0) {
         const lastAssistant = [...sData.messages].reverse().find(m => m.role === 'assistant');
         setActiveMessage(lastAssistant || null);
@@ -186,16 +234,31 @@ export default function UniversalKnowledgeAssistant() {
     setActiveTab('answer');
     setAnswerDepth('direct');
     setActiveFileContext(null);
-    setEditingFileContext(false);
-    setFilePathInput('');
     setFileContextError('');
     setQuery('');
   };
 
-  const handleSetFileContext = async (e) => {
-    if (e) e.preventDefault();
-    const pathVal = filePathInput.trim();
-    if (!pathVal || fileContextLoading) return;
+  const handleRepoTypeChange = async (newRepoType) => {
+    if (newRepoType === repoType) return;
+    setRepoType(newRepoType);
+    setDocSearchQuery('');
+    setFileContextError('');
+    // Do not silently retain files from a different repository when switching
+    if (activeFileContext && activeFileContext.repository_type && activeFileContext.repository_type !== newRepoType) {
+      await handleClearFileContext();
+    }
+    fetchRepoDocuments(newRepoType);
+  };
+
+  const handleSelectRepoDocument = async (docId) => {
+    if (!docId || fileContextLoading) return;
+    // Prevent duplicate selection of the already-active document
+    if (activeFileContext && String(activeFileContext.document_id) === String(docId)) {
+      return;
+    }
+    const chosenDoc = repoDocs.find((d) => String(d.id) === String(docId));
+    if (!chosenDoc) return;
+
     setFileContextLoading(true);
     setFileContextError('');
     try {
@@ -207,14 +270,13 @@ export default function UniversalKnowledgeAssistant() {
         setActiveSessionId(targetSessionId);
       }
       const resp = await client.post(`knowledge-assistant/sessions/${targetSessionId}/file-context/`, {
-        file_path: pathVal
+        document_id: chosenDoc.id,
+        file_path: chosenDoc.logical_path || chosenDoc.title,
       });
       setActiveFileContext(resp.data.active_file_context || null);
-      setEditingFileContext(false);
-      setFilePathInput('');
       fetchSessions();
     } catch (err) {
-      const msg = err.response?.data?.message || err.response?.data?.error || 'Could not resolve repository file path.';
+      const msg = err.response?.data?.message || err.response?.data?.error || 'Could not select repository document.';
       setFileContextError(msg);
     } finally {
       setFileContextLoading(false);
@@ -224,7 +286,6 @@ export default function UniversalKnowledgeAssistant() {
   const handleClearFileContext = async () => {
     if (!activeSessionId || fileContextLoading) {
       setActiveFileContext(null);
-      setEditingFileContext(false);
       setFileContextError('');
       return;
     }
@@ -235,7 +296,6 @@ export default function UniversalKnowledgeAssistant() {
         action: 'clear'
       });
       setActiveFileContext(null);
-      setEditingFileContext(false);
       fetchSessions();
     } catch (err) {
       setFileContextError('Failed to remove file context.');
@@ -364,10 +424,10 @@ export default function UniversalKnowledgeAssistant() {
   const activeSessionTitle = activeSessionObj ? activeSessionObj.title : 'New Conversation';
 
   return (
-    <div style={{ display: 'flex', width: '100%', height: 'calc(100vh - 180px)', minHeight: '650px', overflow: 'hidden', backgroundColor: '#f8fafc', fontFamily: 'Inter, system-ui, sans-serif' }}>
+    <div className="ka-shell">
       
       {/* LEFT SIDEBAR: ChatGPT-Style Conversations */}
-      <div style={{ width: '280px', height: '100%', flexShrink: 0, backgroundColor: '#0f172a', color: '#f8fafc', display: 'flex', flexDirection: 'column', borderRight: '1px solid #1e293b', overflow: 'hidden' }}>
+      <div className="ka-sidebar">
         
         {/* Sidebar Header + New Chat Button */}
         <div style={{ padding: '16px', borderBottom: '1px solid #1e293b', flexShrink: 0 }}>
@@ -466,11 +526,11 @@ export default function UniversalKnowledgeAssistant() {
       </div>
 
       {/* MAIN CONTENT AREA */}
-      <div style={{ flex: 1, minWidth: 0, height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div className="ka-main">
         
         {/* Header Bar */}
-        <div style={{ height: '64px', flexShrink: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fff', padding: '0 24px', borderBottom: '1px solid #e2e8f0', boxShadow: '0 1px 2px rgba(0,0,0,0.03)' }}>
-          <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <div className="ka-header">
+          <div style={{ minWidth: 0, flex: '1 1 200px' }}>
             <h2 style={{ margin: 0, fontSize: '17px', color: '#0f172a', fontWeight: '700', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {activeSessionTitle}
             </h2>
@@ -478,7 +538,7 @@ export default function UniversalKnowledgeAssistant() {
               Evidence-Grounded Adaptive Intelligence • Local Phi-3.5 Mini (3.8B Q4)
             </p>
           </div>
-          <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexShrink: 0 }}>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
             <span style={{ backgroundColor: '#e0f2fe', color: '#0369a1', padding: '6px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '600' }}>
               🤖 Active LLM: Phi-3.5 Mini (3.8B Q4)
             </span>
@@ -493,13 +553,13 @@ export default function UniversalKnowledgeAssistant() {
         </div>
 
         {/* MAIN WORKSPACE GRID: Conversation Stream + Grounded Console */}
-        <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: '1fr 380px', overflow: 'hidden' }}>
+        <div className="ka-workspace-grid">
           
           {/* Left Panel: Conversation Stream & Input */}
           <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, overflow: 'hidden', backgroundColor: '#fff', borderRight: '1px solid #e2e8f0' }}>
             
             {/* Messages Scroll Container */}
-            <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '24px' }}>
+            <div className="ka-messages-pane">
               {messages.length === 0 ? (
                 <div style={{ textAlign: 'center', color: '#94a3b8', marginTop: '100px' }}>
                   <div style={{ fontSize: '48px', marginBottom: '16px' }}>🔍</div>
@@ -517,16 +577,17 @@ export default function UniversalKnowledgeAssistant() {
                   );
                   return (
                   <div key={msg.id || idx} style={{ marginBottom: '20px', display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
-                    <div style={{
-                      maxWidth: '85%',
-                      backgroundColor: msg.role === 'user' ? '#2563eb' : '#f1f5f9',
-                      color: msg.role === 'user' ? '#fff' : '#0f172a',
-                      padding: '14px 18px',
-                      borderRadius: '12px',
-                      boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
-                      cursor: msg.role === 'assistant' ? 'pointer' : 'default',
-                      border: isSelected ? '2px solid #3b82f6' : '1px solid transparent'
-                    }}
+                    <div
+                      className="ka-msg-bubble"
+                      style={{
+                        backgroundColor: msg.role === 'user' ? '#2563eb' : '#f1f5f9',
+                        color: msg.role === 'user' ? '#fff' : '#0f172a',
+                        padding: '12px 14px',
+                        borderRadius: '12px',
+                        boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
+                        cursor: msg.role === 'assistant' ? 'pointer' : 'default',
+                        border: isSelected ? '2px solid #3b82f6' : '1px solid transparent'
+                      }}
                     onClick={() => msg.role === 'assistant' && setActiveMessage(msg)}
                     >
                       <div style={{ fontWeight: '600', fontSize: '11px', marginBottom: '4px', opacity: 0.8, textTransform: 'uppercase' }}>
@@ -555,56 +616,211 @@ export default function UniversalKnowledgeAssistant() {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Persistent Chat File Context Bar + Input Bar */}
-            <div style={{ flexShrink: 0, padding: '12px 24px 16px 24px', backgroundColor: '#fff', borderTop: '1px solid #e2e8f0' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px', padding: '8px 12px', borderRadius: '8px', backgroundColor: activeFileContext ? '#eff6ff' : '#f8fafc', border: `1px solid ${activeFileContext ? '#bfdbfe' : '#e2e8f0'}`, fontSize: '12px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flex: 1 }}>
-                  <span style={{ fontWeight: '600', color: activeFileContext ? '#1d4ed8' : '#64748b', whiteSpace: 'nowrap' }}>
-                    {activeFileContext ? '📄 File context:' : '📄 File context:'}
-                  </span>
-                  <span style={{ color: activeFileContext ? '#0f172a' : '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {activeFileContext ? activeFileContext.display_path : 'None (paste a repository path or ask across authorized files)'}
-                  </span>
-                </div>
-                <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
+            {/* Persistent Repository File Context Selector + Input Bar */}
+            <div style={{ flexShrink: 0, padding: '10px 14px 14px 14px', backgroundColor: '#fff', borderTop: '1px solid #e2e8f0' }}>
+              <div
+                className="rounded-3 border mb-2"
+                style={{
+                  backgroundColor: activeFileContext ? '#f0fdf4' : '#f8fafc',
+                  borderColor: activeFileContext ? '#bbf7d0' : '#e2e8f0',
+                  padding: '8px 12px',
+                }}
+              >
+                {/* Compact Header Row */}
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <div className="d-flex align-items-center gap-2" style={{ minWidth: 0 }}>
+                    <span className="fw-semibold small" style={{ color: '#198754', whiteSpace: 'nowrap' }}>
+                      📂 Repository File Context
+                    </span>
+                    {!showFileSelector && activeFileContext && (
+                      <span
+                        className="small text-dark text-truncate"
+                        style={{ maxWidth: '280px' }}
+                        title={activeFileContext.display_path}
+                      >
+                        — {activeFileContext.title}
+                      </span>
+                    )}
+                  </div>
                   <button
                     type="button"
-                    onClick={() => { setEditingFileContext(!editingFileContext); setFileContextError(''); }}
-                    style={{ backgroundColor: '#fff', color: '#2563eb', border: '1px solid #bfdbfe', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: '600', cursor: 'pointer' }}
+                    className="btn btn-sm py-0 px-2 fw-semibold"
+                    onClick={() => setShowFileSelector((prev) => !prev)}
+                    style={{
+                      backgroundColor: '#fff',
+                      color: '#198754',
+                      border: '1px solid #bbf7d0',
+                      fontSize: '11px',
+                    }}
                   >
-                    {activeFileContext ? 'Change' : 'Select File'}
+                    {showFileSelector ? 'Hide Selector' : 'Select File'}
                   </button>
-                  {activeFileContext && (
+                </div>
+
+                {/* Integrated Repository & Document Dropdown */}
+                {showFileSelector && (
+                  <div className="row g-2 align-items-end mt-1">
+                    <div className="col-12 col-md-4" style={{ minWidth: 0 }}>
+                      <label className="form-label mb-1 fw-semibold text-secondary" style={{ fontSize: '11px' }}>
+                        Source Repository
+                      </label>
+                      <div className="nav nav-pills nav-fill bg-white p-1 rounded border" style={{ borderColor: '#cbd5e1' }}>
+                        <button
+                          type="button"
+                          className={`nav-link py-1 px-2 fw-semibold ${repoType === 'personal' ? 'active text-white' : 'text-secondary'}`}
+                          style={{
+                            fontSize: '11px',
+                            backgroundColor: repoType === 'personal' ? '#198754' : 'transparent',
+                          }}
+                          onClick={() => handleRepoTypeChange('personal')}
+                          disabled={fileContextLoading}
+                        >
+                          👤 Personal Repo
+                        </button>
+                        <button
+                          type="button"
+                          className={`nav-link py-1 px-2 fw-semibold ${repoType === 'team' ? 'active text-white' : 'text-secondary'}`}
+                          style={{
+                            fontSize: '11px',
+                            backgroundColor: repoType === 'team' ? '#198754' : 'transparent',
+                          }}
+                          onClick={() => handleRepoTypeChange('team')}
+                          disabled={fileContextLoading}
+                        >
+                          👥 Team Repo
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="col-12 col-md-8" style={{ minWidth: 0 }}>
+                      <label className="form-label mb-1 fw-semibold text-secondary" style={{ fontSize: '11px' }}>
+                        Select Document ({repoType === 'personal' ? 'Personal Repository' : 'Team Repository'})
+                      </label>
+                      <div className="d-flex flex-column flex-sm-row gap-2" style={{ minWidth: 0 }}>
+                        <input
+                          type="search"
+                          className="form-control form-control-sm"
+                          placeholder="Search filename..."
+                          value={docSearchQuery}
+                          onChange={(e) => setDocSearchQuery(e.target.value)}
+                          style={{ flex: '0 1 170px', minWidth: 0, fontSize: '12px' }}
+                          aria-label="Filter repository documents by filename"
+                        />
+                        {loadingRepoDocs ? (
+                          <div
+                            className="form-control form-control-sm text-muted d-flex align-items-center"
+                            style={{ flex: 1, minWidth: 0, fontSize: '12px' }}
+                          >
+                            Loading {repoType === 'personal' ? 'Personal' : 'Team'} documents...
+                          </div>
+                        ) : repoDocsError ? (
+                          <div className="d-flex align-items-center gap-2 flex-grow-1" style={{ minWidth: 0 }}>
+                            <span className="text-danger small text-truncate" style={{ minWidth: 0 }}>{repoDocsError}</span>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-success py-0 px-2 flex-shrink-0"
+                              style={{ fontSize: '11px' }}
+                              onClick={() => fetchRepoDocuments(repoType)}
+                            >
+                              Retry
+                            </button>
+                          </div>
+                        ) : (() => {
+                          const q = docSearchQuery.trim().toLowerCase();
+                          const filteredDocs = q
+                            ? repoDocs.filter(
+                                (d) =>
+                                  (d.title || '').toLowerCase().includes(q) ||
+                                  (d.logical_path || '').toLowerCase().includes(q)
+                              )
+                            : repoDocs;
+                          const selectedId =
+                            activeFileContext && activeFileContext.repository_type === repoType
+                              ? String(activeFileContext.document_id || '')
+                              : '';
+
+                          return (
+                            <select
+                              className="form-select form-select-sm text-dark"
+                              value={selectedId}
+                              onChange={(e) => handleSelectRepoDocument(e.target.value)}
+                              disabled={fileContextLoading || filteredDocs.length === 0}
+                              style={{ flex: 1, minWidth: 0, maxWidth: '100%', fontSize: '12px' }}
+                              aria-label="Select repository document"
+                            >
+                              {filteredDocs.length === 0 ? (
+                                <option value="">
+                                  {repoDocs.length === 0
+                                    ? `No documents found in ${repoType === 'personal' ? 'Personal' : 'Team'} Repository`
+                                    : `No matching documents for "${docSearchQuery.trim()}"`}
+                                </option>
+                              ) : (
+                                <>
+                                  <option value="">
+                                    -- Choose a document ({filteredDocs.length} available) --
+                                  </option>
+                                  {filteredDocs.map((doc) => {
+                                    const ext = getFileTypeLabel(doc.title);
+                                    return (
+                                      <option key={doc.id} value={String(doc.id)} title={doc.logical_path || doc.title}>
+                                        [{ext}] {doc.title}
+                                      </option>
+                                    );
+                                  })}
+                                </>
+                              )}
+                            </select>
+                          );
+                        })()}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Selected Document Display Below Dropdown */}
+                {activeFileContext && (
+                  <div
+                    className="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2 pt-2"
+                    style={{ borderTop: '1px solid #bbf7d0' }}
+                  >
+                    <div className="d-flex flex-wrap align-items-center gap-2" style={{ minWidth: 0, flex: '1 1 200px' }}>
+                      <span
+                        className="badge fw-semibold flex-shrink-0"
+                        style={{ backgroundColor: '#198754', color: '#fff', fontSize: '10px' }}
+                      >
+                        {activeFileContext.repository_type === 'personal' ? 'Personal Repo' : 'Team Repo'}
+                      </span>
+                      <span
+                        className="badge bg-white border text-success fw-bold flex-shrink-0"
+                        style={{ borderColor: '#bbf7d0', fontSize: '10px' }}
+                      >
+                        {getFileTypeLabel(activeFileContext.title)}
+                      </span>
+                      <span
+                        className="small fw-semibold text-dark"
+                        style={{ minWidth: 0, overflowWrap: 'anywhere' }}
+                        title={activeFileContext.display_path}
+                      >
+                        {activeFileContext.display_path || activeFileContext.title}
+                      </span>
+                    </div>
                     <button
                       type="button"
                       onClick={handleClearFileContext}
                       disabled={fileContextLoading}
-                      style={{ backgroundColor: '#fff', color: '#dc2626', border: '1px solid #fecaca', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: '600', cursor: 'pointer' }}
+                      className="btn btn-sm py-0 px-2 fw-semibold flex-shrink-0"
+                      style={{
+                        backgroundColor: '#fff',
+                        color: '#dc2626',
+                        border: '1px solid #fecaca',
+                        fontSize: '11px',
+                      }}
                     >
-                      Remove
+                      {fileContextLoading ? 'Updating...' : 'Remove'}
                     </button>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
-
-              {editingFileContext && (
-                <form onSubmit={handleSetFileContext} style={{ display: 'flex', gap: '8px', marginBottom: '10px' }}>
-                  <input
-                    type="text"
-                    placeholder="Enter repository path (e.g. Team/Team/enterprise_ai_test_datasets/04_Sales_Transactions_250.xlsx)"
-                    value={filePathInput}
-                    onChange={(e) => setFilePathInput(e.target.value)}
-                    style={{ flex: 1, padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '12px', outline: 'none' }}
-                  />
-                  <button
-                    type="submit"
-                    disabled={fileContextLoading}
-                    style={{ backgroundColor: '#0f172a', color: '#fff', border: 'none', padding: '8px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: '600', cursor: 'pointer' }}
-                  >
-                    {fileContextLoading ? 'Validating...' : 'Set File'}
-                  </button>
-                </form>
-              )}
 
               {fileContextError && (
                 <div style={{ marginBottom: '8px', fontSize: '12px', color: '#dc2626', backgroundColor: '#fef2f2', border: '1px solid #fecaca', padding: '6px 10px', borderRadius: '6px' }}>
@@ -615,15 +831,16 @@ export default function UniversalKnowledgeAssistant() {
               <form onSubmit={handleSendQuery} style={{ display: 'flex', gap: '12px' }}>
                 <input
                   type="text"
-                  placeholder={activeFileContext ? `Ask a question about ${activeFileContext.title}...` : 'Ask an enterprise question or paste a repository file path...'}
+                  placeholder={activeFileContext ? `Ask a question about ${activeFileContext.title}...` : 'Ask an enterprise question across authorized files...'}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  style={{ flex: 1, padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px', outline: 'none' }}
+                  style={{ flex: 1, minWidth: 0, padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px', outline: 'none' }}
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  style={{ backgroundColor: '#2563eb', color: '#fff', border: 'none', padding: '12px 22px', borderRadius: '8px', fontWeight: '600', fontSize: '14px', cursor: 'pointer' }}
+                  className="flex-shrink-0"
+                  style={{ backgroundColor: '#198754', color: '#fff', border: 'none', padding: '12px 22px', borderRadius: '8px', fontWeight: '600', fontSize: '14px', cursor: 'pointer' }}
                 >
                   {loading ? 'Thinking...' : 'Send'}
                 </button>
@@ -817,7 +1034,7 @@ export default function UniversalKnowledgeAssistant() {
       {/* DELETE CONFIRMATION MODAL */}
       {deleteModalSession && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
-          <div style={{ backgroundColor: '#fff', borderRadius: '12px', width: '420px', padding: '24px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
+          <div className="ka-modal-card">
             <h3 style={{ margin: '0 0 12px 0', color: '#0f172a', fontSize: '16px' }}>
               Delete Conversation?
             </h3>

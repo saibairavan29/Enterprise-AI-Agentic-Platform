@@ -699,16 +699,16 @@ const EmployeeDirectory = () => {
                 );
               })}
 
-              <div className="col-12 col-md-3 d-flex gap-2 justify-content-end flex-wrap ms-auto">
-                <button className="btn btn-outline-secondary px-3" onClick={fetchEmployees} disabled={loading} title="Refresh Directory">
+              <div className="col-12 col-md-4 d-flex gap-2 justify-content-start justify-content-md-end flex-wrap ms-md-auto">
+                <button className="btn btn-outline-secondary px-3 flex-grow-1 flex-sm-grow-0" onClick={fetchEmployees} disabled={loading} title="Refresh Directory">
                   Refresh
                 </button>
                 {user?.role === 'admin' && (
                   <>
-                    <button className="btn btn-outline-primary fw-bold px-3 text-nowrap d-flex align-items-center gap-1" onClick={() => setShowStackAddModal(true)} title="Bulk import records from Local File, Team Repo, or Personal Repo">
+                    <button className="btn btn-outline-primary fw-bold px-3 text-nowrap d-flex align-items-center justify-content-center gap-1 flex-grow-1 flex-sm-grow-0" onClick={() => setShowStackAddModal(true)} title="Bulk import records from Local File, Team Repo, or Personal Repo">
                       <span>📥</span> Stack Add
                     </button>
-                    <button className="btn btn-premium-primary text-white fw-semibold px-3 text-nowrap" onClick={handleOpenAddModal}>
+                    <button className="btn btn-premium-primary text-white fw-semibold px-3 text-nowrap flex-grow-1 flex-sm-grow-0" onClick={handleOpenAddModal}>
                       + Add
                     </button>
                   </>
@@ -747,7 +747,7 @@ const EmployeeDirectory = () => {
 
             {/* Table list */}
             <div className="table-responsive rounded border mb-3">
-              <table className="table table-hover align-middle mb-0">
+              <table className="table table-hover align-middle mb-0" style={{ minWidth: '720px' }}>
                 <thead className="table-light">
                   <tr className="small text-secondary">
                     <th style={{ width: '40px' }} className="text-center">

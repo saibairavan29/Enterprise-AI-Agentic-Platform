@@ -165,3 +165,12 @@ cd backend
 - Zero external LLM or monitoring APIs; all inference executes locally.
 - JWT authentication with `401` handling for deleted/invalid users and concurrent refresh mutex in `frontend/src/api/client.js`.
 - Personal repository documents, reports, exports, and recommendations are isolated per owner; Team repository assets are shared among authenticated users.
+
+---
+
+## Recent Development Update — 30 December 2026
+
+- **EDQI Recommendation Resolution Persistence:** Added authenticated backend persistence (`POST /api/v1/edqi/explanations/<uuid:pk>/resolve-recommendation/`) in `ExplainabilityReport.processing_trace`, resolved Team Repository UUID lookup in `explainability_repository.py`, and clearly separated **Persisted Assessed Score** from **Projected Score After Fixes** without altering uploaded source data or deterministic EDQI scoring.
+- **Enterprise Repository Previews & Card Layout:** Added JSON and DOCX file preview support in `backend/repository/views.py` and `Dashboard.jsx`, and fixed the Repository document inspector card so `Open Viewer` stays inside the card across all viewports.
+- **Knowledge Assistant Repository Selector:** Replaced manual file-path entry in `UniversalKnowledgeAssistant.jsx` with an integrated Personal/Team Repository selector, filename search, and document dropdown using existing session file-context and RAG APIs.
+- **Frontend Responsiveness Audit & Validation:** Refined `AppNavbar.jsx`, global CSS, tables, and mobile layouts; validated across desktop, zoom (`80%`–`500%`), and mobile (`320px`–`480px`, iPhone 16 `393 × 852`) via Edge CDP, with `vite build` (`0` errors), `oxlint` (`0` errors), and `114/114` EDQI backend tests passing.

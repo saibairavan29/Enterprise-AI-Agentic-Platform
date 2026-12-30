@@ -281,6 +281,23 @@ def _build_detail_payload(report):
             report_dict["shap_status"] = "NOT_APPLICABLE"
         if not report_dict.get("explainer_name"):
             report_dict["explainer_name"] = report.explainer_name or "Not Applicable (Deterministic EDQI)"
+        resolved_recs = list(trace_data.get("resolved_recommendations") or [])
+        report_dict["resolved_recommendations"] = resolved_recs
+        assessed_val = report_dict.get("overall_score")
+        if assessed_val is not None and resolved_recs:
+            recs_list = report_dict.get("recommendations") or []
+            delta_sum = 0.0
+            for r_idx in resolved_recs:
+                if isinstance(r_idx, int) and 0 <= r_idx < len(recs_list):
+                    item = recs_list[r_idx]
+                    raw_imp = item.get("overall_score_impact", item.get("expected_improvement", 0.0))
+                    try:
+                        delta_sum += float(raw_imp or 0.0)
+                    except (TypeError, ValueError):
+                        pass
+            report_dict["projected_score_after_fixes"] = round(min(100.0, float(assessed_val) + delta_sum), 2)
+        else:
+            report_dict["projected_score_after_fixes"] = None
         return report_dict
 
     prediction = report.prediction
@@ -570,6 +587,124 @@ class ExplanationExportView(APIView):
         response = HttpResponse(csv_content, content_type="text/csv; charset=utf-8")
         response["Content-Disposition"] = f'attachment; filename="edqi_report_{report.report_id}.csv"'
         return response
+
+
+class ExplanationResolveRecommendationView(APIView):
+    """
+    POST /api/v1/edqi/explanations/<uuid:pk>/resolve-recommendation/
+    Persists recommendation resolution tracking on ExplainabilityReport.processing_trace
+    without modifying the authoritative assessed EDQI score or original dataset.
+    """
+    def post(self, request, pk):
+        from django.db import transaction
+        from django.utils import timezone
+
+        start = time.time()
+        report = report_repo.get_report_by_id(pk)
+        if not report:
+            report = report_repo.get_report_by_prediction(pk)
+        if not report or not _user_can_access_report(request.user, report):
+            return Response({"error": "Explanation Report not found"}, status=status.HTTP_404_NOT_FOUND)
+
+        raw_idx = request.data.get("recommendation_index")
+        if raw_idx is None:
+            raw_idx = request.data.get("index")
+        if isinstance(raw_idx, bool) or raw_idx is None:
+            return Response({"error": "recommendation_index is required"}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            rec_idx = int(raw_idx)
+        except (TypeError, ValueError):
+            return Response({"error": "recommendation_index must be an integer"}, status=status.HTTP_400_BAD_REQUEST)
+
+        recs = report.recommendations if isinstance(report.recommendations, list) else []
+        if rec_idx < 0 or rec_idx >= len(recs):
+            return Response(
+                {"error": f"recommendation_index {rec_idx} out of range (0..{max(0, len(recs) - 1)})"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        with transaction.atomic():
+            trace = dict(report.processing_trace or {})
+            resolved_list = [int(i) for i in (trace.get("resolved_recommendations") or []) if isinstance(i, int)]
+            already_resolved = rec_idx in resolved_list
+            if not already_resolved:
+                resolved_list.append(rec_idx)
+                audit_list = list(trace.get("resolution_audit") or [])
+                audit_list.append({
+                    "recommendation_index": rec_idx,
+                    "resolved_by": request.user.id if request.user and request.user.is_authenticated else None,
+                    "resolved_at": timezone.now().isoformat(),
+                })
+                trace["resolution_audit"] = audit_list
+            trace["resolved_recommendations"] = resolved_list
+            report.processing_trace = trace
+            report.save(update_fields=["processing_trace"])
+
+            assessed_score = trace.get("overall_score")
+            delta_sum = 0.0
+            for r_i in resolved_list:
+                if 0 <= r_i < len(recs):
+                    item = recs[r_i]
+                    raw_imp = item.get("overall_score_impact", item.get("expected_improvement", 0.0))
+                    try:
+                        delta_sum += float(raw_imp or 0.0)
+                    except (TypeError, ValueError):
+                        pass
+            projected_score = (
+                round(min(100.0, float(assessed_score) + delta_sum), 2)
+                if assessed_score is not None
+                else None
+            )
+
+            # Update matching RecommendationHistory only when a verifiable match exists
+            rec_item = recs[rec_idx]
+            rec_text = str(rec_item.get("recommendation") or "")
+            rec_cat = str(rec_item.get("category") or rec_item.get("affected_dimension") or "")
+            matching_hist = RecommendationHistory.objects.filter(
+                report=report,
+                recommendation=rec_text,
+            )
+            if rec_cat:
+                matching_hist = matching_hist.filter(category=rec_cat)
+            if matching_hist.count() == 1:
+                hist_obj = matching_hist.first()
+                hist_obj.status = "IMPLEMENTED"
+                hist_obj.recommendation_accepted = True
+                hist_obj.recommendation_applied = True
+                hist_obj.execution_timestamp = timezone.now()
+                if assessed_score is not None:
+                    hist_obj.before_score = float(assessed_score)
+                    hist_obj.after_score = float(projected_score)
+                    hist_obj.actual_improvement = round(float(projected_score) - float(assessed_score), 4)
+                hist_obj.save(update_fields=[
+                    "status",
+                    "recommendation_accepted",
+                    "recommendation_applied",
+                    "execution_timestamp",
+                    "before_score",
+                    "after_score",
+                    "actual_improvement",
+                ])
+
+        # Invalidate detail cache so subsequent GET returns persisted resolution state
+        try:
+            svc = _get_service()
+            if hasattr(svc, "cache") and hasattr(svc.cache, "cache"):
+                svc.cache.cache.pop(str(report.prediction_id), None)
+        except Exception:
+            pass
+
+        duration = (time.time() - start) * 1000.0
+        ExplainabilityLogger.api_request("POST", f"/api/v1/edqi/explanations/{pk}/resolve-recommendation/", duration)
+        return Response({
+            "report_id": str(report.report_id),
+            "recommendation_index": rec_idx,
+            "resolved_recommendations": resolved_list,
+            "assessed_score": float(assessed_score) if assessed_score is not None else None,
+            "projected_score_after_fixes": projected_score,
+            "already_resolved": already_resolved,
+            "status": "IMPLEMENTED",
+        }, status=status.HTTP_200_OK)
 
 
 class RecommendationHistoryView(APIView):

@@ -1,8 +1,8 @@
 # Project Progress Report — Enterprise AI Decision Intelligence Platform (EDIP / EDQI)
 
-**Last Verified State:** 29 December 2026 (`2026-12-29`)  
+**Last Verified State:** 30 December 2026 (`2026-12-30`)  
 **Repository:** `Enterprise-AI-Agentic-Platform`  
-**Primary Focus of Latest Cycle:** Enterprise Data Quality Intelligence (EDQI) — Universal ML Routing, P0/P1/P2 Stabilization, Scorecard UI Simplification, SHAP Visualization, and Repository Hygiene.
+**Primary Focus of Latest Cycle:** EDQI Recommendation Resolution Persistence, Team Repository UUID Lookup Fix, Repository JSON/DOCX Previews, Complete Frontend Responsiveness Audit & Edge CDP Validation, Document Card Fix, and Knowledge Assistant Repository File Selector.
 
 ---
 
@@ -229,3 +229,59 @@ Executed against the live Django server (`http://127.0.0.1:8000/api/v1/edqi/asse
 - **Phase 5 (EKCD) & Hybrid KG (24 Dec):** `ekcd/graph_service.py` implementing shared Team Graph + per-user isolated Personal Graph in `NetworkX MultiDiGraph`.
 - **Phase 6 (Knowledge Assistant, 20–28 Dec):** NLU cue normalization, deterministic `structured_analytics.py`, Indian Rupee (`₹`) / lakh / crore formatting, numerical/currency/FY validation, 4-section summary normalization, `authentication` `401` deleted-user refresh fix, `client.js` concurrent refresh mutex, Grounded Response Console Markdown rendering, and `run_project.py` single-command launcher.
 - **Phases 7–8:** `policy_simulator` (RandomForest + TreeSHAP workforce impact simulation) and Celery/Redis/IMAP async ingestion (`ingestion/tasks.py`).
+
+---
+
+## 16. Development Update — 30 December 2026
+
+### 1. EDQI — Resolve Problem Persistence
+- **Root Cause:** Previously, clicking **Resolve Problem** in `DataQualityExplainability.jsx` updated only local React component state, so refreshing the page or reopening a report reverted the score and recommendation state.
+- **Backend Endpoint & Persistence:** Implemented `POST /api/v1/edqi/explanations/<uuid:pk>/resolve-recommendation/` (`ResolveRecommendationView` in `backend/edqi/explainability/views.py`, routed in `backend/edqi/explainability/urls.py`).
+  - Enforces report ownership and Team/Personal repository authorization via `_user_can_access_report()` (returning `404` for unauthorized or non-existent reports).
+  - Validates the recommendation identifier/index against the report's actual recommendations.
+  - Persists resolved recommendation indices and resolution audit metadata inside `ExplainabilityReport.processing_trace["resolved_recommendations"]` while preserving existing `processing_trace` data.
+  - Updates matching `RecommendationHistory` records where verifiable and ensures repeated resolution requests are idempotent.
+  - Updated `ExplanationDetailView` (`GET /api/v1/edqi/explanations/<uuid:pk>/`) to return resolved recommendation indices so resolved state restores cleanly on refresh or report reopening.
+- **Score Separation & Data Integrity:** `DataQualityExplainability.jsx` distinctly displays the **Persisted Assessed Score** separately from the **Projected Score After Fixes**. Resolving a recommendation does **not** modify the original uploaded file, `KnowledgeDocument` / `KnowledgeRecord`, or the authoritative deterministic EDQI score.
+
+### 2. Team Repository Resolution Bug (`Dirty_Sales_Enterprise.xlsx`)
+- **Investigation:** Reproduced `"Failed to persist recommendation resolution."` on Team Repository report `17264029-2379-432a-a7f5-4f1ad239c69b` (`Dirty_Sales_Enterprise.xlsx`, score `98.8/100`).
+- **Root Causes:**
+  1. A stale Django process running with `--noreload` was serving older code without the new route.
+  2. `ExplainabilityRepository.get_report_by_prediction()` in `backend/edqi/explainability/repositories/explainability_repository.py` had a UUID-vs-integer foreign-key lookup mismatch when resolving report UUID vs prediction UUID paths.
+- **Fix & Verification:** Updated `get_report_by_prediction()` to handle both UUID and integer lookup paths properly, restarted the server cleanly, and verified HTTP `200` responses for both report UUID and prediction UUID lookups.
+
+### 3. EDQI & Conflict Management Verification (30 December 2026)
+- **Recommendation Resolution & Conflict Management Tests:** `36/36` passed (`backend/edqi/tests/test_resolve_recommendation.py` and Conflict Management coverage).
+- **Complete EDQI Test Suite (`manage.py test edqi --verbosity=1 --noinput`):** **114/114 passed**, `0` failed, `0` skipped (`102.105s`).
+- **Django System Check (`manage.py check`):** **0 issues** (`0 silenced`).
+- **Distinction Preserved:** EDQI recommendation resolution tracks remediation acknowledgment and projected score improvement without altering uploaded source data, whereas Conflict Management (`ConflictConsole.jsx`) handles entity/record conflict resolution independently.
+
+### 4. Enterprise Repository — JSON & DOCX Preview Support
+- **JSON Preview:** Identified missing `.json` preview handling in `KnowledgeDocumentViewSet.view_file()` (`backend/repository/views.py`) and `Dashboard.jsx`. Added safe JSON parsing/formatting (`file_type: "json"`), malformed/large-file guards, and a scrollable JSON viewer in `Dashboard.jsx`; verified `11_Enterprise_Project_Registry.json` opens cleanly while preserving existing ingestion/parsing.
+- **DOCX Preview:** Investigated `Ecommerce_Client_Project_Proposal_30_Pages.docx` (successfully ingested and stored, previously returning `file_type: "unsupported"` in Repository preview) and subsequently added `.docx` paragraph and table extraction in `backend/repository/views.py` (`python-docx`, with preview size limits) plus `file_type === 'docx'` rendering in `Dashboard.jsx`.
+
+### 5. Navbar & Complete Frontend Responsiveness Audit
+- **Navbar (`frontend/src/components/AppNavbar.jsx` & `frontend/src/index.css`):** Refined with EDIP green-and-white styling, consistent typography and icons, balanced link spacing, compact desktop breakpoint (`< 1200px` / zoom-safe) to prevent `Policy Simulator` / `ADMIN` badge / username overlap at `100%`–`150%` zoom, and an accessible mobile drawer.
+- **Frontend-Wide Audit & Fixes:** Audited all 9 views (`Dashboard`, `Admin Dashboard`, `Enterprise Data Repository`, `Employee Directory`, `Data Quality Report`, `Conflict Management`, `Knowledge Assistant`, `Policy Simulator`, `Login`) and refined:
+  - Global CSS containers (`index.css`), modal sizing, long-text wrapping, buttons, badges, and `.table-responsive` horizontal scroll behavior (`min-width` + `white-space: nowrap` for table action buttons).
+  - `UniversalKnowledgeAssistant.jsx` sidebar/workspace layout and `.ka-messages-pane` / `.ka-msg-bubble` mobile spacing.
+  - `PolicyImpactSimulator.jsx` search and action controls, `DataQualityExplainability.jsx` recommendation cards, and `EmployeeDirectory.jsx` filter/action toolbar.
+
+### 6. Browser-Based Responsive Validation & Targeted Mobile Fixes
+- **Edge Headless CDP Validation:** Tested viewports `100px` through `3840px`, zoom equivalents `80%` through `500%`, iPhone 16 (`393 × 852`), `375 × 812`, and `430 × 932`.
+- **iPhone 16 (`393 × 852`) Follow-Up Defects Identified & Fixed:**
+  - `ConflictConsole.jsx`: Fixed `Similarity Evidence Breakdown` header/badge wrapping (`minWidth: 0`, `flex-wrap`, `text-wrap`) and `Scan for Similarities` mid-word splitting (`flex-wrap gap-3`, `flex-shrink-0 text-nowrap`).
+  - `EmployeeDirectory.jsx` & `Dashboard.jsx`: Fixed cramped table action buttons via responsive `.table-responsive` table `minWidth` (`720px` / `640px`) and stacked mobile toolbars.
+  - `Dashboard.jsx` Repository Document Card: Fixed `Open Viewer` button extending outside the card boundary on long filenames (e.g., `Dirty_Sales_Enterprise.xlsx`, `Ecommerce_Client_Project_Proposal_30_Pages.docx`) using `flex-wrap`, `minWidth: 0`, `overflowWrap: 'anywhere'` on title and path badge, and `flex-shrink-0 text-nowrap` on `Open Viewer`; verified across `1920px` down to `320px` and `100%`–`200%` zoom (`hOverflow: false`, `btnInsideCard: true`).
+- **Limitations:** Automated CDP checks verify DOM geometry, overflow, and captured screenshots; live real-device touch/keyboard ergonomics on physical iOS Safari remain outside headless Edge coverage.
+
+### 7. Knowledge Assistant — Repository-Backed File Selector
+- Replaced the manual File Context path-entry input in `UniversalKnowledgeAssistant.jsx` with a compact, EDIP green-and-white **Repository File Context** selector modeled on EDQI's storage/document dropdown:
+  - Supports **Personal Repo** and **Team Repo** switching (`GET /api/v1/repository/documents/?repository_type=...`), filename search, `[TYPE] filename` dropdown display, and loading/empty/error states.
+  - Persists single-file session context via existing `POST /api/v1/knowledge-assistant/sessions/<id>/file-context/` (`document_id` + `file_path`), clears cross-repository context on repo switch, prevents duplicate selection, and preserves RAG retrieval and chat layout.
+
+### 8. Latest Frontend Validation (30 December 2026)
+- **Production Build (`cd frontend; npm.cmd run build`):** Passed (`vite build` in `899ms`).
+- **Linter (`cd frontend; npm.cmd run lint`):** Passed with `oxlint` (`0` errors, `43` pre-existing warnings in existing files).
+- **Backend Scope:** Zero backend files were modified during the frontend responsiveness, document card, and Knowledge Assistant selector tasks.

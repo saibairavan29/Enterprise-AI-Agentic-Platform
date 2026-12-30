@@ -26,16 +26,24 @@ class ExplainabilityRepository:
 
     def get_report_by_prediction(self, prediction_id) -> ExplainabilityReport:
         """
-        Retrieves the report associated with a PredictionHistory record with prefetched provenance.
+        Retrieves the report associated with a PredictionHistory record (by UUID
+        prediction_id or integer PK) with prefetched provenance.
         """
-        return (
-            ExplainabilityReport.objects.select_related(
-                "prediction__knowledge_record__knowledge_document__source_document",
-                "prediction__knowledge_record__knowledge_document__folder",
-            )
-            .filter(prediction_id=prediction_id)
-            .first()
+        import uuid as _uuid
+        qs = ExplainabilityReport.objects.select_related(
+            "prediction__knowledge_record__knowledge_document__source_document",
+            "prediction__knowledge_record__knowledge_document__folder",
         )
+        if isinstance(prediction_id, int) and not isinstance(prediction_id, bool):
+            return qs.filter(prediction_id=prediction_id).first()
+        s_val = str(prediction_id).strip()
+        if s_val.isdigit():
+            return qs.filter(prediction_id=int(s_val)).first()
+        try:
+            u_val = _uuid.UUID(s_val)
+            return qs.filter(prediction__prediction_id=u_val).first()
+        except (ValueError, TypeError):
+            return None
 
     def list_reports(self, page: int = 1, page_size: int = 25, user=None) -> dict:
         """

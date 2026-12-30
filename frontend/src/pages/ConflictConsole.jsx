@@ -433,9 +433,9 @@ const ConflictConsole = () => {
     return (
       <div className="card border-primary bg-primary bg-opacity-10 mb-3 text-dark">
         <div className="card-body p-3">
-          <div className="d-flex justify-content-between align-items-center mb-2">
-            <h6 className="card-title fw-bold text-primary-emphasis mb-0">Similarity Evidence Breakdown</h6>
-            <span className="badge bg-primary font-monospace" style={{ fontSize: '0.7rem' }}>
+          <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h6 className="card-title fw-bold text-primary-emphasis mb-0" style={{ minWidth: 0 }}>Similarity Evidence Breakdown</h6>
+            <span className="badge bg-primary font-monospace text-wrap text-start" style={{ fontSize: '0.72rem' }}>
               Similarity: {similarityPct} | Scope: {matchScope}
             </span>
           </div>
@@ -519,13 +519,13 @@ const ConflictConsole = () => {
 
   return (
     <div className="container-fluid p-0 bg-light text-dark">
-      <div className="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary">
-        <div>
+      <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 pb-3 border-bottom border-secondary">
+        <div style={{ minWidth: 0 }}>
           <h3 className="fw-bold text-success mb-1">Check Data Similarity</h3>
           <p className="text-secondary small mb-0">Review and compare similarities between newly uploaded files and database records.</p>
         </div>
         <button 
-          className="btn btn-success py-2 px-4 fw-bold font-monospace"
+          className="btn btn-success py-2 px-4 fw-bold font-monospace flex-shrink-0 text-nowrap"
           onClick={triggerDetection}
           disabled={actionProcessing}
         >

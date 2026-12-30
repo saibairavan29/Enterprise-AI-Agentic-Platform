@@ -10,6 +10,7 @@ from edqi.explainability.views import (
     ExplainabilityCacheStatsView,
     AssessDatasetQualityView,
     ExplanationExportView,
+    ExplanationResolveRecommendationView,
     ExploratoryShadowAssessView,
 )
 
@@ -21,6 +22,7 @@ urlpatterns = [
     path('edqi/explanations/', ExplanationHistoryView.as_view(), name='explain-history'),
     path('edqi/explanations/<uuid:pk>/', ExplanationDetailView.as_view(), name='explain-detail'),
     path('edqi/explanations/<uuid:pk>/export/<str:export_format>/', ExplanationExportView.as_view(), name='explain-export'),
+    path('edqi/explanations/<uuid:pk>/resolve-recommendation/', ExplanationResolveRecommendationView.as_view(), name='explain-resolve-recommendation'),
     
     # Recommendations Endpoints
     path('edqi/recommendations/', RecommendationHistoryView.as_view(), name='recommendation-history'),
